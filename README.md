@@ -1,0 +1,116 @@
+![A sheep with scissors carries a bag marked FAILED out of a laboratory nobody may enter, towards a garage sale](comic/art/hero.svg)
+
+# Garage Sale of Failed Experiments
+
+We build small programs that work with sound. Most of what we try does not work. We kept all of it: **119 experiments**, what happened, and why.
+
+Take what you like. The price is five minutes of reading. The hours are already paid.
+
+## Start with a comic
+
+Each story shows the idea in pictures first. Below the comic is the full explanation: how it worked, why it did not, and what you can use in your own project.
+
+| [1. The Gate Nobody Could Pass](comic/stories/01_gate.md) | [2. The Compass That Points at Itself](comic/stories/02_compass.md) |
+|---|---|
+| [![Panels from story 1: a quick test rejects three clues and even a clue made of the true mistakes](comic/art/peek_01.svg)](comic/stories/01_gate.md) | [![Panels from story 2: the copy with the least error leaves more voice in the music](comic/art/peek_02.svg)](comic/stories/02_compass.md) |
+| We built a test for new ideas. Everything failed. Then we sent in the right answer, and it failed too. | The compass said: this copy makes the least error. It was right. That was the problem. |
+
+### To be continued
+
+![Next: a smiling flat iron in a cone of light in a dark garage. It smoothed everything. Everything.](comic/art/next.svg)
+
+Training looked better than before. Then came the songs it had not heard before.
+
+*Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
+
+## What is Snip?
+
+A stem splitter. A small, proud neural network that takes a song apart: the voice on one side, the music on the other.
+
+There is a lot of mathematics around it. Some tensors. Some differential geometry. No, we will not say where.
+
+In the corner of this garage stands a box. It says NOT FOR SALE. Sometimes a sheep with scissors looks out of it. The door behind it says LAB, DO NOT ENTER, and the same sheep keeps carrying bags out of it. What is in the bags lies here on the tables.
+
+The records and the code of Snip stay behind that door, so a reader cannot check its numbers here.
+
+## Everything on the tables
+
+The experiments come from four projects. Snip is closed. The other three are open: [PHARMAKON](https://github.com/alex-gerek/PHARMAKON) masters music and splits it into stems, [Blind Signal Discovery](https://github.com/alex-gerek/blind-signal-discovery) looks for unusual signals without a template, and the [Periodic Table of Sound](https://github.com/alex-gerek/periodic-table-of-sound) measures the basic properties of sound.
+
+<!-- counts -->
+| Project | [Did not work](VERDICTS.md#did-not-work) | [Helped, but not safely](VERDICTS.md#helped-but-not-safely) | [Did not hold up](VERDICTS.md#did-not-hold-up) | [No answer](VERDICTS.md#no-answer) | Total |
+|---|---:|---:|---:|---:|---:|
+| [Snip](INDEX.md#snip) | 34 | 19 | 2 | 6 | 61 |
+| [PHARMAKON](INDEX.md#pharmakon) | 17 | 4 | 2 | 1 | 24 |
+| [Blind Signal Discovery](INDEX.md#blind-signal-discovery) | 13 | 4 | 2 | 1 | 20 |
+| [Periodic Table of Sound](INDEX.md#periodic-table-of-sound) | 6 | 2 | 5 | 1 | 14 |
+| **All** | **70** | **29** | **11** | **9** | **119** |
+<!-- /counts -->
+
+- **Looking for a topic?** [Index by project](INDEX.md), or download [catalogue.html](catalogue.html) and open it in a browser to search.
+- **Want the short version?** [Ten lessons](LESSONS.md).
+- **Looking for ideas worth another try?** [Index by verdict](VERDICTS.md), starting with "No answer" and "Helped, but not safely".
+- **Lost in the terms?** [Glossary](docs/GLOSSARY.md).
+
+## Why keep them
+
+- **Do not repeat them.** Before starting an experiment, search here first. If the idea is listed, a new attempt needs something new: a new cue, new data or a new way to measure.
+- **Do not bury the idea.** Most entries closed one version of an idea, not the idea itself. Every page says what stays open.
+- **Remember the price.** A failure that is written down has already been paid for.
+
+## What each folder holds
+
+One folder per experiment, for example [`periodic-table/leak-004`](periodic-table/leak-004/README.md):
+
+- `README.md`: one page in plain words. It says what was tried, what happened, what it taught us and what it does not show.
+- `record.md`: the original record, copied word for word, with the plan, the numbers and later corrections.
+- `files/`: the code, settings, logs and result files of the experiment, where they exist.
+
+Snip has only the first of the three.
+
+If the plain page and the original record disagree, the record is right. If two parts of a record disagree, the later correction is right.
+
+## The four verdicts
+
+| Verdict | Meaning |
+|---|---|
+| Did not work | It missed its target, made things worse or changed nothing useful. |
+| Helped, but not safely | Something improved, but another measure, song or case got worse or broke a limit. |
+| Did not hold up | It looked good at first and failed on new, real or more honest data. |
+| No answer | The experiment could not decide its question. This says nothing against the idea. |
+
+The verdict is our own summary, so that the projects can be compared. The outcome in the words of the source project stands next to it.
+
+## What was included
+
+An experiment is here if its own project recorded one of these outcomes: its hypothesis or target failed, the method was rejected or not adopted, it did harm, or it stopped without an answer.
+
+Not included:
+
+- experiments that worked and are in use;
+- pure measurements that tested no idea (some are attached to the failure they explain);
+- software bugs that were simply fixed;
+- experiments that were still running on 2026-12-23, such as `orderlink-001`;
+- PHARMAKON PRO, which has no recorded research experiments.
+
+The copies were taken from these commits: PHARMAKON `d3c2c09`, Blind Signal Discovery `eecee02`, Periodic Table of Sound `c63aac6`. The voice research of PHARMAKON comes from notes that were never under version control.
+
+## Limits of the copies
+
+- There is no audio, and there are no model weights. Large files are listed on the page of the experiment and stay in the source project.
+- Local paths, e-mail addresses and non-English names are hidden, so copied scripts need new paths before they run. File hashes inside the records refer to the originals.
+- Links to files that are not in this repository were turned into plain text.
+
+## Adding a new failure
+
+1. Add an entry to the file of the project in [`catalog`](catalog/), by the [editing rules](docs/EDITING.md).
+2. If the source project has moved on, update its commit in `tools/build.py`.
+3. Run `python tools/build.py` with the paths of the source projects (see the top of the file).
+4. Update the [lessons](LESSONS.md) if the new failure changes one.
+5. Run `python tools/check.py`. It looks for private data, broken links and outdated pages.
+
+Who does what is in [AGENTS.md](AGENTS.md). How the repository is built is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## License
+
+[MIT](LICENSE). It covers the texts, the drawings and the code in this repository. Snip itself is not here and is not part of it.

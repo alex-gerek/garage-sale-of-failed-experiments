@@ -1,0 +1,806 @@
+# Failed experiments of one project. Rules for these texts: docs/EDITING.md
+
+[[experiment]]
+id = "stage1-001"
+title = "Stereo centre as a voice cue"
+theme = "Background and repetition"
+verdict = "no"
+status = "closed in this form"
+tried = "Use the share of sound in the middle of the stereo field, alone and combined with repetition, to estimate the voice."
+result = "The centre cue took music with it (instrumental SI-SDR only +1.9 dB on set A and -0.9 dB on set B validation) and made the combination worse than repetition alone."
+lesson = "Being in the centre does not mean being the voice: bass, drums and synths sit there too."
+open = "Only the centre cue is closed."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-002"
+title = "Similar frames as the background"
+theme = "Background and repetition"
+verdict = "no"
+status = "rejected"
+tried = "Build the background from the 10 most similar frames of the song instead of a fixed repeating period."
+result = "7.0 dB more voice left and 5.1 dB less SI-SDR on set A development than with the fixed period."
+lesson = "A sung frame looks most like other sung frames, so the voice ends up in its own background."
+open = "Other ways of finding the background."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-003"
+title = "A second, chord-cycle period"
+theme = "Background and repetition"
+verdict = "no"
+status = "rejected"
+tried = "Add a longer repetition period of 6 to 20 seconds for the middle band."
+result = "On set A development it left 3.1 dB more voice and lost 2.0 dB SI-SDR against the shorter period alone."
+lesson = "On 60-second excerpts, a second and longer period made the middle band worse. Why it did so could not be separated."
+open = "Whether it would help on whole songs, which have more repeats."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-011"
+title = "Low-rank background (RPCA)"
+theme = "Background and repetition"
+verdict = "no"
+status = "rejected"
+tried = "Split the middle band into a low-rank part (music) and a sparse part (voice) with an own solver."
+result = "6.1 and 9.2 dB more voice left than the existing method, at two settings."
+lesson = "In these mixes the low-rank part was close to full rank, so the voice went into the music part."
+open = "Closed for this basis only."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-012"
+title = "Spread across repeats"
+theme = "Background and repetition"
+verdict = "no"
+status = "rejected"
+tried = "Use how much a cell varies between repeats to tell a repeating voice from repeating music."
+result = "Weighted AUC 0.627 on the deciding set; the gate was 0.75."
+lesson = "In generated songs the choruses often repeat almost exactly, so a repetition cue cannot tell them from the music."
+open = "Closed as a mask; the direction was right on 34 of 35 mixes, only too weak."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-019"
+title = "Four remedies for Snip's loss of clean voice"
+theme = "Background and repetition"
+verdict = "mixed"
+status = "no arm passed"
+tried = "Try four small changes to the way the background is estimated and to the lowest band."
+result = "The best change of the estimate gained 0.5 dB, another gained nothing, and a guard never acted on a real voice. The change of the lowest band helped most sets, but one song lost 1.02 dB against a limit of 1.0 dB."
+lesson = "Small repairs did not remove a loss that came from the voice repeating itself."
+open = "The lowest band got its own steps, stage1-020 and stage1-021."
+date = "2026-11-30"
+closed = true
+
+[[experiment]]
+id = "stage1-020"
+title = "Lower crossover with a kick guard"
+theme = "Background and repetition"
+verdict = "mixed"
+status = "rejected"
+tried = "Treat a wider part of the low range as possible voice, except around kick drum hits."
+result = "The guard fired 12 to 50 % of the time, even on voices without music, and kept only part of the gain. Some female voices lost 0.4 to 0.7 dB."
+lesson = "The right crossover seemed to depend on the voice, not on the drums; the next step did not confirm that either."
+open = "The kick-guard line is closed."
+date = "2026-11-30"
+closed = true
+
+[[experiment]]
+id = "stage1-021"
+title = "Voice register and the low crossover"
+theme = "Background and repetition"
+verdict = "faded"
+status = "not confirmed"
+tried = "Check on 16 new arrangements whether a lower crossover helps male voices and hurts female ones."
+result = "The effect did not repeat: -0.21 dB voice left for the male family, -0.04 dB SI-SDR for the female ones."
+lesson = "A pattern found on a few songs needs fresh songs before it earns a feature."
+open = "Only one male family was available."
+date = "2026-12-01"
+closed = true
+
+[[experiment]]
+id = "bgcap-001"
+title = "Cap one background with the other"
+theme = "Background and repetition"
+verdict = "mixed"
+status = "closed in this form"
+tried = "Limit one estimate of the background by another."
+result = "Less voice in the music (-0.81 and -0.67 dB) but more music in the vocals (+0.59 and +1.08 dB), in every group."
+lesson = "Less error in one output came with more in the other, and the total was no better."
+open = "Partial or gated caps were not tested."
+date = "2026-12-11"
+closed = true
+
+[[experiment]]
+id = "secondpass-001"
+title = "A second pass over Snip's own result"
+theme = "Background and repetition"
+verdict = "mixed"
+status = "closed in this form"
+tried = "Build the background again from the first-pass instrumental."
+result = "Voice left in the music fell by about 1.3 dB, but music in the vocals rose by 0.60 and 0.71 dB against a limit of 0.30 dB. Even the true instrumental as the background raised it by 0.55 and 0.41 dB."
+lesson = "A cleaner background alone did not remove the trade between the two outputs."
+open = "Other ways of separating the two errors."
+date = "2026-12-12"
+closed = true
+
+[[experiment]]
+id = "stage1-005"
+title = "Brightness slope as a voice cue"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "closed"
+tried = "Use the high-frequency slope of the first voice estimate to decide which middle-band sound belongs to the voice."
+result = "The validity check failed: a dark tone under noise 30 dB quieter already read as voice-like. An exploratory check gave AUC 0.47, no better than chance."
+lesson = "Any quiet broadband noise makes a synth look like a voice to this measure."
+open = "Only tracked partials would avoid the noise floor; not planned."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-006"
+title = "Consonants and breath against drums"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "closed in this form"
+tried = "Classify high-band cells by duration, attack, decay, flatness and formant peak."
+result = "AUC 0.70 against a gate of 0.80. Used as a mask, it left 2.9 dB more voice in the high band."
+lesson = "Some information is there, but a classifier that counts every cell equally is the wrong way to use it."
+open = "Other ways of using the same information were not tested."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-010"
+title = "Are backing vocals the problem?"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "hypotheses not supported"
+tried = "Test whether backing vocals stay in the instrumental more than the lead does."
+result = "They did not: median retention was 0.31 for the lead and 0.26 for backing vocals. All three hypotheses failed."
+lesson = "The leak was a voice problem in general, not a backing-vocal problem."
+open = "What exactly was heard by ear was not established."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "voice-free-001"
+title = "Calibrate on stretches without a voice"
+theme = "Hand-made cues for the voice"
+verdict = "faded"
+status = "cue closed"
+tried = "Read Snip's error profile where nobody sings and use it to predict the error where somebody does."
+result = "It predicted the profile on one set only (median rank correlation 0.74); on the second set it failed."
+lesson = "What goes wrong without a voice does not reliably tell what goes wrong with one."
+open = "Other uses of the voice-free stretches."
+date = "2026-12-04"
+closed = true
+
+[[experiment]]
+id = "comod-001"
+title = "Common motion of the harmonics, first version"
+theme = "Hand-made cues for the voice"
+verdict = "unanswered"
+status = "stopped, measurement error"
+tried = "Measure whether the harmonics in a cell move together with the pitch of the voice."
+result = "The feature followed the position of the bin itself: it scored 0.96 on white noise. The step was stopped and its hypothesis was never tested."
+lesson = "Test a new measurement on noise first. It must score low there."
+open = "This step says nothing about the idea itself."
+date = "2026-12-05"
+closed = true
+
+[[experiment]]
+id = "gmix-001"
+title = "Common motion with the pitch taken from the mix"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "failed the screen"
+tried = "Repeat the common-motion idea with a pitch estimated from the mix, as a correction of the working mask."
+result = "Relative gain -0.0028 against a bar of 0.05. More than half of the frames called voiced in the mix (54 %) were not voiced in the voice itself."
+lesson = "The motion feature was defined in only 0.9 % of the cells, and the pitch read from the mix often disagreed with the voice."
+open = "The share of each link in the failure is not established."
+date = "2026-12-07"
+closed = true
+
+[[experiment]]
+id = "gmix-002"
+title = "The same chain with a reference pitch"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "failed the screen"
+tried = "Replace the estimated pitch and voicing by values read from the clean voice."
+result = "Relative gain +0.0094, positive in 14 of 16 groups, but the bar was 0.05."
+lesson = "Even a much better pitch gave only about 1 % in this table."
+open = "It describes this table, not the limit of the cue."
+date = "2026-12-07"
+closed = true
+
+[[experiment]]
+id = "stereo-001"
+title = "Stereo relations as extra inputs"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "failed the screen"
+tried = "Screen four stereo features against the remaining error of the working mask."
+result = "Mean gain -0.0006 where a gain above zero was needed. The rule used here was later found unable to pass anything; under the corrected rule the family failed again."
+lesson = "This table did not find the cue. The idea itself stays open: a later attempt had mixed results."
+open = "See stereoout-001 for that attempt."
+date = "2026-12-07"
+closed = true
+
+[[experiment]]
+id = "onset-001"
+title = "Fine timing inside long frames"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "failed the screen"
+tried = "Screen attack, decay and flatness inside each long frame."
+result = "Mean gain +0.000017: positive, but far too small."
+lesson = "The table beat its shifted control in 14 of 16 groups, but the working model itself in only 9. Being ahead of a control is not the same as being useful."
+open = "The high band was not tested."
+date = "2026-12-07"
+closed = true
+
+[[experiment]]
+id = "envmod-001"
+title = "Slow loudness modulation"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "failed the screen"
+tried = "Screen modulation rate and co-modulation over windows of about 2.8 seconds."
+result = "Mean gain -0.00006, ahead of the working mask in 4 of 16 groups."
+lesson = "This table could not use the slow rhythm of the sound. What a network could do with it was not tested."
+open = "The wider idea was not tested."
+date = "2026-12-07"
+closed = true
+
+[[experiment]]
+id = "screencal-001"
+comic = 1
+title = "The screen that nothing could pass"
+theme = "Broken measurements and rules"
+verdict = "unanswered"
+status = "the test itself was wrong"
+tried = "Give the screening test a cue that is known to contain the answer and see whether it passes."
+result = "No control passed. With the noise level measured here, the score could not rise above about 0.065, and the bar was 0.10."
+lesson = "Check that a test can be passed before using it to reject ideas. Three families had already been judged by it."
+open = "The rule was replaced, and the three families were read again. They failed again."
+date = "2026-12-07"
+closed = true
+
+[[experiment]]
+id = "fsfrscreen-001"
+title = "Relative speed of frequency change"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "closed in this form"
+tried = "Screen how fast each cell's frequency slides, measured straight from the mix without a pitch."
+result = "Relative gain +0.00049 against a bar of 0.05, although the cue covered 60.8 % of the remaining error."
+lesson = "Good coverage does not help if the cue says little."
+open = "A small table can miss structure that a network could use."
+date = "2026-12-14"
+closed = true
+
+[[experiment]]
+id = "oldnew-001"
+title = "Voice lost when an instrument enters"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "closed in this form"
+tried = "Check whether Snip loses more of a held note at the moment an instrument comes in."
+result = "Supported in 2 of 9 groups. Those cells hold 2.23 % of the lost voice."
+lesson = "An effect that is easy to picture can still be too rare to matter."
+open = "The effect may exist in other material."
+date = "2026-12-14"
+closed = true
+
+[[experiment]]
+id = "ceiling-001-nmf"
+title = "A learned dictionary of the accompaniment (NMF)"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "closed"
+tried = "Learn 48 accompaniment patterns from the voice-free parts of the same song; as a check, learn them from the true instrumental."
+result = "1.4 dB more voice left than Snip on one set and 5.1 dB more on the other. The dictionary from the true instrumental also left more voice than Snip."
+lesson = "Test an idea with perfect information first. If that loses, the realistic version need not be built."
+open = "Other sizes and kinds of dictionary were not compared."
+date = "2026-12-04"
+closed = true
+
+[[experiment]]
+id = "ceiling-002-harmonic"
+title = "True pitch on top of Snip"
+theme = "Harmonic fill"
+verdict = "mixed"
+status = "criterion not met"
+tried = "Refine Snip's mask with the true pitch of the voice."
+result = "The required +1.0 dB SI-SDR on both sets was not reached. Filling the harmonics cut the voice left by about 16 to 17 dB, but the instrumental SI-SDR fell or stayed level."
+lesson = "Perfect pitch tells where the voice is, not how much of a shared cell belongs to it."
+open = "The leak reduction led to hfmix-001."
+date = "2026-12-04"
+closed = true
+
+[[experiment]]
+id = "hfmix-001"
+title = "Harmonic fill with an estimated pitch"
+theme = "Harmonic fill"
+verdict = "mixed"
+status = "quality failed"
+tried = "Move whole harmonics into the vocals, with pitch and voicing estimated from Snip's own vocals."
+result = "Voice left fell by 11.4 to 11.6 dB on the two main sets, but the instrumental lost 2.6 to 3.1 dB SI-SDR and music in the vocals rose by 5.6 to 6.6 dB."
+lesson = "A harmonic is shared by several instruments. Taking all of it takes them too."
+open = "A softer rule, tested in softfill-001."
+date = "2026-12-19"
+closed = true
+
+[[experiment]]
+id = "softfill-001"
+title = "A softer harmonic fill"
+theme = "Harmonic fill"
+verdict = "mixed"
+status = "closed in this form"
+tried = "Add only a part of the harmonics, at four strengths."
+result = "No strength passed. At the weakest one, 0.55 to 0.83 dB less voice cost 0.86 to 1.12 dB more music in the vocals."
+lesson = "Even a weak fill cost about as much as it gained."
+open = "Filling only selected cells, tested in cellfill-001."
+date = "2026-12-19"
+closed = true
+
+[[experiment]]
+id = "cellfill-001"
+comic = 5
+title = "Fill only the prominent harmonics"
+theme = "Harmonic fill"
+verdict = "no"
+status = "closed in this form"
+tried = "Fill only the harmonics that stand out in the remaining music, and compare with a uniform fill of the same energy."
+result = "Choosing was worse than not choosing: 4.7 to 6.7 dB more voice left, on all 35 records at every threshold."
+lesson = "Higher thresholds chose cells with less voice in them. The peak that stands out most is not the likeliest voice."
+open = "It does not show that every way of choosing must fail."
+date = "2026-12-20"
+closed = true
+
+[[experiment]]
+id = "stage1-013"
+title = "Predict the voice from the whole spectrum"
+theme = "Models and training"
+verdict = "mixed"
+status = "rejected in this form"
+tried = "Fit a ridge regression from 97 spectral features to the voice share of each middle band."
+result = "Better ranking (AUC 0.710 and 0.629 against 0.651 and 0.590) but larger errors in value."
+lesson = "A model can order cells better and still set the wrong levels."
+open = "Better calibration, tried next."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-014"
+title = "Logistic model anchored to the mask"
+theme = "Models and training"
+verdict = "mixed"
+status = "gate failed"
+tried = "Correct the existing mask with a logistic model instead of replacing it."
+result = "The ranking of cells improved on both sets (AUC 0.705 against 0.651, and 0.723 against 0.590), but one set needed 0.75. The predicted voice shares were less accurate on both (mean error 0.108 against 0.099, and 0.244 against 0.229)."
+lesson = "A better order of cells came with less accurate shares, so the gate failed on both sets."
+open = "The mask was not run in this step. One frozen follow-up, stage1-015, tested it."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-015"
+title = "One frozen test of the logistic correction"
+theme = "Models and training"
+verdict = "no"
+status = "rejected"
+tried = "Apply the correction as a shift of the mask, once, on validation data."
+result = "Voice left rose by 0.8 to 3.6 dB on every set, and 10 of 35 mixes lost more than 1 dB SI-SDR."
+lesson = "Better ranking in a table did not become better sound separation."
+open = "Closed for this cross-band logistic form."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "stage1-017"
+title = "More context or convolution in the small network"
+theme = "Models and training"
+verdict = "no"
+status = "closed for this architecture"
+tried = "Add neighbouring frames, or a convolution over frequency, to the first own network."
+result = "Neither beat the plain network (-0.20 and -0.12 dB). On the owner's live voice every model was worse than the existing mask on all 17 mixes."
+lesson = "Neither upgrade helped, and all models harmed the one live voice they were tested on."
+open = "Whether other live singers would suffer too was not tested here."
+date = "2026-11-29"
+closed = true
+
+[[experiment]]
+id = "clean-pool-001-phase1"
+title = "First model trained on live voices"
+theme = "Models and training"
+verdict = "mixed"
+status = "gate failed"
+tried = "Train the same small network on openly licensed live voices."
+result = "The averages on real songs improved, but the instrumental under the owner's voice lost 0.71 dB against a limit of 0.2 dB."
+lesson = "A good average can hide one voice that gets worse."
+open = "The cause was studied in the next steps."
+date = "2026-12-01"
+closed = true
+
+[[experiment]]
+id = "clean-pool-001-phase2"
+title = "Training shares and looped music"
+theme = "Models and training"
+verdict = "no"
+status = "hypotheses not supported"
+tried = "Give the exercise recordings a smaller share, and add looped accompaniment to imitate generated music."
+result = "The owner's-voice penalty did not move (-0.62 and -0.64 dB). Loops explained only part of the gap to generated songs."
+lesson = "Neither of the two suspected causes explained the problem."
+open = "One arm was still frozen and tested next, in clean-pool-001-test."
+date = "2026-12-02"
+closed = true
+
+[[experiment]]
+id = "clean-pool-001-aligncheck"
+title = "Is it because the voice was not sung to this music?"
+theme = "Models and training"
+verdict = "no"
+status = "hypothesis not supported"
+tried = "Put other singers over music they did not sing to, and compare."
+result = "Swapping singers cost nothing (+0.04 dB). The penalty stayed with the owner's recording (-0.89 dB)."
+lesson = "In this swap of singers, the match between voice and music did not explain the penalty of the owner's recording."
+open = "It does not show that the match never matters. Headroom, phonetics and the recording chain remained as possible causes."
+date = "2026-12-02"
+closed = true
+
+[[experiment]]
+id = "clean-pool-001-test"
+title = "One sealed test, missed narrowly"
+theme = "Models and training"
+verdict = "mixed"
+status = "not confirmed"
+tried = "Open the sealed test set once for the frozen model."
+result = "Eight of nine bars passed. The worst song family lost 0.561 dB SI-SDR against a limit of 0.5 dB, so the model was not used."
+lesson = "A limit set in advance counts even when it is missed narrowly."
+open = "How much of the narrow miss was chance is not known."
+date = "2026-12-03"
+closed = true
+
+[[experiment]]
+id = "objective-001"
+title = "Train on the finished sound"
+theme = "Models and training"
+verdict = "no"
+status = "criterion not met"
+tried = "Train through the full synthesis path instead of cell by cell."
+result = "+0.07 dB instrumental SI-SDR on one set and -0.02 dB on the other."
+lesson = "Changing the training target alone did not help at this recipe and budget."
+open = "The loss was still falling at the end, so a longer budget is untested."
+date = "2026-12-06"
+closed = true
+
+[[experiment]]
+id = "earlystop-001"
+comic = 2
+title = "Stop training early"
+theme = "Models and training"
+verdict = "no"
+status = "failed"
+tried = "Use the checkpoint with the lowest held-out mask error instead of the last one."
+result = "It left more voice (+0.86 and +0.76 dB) and lost a little SI-SDR on both outputs."
+lesson = "A lower error on the mask did not mean better separation."
+open = "Other rules for choosing a checkpoint."
+date = "2026-12-08"
+closed = true
+
+[[experiment]]
+id = "bandloss-001"
+title = "Extra weight on the band averages"
+theme = "Models and training"
+verdict = "no"
+status = "closed in this form"
+tried = "Double the weight of the band averages in the training error."
+result = "+0.04 dB and +0.01 dB instrumental SI-SDR; the pattern inside the bands got worse."
+lesson = "Telling the model to care more about an error did not make that error clearly smaller on new songs."
+open = "Only one weight was tested."
+date = "2026-12-09"
+closed = true
+
+[[experiment]]
+id = "tempctx-001"
+comic = 4
+title = "A small memory of the last moments"
+theme = "Models and training"
+verdict = "no"
+status = "closed in this form"
+tried = "Add a small branch that sees a short stretch of the past and the future."
+result = "On the second set both outputs lost 0.23 dB SI-SDR; on the first nothing changed."
+lesson = "The network used the branch and got worse. More input is not always more help."
+open = "One design only. It does not show that context cannot help."
+date = "2026-12-10"
+closed = true
+
+[[experiment]]
+id = "remixsel-001"
+comic = 7
+title = "Training on voices over other songs"
+theme = "Models and training"
+verdict = "mixed"
+status = "not eligible"
+tried = "Mix voices with instrumentals from other songs for training, then test the result as a product."
+result = "All set averages passed (+0.27 dB), but one song got 0.553 dB more music in the vocals against a limit of 0.5 dB."
+lesson = "The training gain was real on development data and still not safe for every song."
+open = "The cause in that song was located but not explained."
+date = "2026-12-11"
+closed = true
+
+[[experiment]]
+id = "ens2-001"
+title = "Average two trained models"
+theme = "Models and training"
+verdict = "mixed"
+status = "no gain"
+tried = "Average the masks of two models trained from different seeds."
+result = "SI-SDR rose by about 0.14 dB, but the voice left rose by 0.24 and 0.13 dB, and group limits broke."
+lesson = "One number improved while the main task got worse."
+open = "The cause of the extra voice is not established."
+date = "2026-12-12"
+closed = true
+
+[[experiment]]
+id = "cleansrc-001"
+title = "Training on voice alone and music alone"
+theme = "Models and training"
+verdict = "mixed"
+status = "closed in this form"
+tried = "Give 20 % of the training weight to clean sources."
+result = "SI-SDR about zero on both sets, and four songs broke their limits, the worst by 1.10 dB. A voice on its own was kept better."
+lesson = "Getting better at the easy case did not help the mixes."
+open = "Other shares and orders of training."
+date = "2026-12-13"
+closed = true
+
+[[experiment]]
+id = "expand-001"
+title = "Almost twice as many singers"
+theme = "Models and training"
+verdict = "mixed"
+status = "closed in this form"
+tried = "Train on almost twice as many voice groups, at the same budget."
+result = "SI-SDR gained 0.03 to 0.07 dB and the voice left rose by about 0.53 dB against a limit of 0.30 dB."
+lesson = "More data did not help at a fixed budget, although less data had clearly hurt."
+open = "New singers and new arrangements changed together, so the cause is not separated."
+date = "2026-12-15"
+closed = true
+
+[[experiment]]
+id = "lexkey-001"
+title = "Translate the clean-voice code into the mix code"
+theme = "Models and training"
+verdict = "mixed"
+status = "no arm passed"
+tried = "Rotate the network's inner picture of a clean voice into its picture of the mix, and use it as a hint."
+result = "Relative gain 0.063, above the bar of 0.05, but it helped in only 8 of 16 groups. The rotation added about 0.007 over a plain shift."
+lesson = "A gain that half of the songs do not share is not a transferable key."
+open = "Other ways of matching the two codes."
+date = "2026-12-14"
+closed = true
+
+[[experiment]]
+id = "ctxcorr-001"
+title = "A corrector trained on the model's own errors"
+theme = "Models and training"
+verdict = "no"
+status = "failed"
+tried = "Train a second model to fix the band averages, with and without 2 seconds of context."
+result = "Band errors grew in every group (1.4 to 2.3 times), and the voice left rose by 1.9 to 5.1 dB."
+lesson = "The error fell on the training songs and rose in every tested group of new songs."
+open = "Overfitting and a mismatch between two base models were not separated here."
+date = "2026-12-15"
+closed = true
+
+[[experiment]]
+id = "ctxcorr-002"
+title = "Does any such corrector transfer to new songs?"
+theme = "Models and training"
+verdict = "no"
+status = "closed in this form"
+tried = "Repeat inside one pool, leaving one group out at a time, to remove the mismatch."
+result = "Still worse: errors 1.30 times larger without context and 1.6 times larger with it."
+lesson = "The failure to transfer did not need the mismatch to appear."
+open = "Smaller or regularised correctors, tried next."
+date = "2026-12-16"
+closed = true
+
+[[experiment]]
+id = "ctxlin-001"
+title = "A strongly regularised linear corrector"
+theme = "Models and training"
+verdict = "no"
+status = "parked"
+tried = "Use a simple linear model whose strength is chosen on other groups."
+result = "Error 0.997 and 0.974 of the base; 79 % of the better gain came from one singer."
+lesson = "It did far less harm and gave no stable gain."
+open = "What other methods could extract from the mix is not determined."
+date = "2026-12-16"
+closed = true
+
+[[experiment]]
+id = "capsplit-001"
+title = "Where a wider network gains"
+theme = "Models and training"
+verdict = "no"
+status = "hypothesis not supported"
+tried = "Check whether a wider network improves the fine pattern inside bands rather than the band averages."
+result = "Band averages gave 73 to 97 % of the improvement."
+lesson = "The proposed mechanism was not what the saved results showed."
+open = "Descriptive only."
+date = "2026-12-18"
+closed = true
+
+[[experiment]]
+id = "landscape-001"
+title = "Average the weights of two models"
+theme = "Models and training"
+verdict = "no"
+status = "set aside in this form"
+tried = "Match the units of two trained networks and average their weights."
+result = "The average was 64 % worse on real training data than the working model, and 3.1 % worse on held-out songs."
+lesson = "Even after matching, a barrier remained on the straight line between the two solutions."
+open = "Curved paths and other matching methods."
+date = "2026-12-19"
+closed = true
+
+[[experiment]]
+id = "natgrad-001"
+title = "Is natural-gradient training worth building?"
+theme = "Models and training"
+verdict = "no"
+status = "not pursued"
+tried = "Measure, before building it, whether a smarter training direction has room to help."
+result = "Early in training the exact direction promised a little more than the working one. The cheap approximation was not faithful enough (0.61 to 0.68, needed 0.7), and one exact step would take about 0.6 of the computation of a whole training."
+lesson = "The advantage of the exact direction was lost in the version cheap enough to use."
+open = "No model was trained this way, so the idea itself stays open. Its input finding led to whiten-001."
+date = "2026-12-19"
+closed = true
+
+[[experiment]]
+id = "whiten-001"
+comic = 3
+title = "Whiten the inputs"
+theme = "Models and training"
+verdict = "no"
+status = "harm"
+tried = "Remove the strong redundancy between the model's inputs before training."
+result = "Training error fell by 11 to 12 %, but held-out error rose by 31.8 and 29.8 %."
+lesson = "The model fitted its training songs better and new songs worse. A better training score was no comfort."
+open = "One map and one setting; the learning rate was not retuned."
+date = "2026-12-19"
+closed = true
+
+[[experiment]]
+id = "wide-001"
+comic = 6
+title = "A network four times wider"
+theme = "Models and training"
+verdict = "mixed"
+status = "not eligible"
+tried = "Put a saved, much wider model inside Snip and apply the product limits."
+result = "All set averages passed (+0.03 to +0.18 dB), but two songs broke three limits, by up to 0.84 dB against 0.5 dB."
+lesson = "Small average gains came with large losses on single songs, one of them the same song as in remixsel-001."
+open = "Later diagnosis found partly shared weak spots, not a common cause."
+date = "2026-12-20"
+closed = true
+
+[[experiment]]
+id = "maskcal-001"
+comic = 8
+title = "Recalibrate a timid mask"
+theme = "Models and training"
+verdict = "no"
+status = "no useful gain"
+tried = "The mask avoids extreme values, so fit one curve per band to stretch it."
+result = "The fitted curves were almost straight lines (slopes 0.95 to 1.00), and the finished sound of five test excerpts barely changed. That narrow check passed, but the full product test was not run, because its failure was clearly predictable."
+lesson = "The mask orders the cells of a frame only weakly, and stretching its values cannot repair the order."
+open = "Why the order of cells is weak is not established."
+date = "2026-12-21"
+closed = true
+
+[[experiment]]
+id = "stereoout-001"
+comic = 9
+title = "A stereo correction at the output"
+theme = "Recent corrections of the Snip mask"
+verdict = "mixed"
+status = "not eligible"
+tried = "Correct the mask with stereo information and test the finished sound."
+result = "Every set average improved (+0.28 to +0.41 dB instrumental SI-SDR), but three songs with real voices kept more voice in the music, up to +2.14 dB."
+lesson = "The strongest cue in a long time was not safe for all voices."
+open = "Why these voices: voicepos-001 looked at one possible reason."
+date = "2026-12-21"
+closed = true
+
+[[experiment]]
+id = "voicepos-001"
+title = "Predict which voices the correction harms"
+theme = "Recent corrections of the Snip mask"
+verdict = "unanswered"
+status = "guard not established"
+tried = "Estimate from the mix how far from the centre the voice sits, and switch the correction off for such voices."
+result = "The estimate itself was accurate. No natural record used for fitting was harmed, so no limit could be set."
+lesson = "A good meter is not yet a good switch: some wide voices were not harmed at all."
+open = "New songs with naturally wide voices."
+date = "2026-12-22"
+closed = true
+
+[[experiment]]
+id = "guard-001"
+title = "A fixed limit for that switch"
+theme = "Recent corrections of the Snip mask"
+verdict = "unanswered"
+status = "not enough data"
+tried = "Test a limit chosen in advance on 16 naturally wide voices."
+result = "Only 1 of 16 voices was harmed; at least 5 were needed to judge the limit."
+lesson = "Sixteen songs can still be too few when the harm is rare."
+open = "No statement about the limit is possible."
+date = "2026-12-23"
+closed = true
+
+[[experiment]]
+id = "tfread-001"
+comic = 10
+title = "Is it worth building a time-and-frequency network?"
+theme = "Recent corrections of the Snip mask"
+verdict = "unanswered"
+status = "stopped by its rule"
+tried = "Read seven papers and a patent before writing code, with stop rules set first."
+result = "No comparison in them showed a gain from the second direction alone, and the published models far exceed our computing limit."
+lesson = "Reading first cost far less than building first."
+open = "The scientific question stays open."
+date = "2026-12-23"
+closed = true
+
+[[experiment]]
+id = "nbrscreen-001"
+comic = 11
+title = "Neighbours in time and frequency together"
+theme = "Recent corrections of the Snip mask"
+verdict = "no"
+status = "closed in this form"
+tried = "Test whether both directions together order the cells better than one alone."
+result = "The advantage was +0.008 and +0.006; the bar was +0.010. Time alone and frequency alone each helped in all 16 groups."
+lesson = "Each direction carried information, but combining them added too little here."
+open = "What a trained network could do with both directions."
+date = "2026-12-23"
+closed = true
+
+[[experiment]]
+id = "timebin-001"
+comic = 12
+title = "A small correction from neighbouring moments"
+theme = "Recent corrections of the Snip mask"
+verdict = "mixed"
+status = "closed in this form"
+tried = "Read the same frequency at nearby moments and correct the finished mask."
+result = "The order of cells improved (0.273 to 0.354), but music in the vocals rose by 0.537 dB against a limit of 0.50 dB."
+lesson = "A better order of cells did not give a cleaner sound."
+open = "The cause of the rise is not established."
+date = "2026-12-23"
+closed = true
+
+[[experiment]]
+id = "drumleak-001"
+title = "Where the drums enter the vocals"
+theme = "Recent corrections of the Snip mask"
+verdict = "unanswered"
+status = "not decided"
+tried = "Test three explanations: the start of the song, the high band, and hits that do not repeat."
+result = "One of the two required sets had only three songs with drums, fewer than the four set as a minimum."
+lesson = "Count the usable songs before fixing the plan."
+open = "The other set gave descriptive hints only."
+date = "2026-12-08"
+closed = true

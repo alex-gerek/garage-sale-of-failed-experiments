@@ -1,0 +1,169 @@
+# Failed experiments of one project. Rules for these texts: docs/EDITING.md
+
+[[experiment]]
+id = "pulse-003"
+title = "Second candidate for the beat rule"
+theme = "Finding the beat"
+verdict = "faded"
+status = "no gain"
+tried = "Improve the first candidate (v1) with an occupancy check, a ratio test and support from multiples, then test on a new set."
+result = "The occupancy check cost 31 to 72 beats and the ratio classes overlapped. Version 2 scored 188 of 200, the same as version 1."
+lesson = "Five extra hits on development signals became zero on independent ones."
+open = "The known errors are kept as tests that are expected to fail."
+evidence = ["2026-11-12_beat_level"]
+
+[[experiment]]
+id = "bands-001"
+title = "Beat or half-beat from frequency bands"
+theme = "Finding the beat"
+verdict = "faded"
+status = "rejected"
+tried = "Split events into low, middle and high bands to tell the beat from its half."
+result = "The gain shrank from 98.1 against 93.4 % to 95.7 against 95.5 % once the generator's own drum convention was removed."
+lesson = "The method had learned the habits of the test generator, not the beat."
+open = "Narrowed to these features, two classifiers and one generator."
+evidence = ["2026-11-12_band_split"]
+
+[[experiment]]
+id = "tapping-001"
+title = "Candidates against a listener's taps"
+theme = "Finding the beat"
+verdict = "faded"
+status = "not adopted"
+tried = "Compare the old rule and both candidates with a listener who tapped the beat."
+result = "The old rule matched 9 of 12 tracks, both candidates 7 of 12."
+lesson = "Gains on synthetic signals did not transfer to a person. Every miss was a related level (double, triple or half)."
+open = "One listener and 12 tracks; a difference of two is not significant."
+evidence = ["2026-11-13_beat_tapping"]
+
+[[experiment]]
+id = "live-001"
+title = "The metrical ladder on live music"
+theme = "Finding the beat"
+verdict = "faded"
+status = "failed"
+tried = "Test the frozen ladder on live recordings, where it should contain the tapped beat in at least 80 % of tracks."
+result = "It contained the beat in 6 of 16 excerpts, and 7 ladders were empty."
+lesson = "Studio rhythm did not prepare the method for people, streets and old records."
+open = "Causes were listed afterwards; the pulse in live music is still open."
+evidence = ["2026-11-22_live_ladder", "2026-11-27_ladder_diagnosis"]
+
+[[experiment]]
+id = "calib-001"
+title = "A calibrated chance level as an extra gate"
+theme = "Finding the beat"
+verdict = "no"
+status = "not made a gate"
+tried = "Add a surrogate p-value next to the existing sigma rule."
+result = "It agreed with the old rule on all but 4 of 528 signals and would never have changed a fresh decision."
+lesson = "A correct check that never acts is only extra cost as a gate."
+open = "Kept as reported evidence, so the measurement itself was useful."
+evidence = ["2026-11-26_calibrated_confirmation"]
+
+[[experiment]]
+id = "ladder-002"
+title = "Ladder v2: calibrated confirmation"
+theme = "Finding the beat"
+verdict = "mixed"
+status = "not adopted"
+tried = "Replace the fixed sigma rule by a calibrated one, with smoothing against timing jitter."
+result = "Coverage under jitter rose from 63.0 to 88.0 %, but the target was 90 %. False ladders on fresh negatives rose from 0 to 2 of 120."
+lesson = "A large gain can still miss a target fixed in advance. The rule was respected."
+open = "The live check was not run on this version."
+evidence = ["2026-11-27_ladder_v2"]
+
+[[experiment]]
+id = "ladder-004"
+title = "Ladder v3: slow, sparse and soft pulses"
+theme = "Finding the beat"
+verdict = "mixed"
+status = "not adopted"
+tried = "Add extensions for slow beats, sparse claps and soft onsets."
+result = "On events with free timing it reported a false rhythm in 40 of 120 cases; the limit was 6 and the old version had 1."
+lesson = "A method made more sensitive started to see a pulse where there was none."
+open = "After the decision, the false levels were traced mainly to one harmonic-change seed."
+evidence = ["2026-11-30_ladder_v3"]
+
+[[experiment]]
+id = "ladder-005"
+title = "Ladder v4 on new live recordings"
+theme = "Finding the beat"
+verdict = "no"
+status = "not adopted"
+tried = "Remove the faulty seed, keep the rest and test on a new live set."
+result = "It found the tapped beat on 6 of 13 tracks, against 5 of 13 before; it needed 7."
+lesson = "One extra track was not enough to replace a working rule."
+open = "Finding the pulse in live music remains open. A side result, the reference level, was adopted."
+evidence = ["2026-12-12_ladder_v4"]
+
+[[experiment]]
+id = "seam-001"
+title = "Hear a join from the background"
+theme = "Joins in generated audio"
+verdict = "no"
+status = "rejected"
+tried = "Look for sudden changes in the background sound, an idea borrowed from Blind Signal Discovery."
+result = "The false-alarm rate was as promised, but the best score found only 45.3 % of the bandwidth joins (target 80 %), 1 of 95 noise joins and 1 of 95 tilt joins."
+lesson = "Live background moves more than the joins did. A calibrated detector can still be blind."
+open = "Larger joins and a studio reference."
+evidence = ["2026-11-26_seam_hunt"]
+
+[[experiment]]
+id = "seam-002"
+title = "Joins compared with the same track"
+theme = "Joins in generated audio"
+verdict = "unanswered"
+status = "waiting for ground truth"
+tried = "Compare each join with other moments of the same studio track, using five features."
+result = "A 12 kHz low-pass was seen in 67 % of cases and splices in 14 to 29 %. Level steps, tilt and added noise stayed at chance."
+lesson = "Music changes by itself more than a small join does."
+open = "Needs tracks with recorded join times. This is unfinished, not disproved."
+evidence = ["2026-11-26_seam_protocol_v2"]
+
+[[experiment]]
+id = "leak-001"
+title = "Use the vocal stem as a witness"
+theme = "Voice hidden in other stems"
+verdict = "no"
+status = "not adopted"
+tried = "Estimate how much of a drum stem is explained by the vocal stem of the same song."
+result = "Leaks were found reliably from -25 dB, not from the -35 dB aimed for (6 of 42 found there)."
+lesson = "The first check used white noise. Real drums raised the chance level by about 8 dB."
+open = "Longer excerpts, tried next."
+evidence = ["2026-11-26_stem_leakage"]
+
+[[experiment]]
+id = "leak-002"
+title = "Full tracks and weighted frames"
+theme = "Voice hidden in other stems"
+verdict = "faded"
+status = "not adopted"
+tried = "Use whole songs, and also give loud drum hits less weight."
+result = "Whole songs improved the limit to -30 dB. The weighted version passed every test, yet read -92.5 dB where the simple one read -23.9 dB."
+lesson = "It passed because the test leak was unrealistic: it looked where real leakage is not. It was refused although the written rule allowed it."
+open = "A more realistic test leak, tried next."
+evidence = ["2026-11-26_stem_leakage_full"]
+
+[[experiment]]
+id = "leak-003"
+title = "Leaks written where the target is loud"
+theme = "Voice hidden in other stems"
+verdict = "no"
+status = "not adopted"
+tried = "Write the test leaks the way a separator leaves them."
+result = "No estimator passed. At -30 dB the weighted one read about -85 dB, and the simple one was 8 dB too low on one leak type."
+lesson = "Only a realistic test exposed the size of the error."
+open = "An estimator that is local in time and frequency."
+evidence = ["2026-11-26_stem_leakage_loud"]
+
+[[experiment]]
+id = "leak-004"
+title = "Is the mix the sum of its stems?"
+theme = "Voice hidden in other stems"
+verdict = "no"
+status = "hypothesis failed"
+tried = "Check whether generated stems add up to their mix, so they could serve as exact truth."
+result = "The remainder was only 4.8 to 9.1 dB below the mix."
+lesson = "Generated stems are not a ground truth. An exact test must build its own mixes."
+open = "Nothing further for this use."
+evidence = ["2026-11-28_instrumental_residue"]

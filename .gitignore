@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.wav
+*.flac
+*.mp3
+*.npz
+*.npy
+*.pkl
+*.bundle
+local/

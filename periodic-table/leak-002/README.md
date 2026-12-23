@@ -1,0 +1,30 @@
+[Index](../../INDEX.md) / Periodic Table of Sound / Voice hidden in other stems
+
+# Full tracks and weighted frames
+
+| Verdict | In its own project | Date | Experiment |
+|---|---|---|---|
+| **Did not hold up** | not adopted | 2026-11-26 | `leak-002` |
+
+## What was tried
+
+Use whole songs, and also give loud drum hits less weight.
+
+## What happened
+
+Whole songs improved the limit to -30 dB. The weighted version passed every test, yet read -92.5 dB where the simple one read -23.9 dB.
+
+## What it taught us
+
+It passed because the test leak was unrealistic: it looked where real leakage is not. It was refused although the written rule allowed it.
+
+## What stays open
+
+A more realistic test leak, tried next.
+
+## Evidence
+
+- [Full original record](record.md)
+- [Files of the experiment](files/): 6
+- Source: Periodic Table of Sound, commit `c63aac6`, `docs/research_journal.md`
+- Terms: [glossary](../../docs/GLOSSARY.md)

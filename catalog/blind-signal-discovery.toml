@@ -1,0 +1,261 @@
+# Failed experiments of one project. Rules for these texts: docs/EDITING.md
+
+[[experiment]]
+id = "v02-holdout"
+title = "Version 0.2 on four untouched events"
+theme = "Early versions"
+verdict = "mixed"
+status = "mixed, more false alarms"
+tried = "Compare frozen versions 0.1 and 0.2 once on four gravitational-wave events."
+result = "Version 0.2 found 2 of 4 events against 1 of 4, but false alarms per window rose from 1.61 to 2.57 %."
+lesson = "Finding one more event while raising more alarms does not prove a better detector."
+open = "Produced by code from before the audit; the numbers have not been recomputed (see the erratum in the evidence folder)."
+source = "docs/AUDIT_ERRATUM_47a5475.md"
+evidence = ["v02_holdout"]
+
+[[experiment]]
+id = "v03-regime-gating"
+title = "Skip the time when the noise changes"
+theme = "Early versions"
+verdict = "mixed"
+status = "harmful side effect"
+tried = "Exclude stretches where the background looks unstable."
+result = "It calmed noise storms, but detection of a steady 80-second tone fell from 100 to 30 %, and to 10 % in the other mode."
+lesson = "A guard against changing noise also threw away long signals."
+open = "Produced by code from before the audit; the numbers have not been recomputed (see the erratum in the evidence folder)."
+source = "docs/AUDIT_ERRATUM_47a5475.md"
+evidence = ["v03_phase1"]
+
+[[experiment]]
+id = "v03-adaptive-phase2"
+title = "Relearn the background after a change"
+theme = "Early versions"
+verdict = "no"
+status = "criteria failed"
+tried = "Recalibrate automatically when the noise changes."
+result = "Three of six criteria failed: surviving false alarms 2.17 % against 1.5 %, chirps after recovery 80 % against 90 %, and 4.97 % against 2.0 % on real data."
+lesson = "Being available again is not the same as working as well as before."
+open = "Produced by code from before the audit; the numbers have not been recomputed (see the erratum in the evidence folder)."
+source = "docs/AUDIT_ERRATUM_47a5475.md"
+evidence = ["v03_phase2"]
+
+[[experiment]]
+id = "v03-adaptive-phase2b"
+title = "The second adaptive design"
+theme = "Early versions"
+verdict = "no"
+status = "criteria failed"
+tried = "Relearn in stages and watch for slow signals and glitches separately."
+result = "Three of seven criteria failed. No clean chirp was recovered after the change, and a confirmed event was lost."
+lesson = "An outdated reference kept calling clean noise a glitch."
+open = "A corrected version fixed part of this. Produced by code from before the audit; the numbers have not been recomputed (see the erratum in the evidence folder)."
+source = "docs/AUDIT_ERRATUM_47a5475.md"
+evidence = ["v03_phase2b", "v03_phase2b_corrected"]
+
+[[experiment]]
+id = "adaptive-contamination"
+title = "The background learned the signal"
+theme = "Learning the background safely"
+verdict = "no"
+status = "cause found, repair open"
+tried = "Replay the adaptive case and trace what entered its calibration."
+result = "Four injected signals entered the background sample. The threshold rose to 163.8 and six later signals were missed. With clean noise in their place it fell to 1.66 and five of six came back."
+lesson = "A detector that learns from its own stream can learn to ignore what it looks for."
+open = "A practical admission rule."
+source = "docs/ADAPTIVE_ADMISSION_TRACE_FINDINGS_2026-11-27.md docs/adaptive_admission_trace_protocol_2026-11-27.md docs/HISTORICAL_ADAPTIVE_REPLAY_FINDINGS_2026-11-26.md"
+evidence = ["adaptive_admission_trace", "historical_adaptive_followup"]
+
+[[experiment]]
+id = "post-shift-union"
+title = "Combined search after a noise change"
+theme = "Learning the background safely"
+verdict = "no"
+status = "open limitation"
+tried = "Check the combined detector on noise alone after the background has changed."
+result = "It raised an alarm on 127 of 127 noise windows; one of its parts alone raised none."
+lesson = "One part with an old reference spoiled the whole combination."
+open = "Not repaired."
+source = "docs/HISTORICAL_ADAPTIVE_REPLAY_FINDINGS_2026-11-26.md docs/CURRENT_LIMITATIONS.md"
+evidence = ["historical_adaptive_replay"]
+
+[[experiment]]
+id = "tail-quarantine"
+title = "Refuse suspicious background blocks"
+theme = "Learning the background safely"
+verdict = "no"
+status = "rejected"
+tried = "Reject a whole block when its largest value is far above the rest."
+result = "It refused all three noisy backgrounds, lost 13 detections there and still let one contaminated block in."
+lesson = "Zero alarms means nothing when no time is being watched."
+open = "Do not retune it on the same pilot data."
+source = "docs/BLOCK_TAIL_GUARD_FINDINGS_2026-11-27.md docs/block_tail_guard_protocol_2026-11-27.md"
+evidence = ["block_tail_guard"]
+
+[[experiment]]
+id = "background-age-limit"
+title = "Let the background expire"
+theme = "Learning the background safely"
+verdict = "no"
+status = "no usable rule"
+tried = "Discard the learned background after a fixed age or when the state is known to change."
+result = "Age alone missed an unannounced change. After relearning, late target signals in the line-noise case were found in 0 of 15 cases."
+lesson = "A fresh calibration can be available and still blind."
+open = "The tested limit of 2,400 seconds is not validated."
+source = "docs/BACKGROUND_LIFETIME_FINDINGS_2026-11-27.md docs/background_lifetime_protocol_2026-11-27.md"
+evidence = ["background_lifetime"]
+
+[[experiment]]
+id = "warning-monitor"
+title = "Warn when the noise changes"
+theme = "Learning the background safely"
+verdict = "no"
+status = "screens failed"
+tried = "Add a monitor that only warns and never changes a result."
+result = "It caught both kinds of change at once, but it also warned on stable noise in 2 of 5 runs."
+lesson = "A wanted steady tone and an unwanted hum gave identical warnings."
+open = "Kept as an annotation, not as an automatic gate."
+source = "docs/REGIME_WARNING_MONITOR_FINDINGS_2026-11-27.md docs/regime_warning_monitor_protocol_2026-11-27.md docs/WARNING_IMPACT_CONTROL_FINDINGS_2026-11-27.md"
+evidence = ["regime_warning_monitor"]
+
+[[experiment]]
+id = "gw170814-h1"
+title = "GW170814 in the Hanford detector"
+theme = "The missed event"
+verdict = "no"
+status = "missed"
+tried = "Run the current detector on a known event."
+result = "Hanford scored 1.14 against a threshold of 2.59 and missed it. Livingston scored 8.89 against 2.24 and found it."
+lesson = "A known event is a check, not a target to tune for."
+open = "The miss was mapped in detail, but its physical cause is not established."
+source = "docs/GW170814_MISS_DIAGNOSIS_2026-11-27.md docs/GW170814_CLUSTER_MAP_DIAGNOSIS_2026-11-27.md docs/GW170814_WINDOW_GRID_DIAGNOSIS_2026-11-27.md docs/gw170814_current_control_protocol_2026-11-26.md"
+evidence = ["gw170814_current_control", "gw170814_miss_analysis"]
+
+[[experiment]]
+id = "gap-link"
+title = "Bridge short gaps in a signal"
+theme = "The missed event"
+verdict = "no"
+status = "not adopted"
+tried = "Join pieces of a signal separated by one empty frame."
+result = "The event stayed missed. Found signals did not change (17 and 30 of 30), and noise alarms went from 6 to 7 of 600."
+lesson = "The gap was not what kept the event below the threshold."
+open = "No threshold sweep should follow from this."
+source = "docs/GAP_NORMALIZER_CONTROL_FINDINGS_2026-11-27.md docs/gap_normalizer_control_protocol_2026-11-27.md"
+evidence = ["gap_normalizer_controls"]
+
+[[experiment]]
+id = "slower-envelope"
+title = "A slower background estimate"
+theme = "The missed event"
+verdict = "mixed"
+status = "trade-off, not adopted"
+tried = "Follow the background over about one second."
+result = "The event's raw score doubled, but its threshold rose by half too, and the event stayed missed. Alarms on steady noise rose from 5 to 8 of 600."
+lesson = "A higher score means nothing until it is compared with its own new threshold."
+open = "An independent comparison, below."
+source = "docs/TEMPORAL_ENVELOPE_PILOT_FINDINGS_2026-11-27.md docs/temporal_envelope_pilot_protocol_2026-11-27.md"
+evidence = ["temporal_envelope_pilot"]
+
+[[experiment]]
+id = "common-budget"
+title = "Both versions at one alarm budget"
+theme = "The missed event"
+verdict = "faded"
+status = "criterion not met"
+tried = "Compare the original and the slower estimate on fresh data."
+result = "Weak bursts: 33 against 34 of 300. Weak chirps fell from 187 to 160, while strong bursts rose from 264 to 289."
+lesson = "The early gain did not repeat on the question chosen in advance."
+open = "The original stays the default. This does not prove the two are equal."
+source = "docs/COMMON_BUDGET_COMPARISON_FINDINGS_2026-11-27.md docs/common_budget_comparison_protocol_2026-11-27.md"
+evidence = ["common_budget_comparison"]
+
+[[experiment]]
+id = "two-oscillations"
+title = "See two tones instead of one"
+theme = "Two close tones"
+verdict = "no"
+status = "not separated"
+tried = "Check whether the detector's boxes separate two mixed tones."
+result = "At a gap of 96 Hz it separated 100 of 100 pairs; at 2 Hz none of 100."
+lesson = "Noticing that something is there is not the same as knowing how many things it is."
+open = "Not a universal limit of resolution."
+source = "docs/TWO_OSCILLATION_ANOMALY_FINDINGS_2026-11-27.md docs/two_oscillation_anomaly_protocol_2026-11-27.md"
+evidence = ["two_oscillation_anomaly", "two_oscillation_precluster_inspection"]
+
+[[experiment]]
+id = "blind-two-tone"
+title = "Estimate both frequencies blindly"
+theme = "Two close tones"
+verdict = "no"
+status = "exploratory, not adopted"
+tried = "Compare four settings with longer windows and peak picking."
+result = "The best setting found 97 of 432 pairs. At a gap of 2 Hz it was 5 of 72, and at 1 Hz none."
+lesson = "In this sweep, the few close successes had equal loudness and favourable positions on the frequency grid. A later matched test (matched-gap2) found exceptions, so neither is a requirement."
+open = "Fresh data that change one factor at a time."
+source = "docs/BLIND_TWO_TONE_EXPLORATORY_FINDINGS_2026-11-27.md"
+evidence = ["blind_two_tone_exploratory", "blind_two_tone_gap2_review"]
+
+[[experiment]]
+id = "matched-gap2"
+title = "What decides success at 2 Hz"
+theme = "Two close tones"
+verdict = "no"
+status = "mostly unresolved"
+tried = "Change grid position, phase, loudness and noise one at a time in 216 matched cases."
+result = "24 correct pairs, 5 wrong pairs and 187 cases without an answer."
+lesson = "In 141 of those 187 the averaged spectrum had no second peak. In 100 of the 141, at least one single moment still showed two, so averaging can hide a pair."
+open = "That count used the true frequencies afterwards, so it is not yet a method. Twelve shared base cases are not 216 independent ones."
+source = "docs/MATCHED_GAP2_FINDINGS_2026-11-28.md docs/MATCHED_GAP2_DIAGNOSIS_2026-11-28.md docs/matched_gap2_protocol_2026-11-28.md"
+evidence = ["matched_gap2", "matched_gap2_diagnosis"]
+
+[[experiment]]
+id = "peak-persistence"
+title = "Trust peaks that last"
+theme = "Two close tones"
+verdict = "no"
+status = "not a valid test"
+tried = "Accept a pair of peaks if it stays for several frames."
+result = "Lasting pairs also appeared in 12 of 12 noise maps, and one wrong pair held for five frames."
+lesson = "Overlapping frames repeat the same mistake, so lasting is not proof."
+open = "A test with independent controls."
+source = "docs/TEMPORAL_PEAK_PERSISTENCE_FINDINGS_2026-11-28.md docs/temporal_peak_persistence_protocol_2026-11-28.md"
+evidence = ["temporal_peak_persistence"]
+
+[[experiment]]
+id = "waveform-model"
+title = "Fit the waveform directly"
+theme = "Two close tones"
+verdict = "unanswered"
+status = "small study, no decision rule"
+tried = "Fit one-tone and two-tone models to the raw waveform."
+result = "Four of five two-tone cases were found within 0.1 Hz; a weak one was fitted at 85.93 and 406.30 Hz. The two-tone model also fitted noise better."
+lesson = "A richer model always fits better. That alone does not mean there are two tones."
+open = "An admission rule, tried next. Onset and envelope were known in advance."
+source = "docs/WAVEFORM_MODEL_SMOKE_FINDINGS_2026-11-28.md docs/waveform_model_smoke_protocol_2026-11-28.md"
+evidence = ["waveform_model_smoke"]
+
+[[experiment]]
+id = "second-tone-admission"
+title = "When to believe in a second tone"
+theme = "Two close tones"
+verdict = "mixed"
+status = "limited, not adopted"
+tried = "Calibrate a threshold and test it on 268 fresh records."
+result = "81 of 108 pairs accepted correctly and none wrongly, but only 10 of 36 when the second tone was four times weaker. One single tone was read as two."
+lesson = "The approach works for clear pairs and fails on the hard ones that matter."
+open = "Unknown onset, other noise and real sensors."
+source = "docs/SECOND_TONE_ADMISSION_FINDINGS_2026-11-28.md docs/second_tone_admission_protocol_2026-11-28.md"
+evidence = ["second_tone_admission"]
+
+[[experiment]]
+id = "second-tone-replication"
+title = "Repeat the calibration three times"
+theme = "Two close tones"
+verdict = "faded"
+status = "not stable enough"
+tried = "Repeat the threshold on three independent sets and compare decisions."
+result = "The three thresholds (11.27, 12.83 and 12.35) changed 12 of 108 decisions, and each accepted 1 to 4 wrong pairs."
+lesson = "A lower threshold adds right and wrong pairs together."
+open = "All rules accepted two almost identical frequencies as a pair."
+source = "docs/SECOND_TONE_CALIBRATION_REPLICATION_FINDINGS_2026-11-28.md docs/second_tone_calibration_replication_protocol_2026-11-28.md"
+evidence = ["second_tone_calibration_replication"]

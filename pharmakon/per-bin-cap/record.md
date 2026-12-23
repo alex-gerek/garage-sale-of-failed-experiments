@@ -1,0 +1,6 @@
+> Copied word for word from the source project. Only local paths, e-mail addresses and non-English names were hidden, and links to files that are not here were turned into plain text.
+
+## Per-bin cut cap (vdet_cap.py, 2026-11-24): no winner, comb-cut line CLOSED
+Cut on every YIN-voiced frame but cap the take: per bin <= a x |split vocal| (a = 1 / 0.5 / 0.25), mask depth <= b (0.5 / 0.3), per frame take energy <= r dB of Other's frame energy (−6 / −9 / −12), and two combinations. Dev (n=10), dOther / worst / dLeak: a=0.5 −0.98 / −2.56 / −5.7; a=0.25 −0.44 / −1.26 / −3.2; b=0.3 −0.31 / −0.73 / −2.6; r=−12 −0.29 / −0.79 / −2.7. Every variant is worse than split 3.3 on 9 of 10 tracks (only Neon Rain wins); the cap only scales the loss down together with the gain. Log `work\vdet_cap_dev.log`. Extra and test not run (no dev winner).
+
+Verdict on the whole "split 3.3 + comb cut from Other" line (Hybrid, per bin, sweep, Tracker v2, Diagnosis, Voicing detector, cap): with our own features every variant lies on one trade-off curve; nothing beats split 3.3 on dev with a real leakage cut. The oracle headroom (+0.5 to +1.3 dB) needs information the frame features do not carry. Stop here; reopen only with a genuinely new cue (not a new threshold).

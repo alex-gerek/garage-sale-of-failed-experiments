@@ -2,6 +2,16 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 4, 2026-12-24: stories 5 and 6
+
+Done by the consultant before publication, against the records and the code. All nine remarks were accepted.
+
+- **Story 6 claimed too much.** It said that all the harm came from cuts at unsung moments. The test shows that these cuts are a major source of harm. It does not divide the whole loss.
+- **Story 6, the table of the two halves:** the rows now say exactly where each version cuts, and the text says that the swap was not perfectly clean.
+- **Story 6:** the count of 85 % and 30 % now says what was counted. One faulty reference is named. The 52 % belong to a different tracker, not only to a different place. Two kinds of comb are kept apart.
+- **Story 5:** the description of the picture named one cause where the run cannot separate two. "The same amount" is now "the same planned amount".
+- Numbers, privacy and the closed parts of Snip: no fault found. The consultant did not rebuild the pages or run the code.
+
 ## Review 3, 2026-12-24: the four comic stories
 
 **Scope.** Codex compared the text and the panels of stories 1 to 4 with the closed records and recalculated the numbers that were computed for the stories: both curves of story 3 and the bars, shares and errors of story 4. Codex did not run the build and did not listen to recordings.

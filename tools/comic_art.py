@@ -494,7 +494,7 @@ def story_05():
     a(shape("M721 640V520M660 640H782M590 520H852", w=7) + dot(721, 520, 9, GOLD, 3))
     for x in (590, 852):
         a(shape(f"M{x} 520L{x - 40} 580M{x} 520L{x + 40} 580", w=3) + shape(f"M{x - 52} 580H{x + 52}", w=6) + brush(x, 568, "ok", GOLD, 0, .42, x > 721) + box(x - 28, 538, 56, 42, "#cfd6d8", 3) + f'<rect x="{x - 26}" y="540" width="52" height="13" fill="{GOLD}"/>')
-    a(bubble(850, 436, ["Every spot?", "How careless."], (852, 480)) + text(590, 616, "plain", 15) + text(852, 616, "fussy", 15) + text(590, 440, "the same paint", 16))
+    a(bubble(850, 436, ["Every spot?", "How careless."], (852, 480)) + text(590, 616, "plain", 15) + text(852, 616, "fussy", 15) + lines(590, 436, ["the same", "planned paint"], 16))
     # 5
     a(panel(4, 680, 952, 352, 5, ["The fussy brush left more voice in the music. In every excerpt. At every grade of fussiness."]))
     a(shape("M60 960H560", w=4) + text(310, 750, "voice left in the music, compared with the plain brush", 15))
@@ -565,8 +565,8 @@ def story_06():
     a(thread(30, 450, 440, 16, RED, 0) + text(446, 486, "the singer", 14, anchor="end", color=RED) + thread(196, 450, 552, 18, BLUE, 2, 8) + text(446, 600, "a synthesizer", 14, anchor="end", color="#3f6f86"))
     a(hunter(110, 640, "ok", .85) + bubble(110, 498, ["Got you!"], (110, 536)))
     # 4
-    a(panel(486, 332, 470, 336, 4, ["It caught the singer 40 % of the time.", "Glasses? No help. A quieter place? Better."]))
-    for i, (v, t) in enumerate(((40.2, ["in the full", "song"]), (39.3, ["the same,", "with glasses"]), (52.3, ["in the voice we had", "already split off"]))):
+    a(panel(486, 332, 470, 336, 4, ["It caught the singer 40 % of the time.", "Glasses? No help. A different hunter: 52 %."]))
+    for i, (v, t) in enumerate(((40.2, ["in the full", "song"]), (39.3, ["the same,", "with glasses"]), (52.3, ["another hunter, on", "the split-off voice"]))):
         x = 560 + i * 154
         a(box(x - 34, round(596 - v * 2.0, 1), 68, round(v * 2.0, 1), (GREY, GREY, GOLD)[i], 0) + text(x, round(586 - v * 2.0, 1), f"{v:.0f} %", 19, bold=True) + lines(x, 620, t, 14, 19))
     a(shape("M500 596H942", w=3) + text(721, 428, "sung moments with the right note", 15))
@@ -578,20 +578,20 @@ def story_06():
         x, h = 108 + i * 166, abs(v) * 46
         a(box(x - 40, round(y0 - h if v > 0 else y0, 1), 80, round(h, 1), TEAL if v > 0 else RED, 0) + text(x, round(y0 - h - 9 if v > 0 else y0 + h + 21, 1), f"{v:+.2f} dB".replace("-", "\u2212"), 18, bold=True)
           + lines(x, 994, [t, u], 13, 18))
-    a(box(716, 750, 224, 258, WHITE, 8) + lines(828, 782, ["Give it the true", "moments to cut, and its", "own melody is good", "enough: +0.49 dB."], 16, 25) + shape("M740 876H916", w=2.5) + lines(828, 906, ["The harm came from", "cutting where there", "was no clear", "sung note."], 16, 25, bold=True))
+    a(box(716, 750, 224, 258, WHITE, 8) + lines(828, 782, ["Cut only at the true", "moments, and its own", "melody is good enough", "to help."], 16, 25) + shape("M740 876H916", w=2.5) + lines(828, 906, ["Cuts where there was", "no clear sung note", "did great harm."], 16, 25, bold=True))
     # 6
-    a(panel(4, 1044, 952, 356, 6, ["So the hunter could follow a melody. It often did not know when there was none.", "Where nobody clearly sang, it caught an instrument, and we cut a hole in the music."]))
+    a(panel(4, 1044, 952, 356, 6, ["So the hunter could follow a melody. It often did not know when there was none.", "Where there was no clear sung note, we cut anyway, and that hurt the music."]))
     for y, t, segs, c in ((1168, "clear sung notes", ((190, 90), (430, 60)), RED), (1226, "the hunter: \u201cVoice!\u201d", ((190, 90), (306, 72), (396, 130), (556, 66)), GOLD)):
         a(text(30, y + 5, t, 14, anchor="start") + shape(f"M190 {y}H640", w=3, color=GREY) + "".join(box(x, y - 14, w, 28, c, 4) for x, w in segs))
-    a("".join(scissors(x, 1280, 0) for x in (342, 411, 508, 589)) + text(30, 1282, "harmful cuts", 14, anchor="start") + text(415, 1330, "(a sketch, not a measurement)", 13, color="#756b5b"))
+    a("".join(scissors(x, 1280, 0) for x in (342, 411, 508, 589)) + text(30, 1282, "cuts without a note", 14, anchor="start") + text(415, 1330, "(a sketch, not a measurement)", 13, color="#756b5b"))
     a(hunter(850, 1380, "oh", 1.0, flip=-1) + bubble(806, 1186, ["There! And there!", "And there! No?"], (850, 1256)))
     a(lines(30, 1362, ["New question: when does somebody sing? We tried 33 rules.", "None was good enough. That is another table in this garage."], 15, 22, anchor="start"))
     a(closing(1412, 7, is_open=True))
     return W, 1708, "The Melody Hunter", (
         "Seven panels. 1: a program takes a song apart into voice, drums, bass and the rest; some voice is still in the rest. 2: a melody is a thread; with the melody read from the clean voice, the voice came out 5 decibels better. "
-        "3: a small hunter with a hat and a net goes into the song and says: got you, but the thread nearest to its net is a synthesizer. 4: a chart with real measurements: the right note in 40 percent of the sung moments, 39 with glasses, 52 when it listened to the voice already split off. "
+        "3: a small hunter with a hat and a net goes into the song and says: got you, but the thread nearest to its net is a synthesizer. 4: a chart with real measurements: the right note in 40 percent of the sung moments, 39 with glasses, 52 for a different hunter that listened to the voice already split off. "
         "5: a chart with real measurements: cutting along its melody makes the rest of the music 2.07 decibels worse; with the true melody and the true moments it gains 0.66; with its own melody at the true moments it gains 0.49; cutting only where there is no clear sung note loses 2.55. "
-        "6: the hunter could follow a melody but often did not know when there was none, and holes were cut in the music. The new question is when somebody sings; 33 rules were tried and none was good enough. "
+        "6: the hunter could follow a melody but often did not know when there was none, and cuts at such moments hurt the music. The new question is when somebody sings; 33 rules were tried and none was good enough. "
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 

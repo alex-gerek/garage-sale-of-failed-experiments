@@ -1,14 +1,14 @@
 # 6. The Melody Hunter
 
-![Comic in seven panels: a small hunter with a net tries to follow the melody of the singer through a song. It often catches a synthesizer. In the end its melody is good enough, but it also cuts where there is no clear sung note, and that damages the music.](06_hunter.svg)
+![Comic in seven panels: a small hunter with a net tries to follow the melody of the singer through a song. It often catches a synthesizer. In the end its melody is good enough to help, but it also cuts where there is no clear sung note, and those cuts damage the music.](06_hunter.svg)
 
 ---
 
 # The full explanation
 
-**In short.** If you know the melody of the singer, you can use it to take the voice out of a song. With the melody read from the clean voice this worked. In a real song we had to find the melody ourselves, and we spent our effort on finding it better. Then we split the error into two parts. The melody was already good enough. The harm came from cutting at moments where there was no clear sung note.
+**In short.** If you know the melody of the singer, you can use it to take the voice out of a song. With the melody read from the clean voice this worked. In a real song we had to find the melody ourselves, and we spent our effort on finding it better. Then we tested the two parts of the method separately. At the right moments, our melody was already good enough to help. The cuts at moments without a clear sung note did great harm.
 
-**What you can reuse:** the working cut, five trackers with their scores, and a simple way to find out which half of a two-part method is broken before you repair the wrong one.
+**What you can reuse:** the working cut, five trackers with their scores, and a simple way to look at the two halves of a method separately before you spend your time on one of them.
 
 ## 1. The problem
 
@@ -48,29 +48,29 @@ From here on, the comb was used in a more careful way. It no longer built the vo
 
 The best hunter found the right note clearly more often. And the finished Other still lost about 2 dB. Even the careful pair, which seldom raised a false alarm, lost 0.9 dB.
 
-## 4. Which half was broken?
+## 4. Which half did the harm?
 
-A cut needs two answers: *which note?* and *is there a note at all?* We had a reference for both, made from the clean lead voice. So we replaced one answer at a time. The change of the quality of Other, average of ten excerpts:
+A cut needs two answers: *which note?* and *is there a note at all?* We had a reference for both, made from the clean lead voice. So we used the reference for one or both of them. The change of the quality of Other, average of ten excerpts:
 
-| Which note? | Is there a note? | Change | Worst excerpt |
+| Note taken from | Cut at the moments where | Change | Worst excerpt |
 |---|---|---:|---:|
-| reference | reference | **+0.66 dB** | 0.00 dB |
-| reference | hunter | +0.54 dB | 0.00 dB |
-| **hunter** | reference | **+0.49 dB** | 0.00 dB |
-| hunter | hunter | **−2.07 dB** | −4.38 dB |
-| hunter | only the moments where the reference has no note | **−2.55 dB** | −4.85 dB |
+| reference | the reference has a note | **+0.66 dB** | 0.00 dB |
+| reference | both have a note | +0.54 dB | 0.00 dB |
+| **hunter** | both have a note | **+0.49 dB** | 0.00 dB |
+| hunter | the hunter has a note | **−2.07 dB** | −4.38 dB |
+| hunter | the hunter has a note and the reference says there is none | **−2.55 dB** | −4.85 dB |
 
-In the second row, nothing is cut where the reference has no note, because then there is no note to cut at. So this row also has no false alarms.
+The swap is not perfectly clean. In the second row, nothing can be cut where the reference has no note, so the false alarms disappear there too. And the reference has a third answer besides "note" and "no note": "not sure". The fourth row also cuts at such moments, the fifth does not.
 
-**Read the third row again.** The hunter had the right note only about half of the time, and that was enough. No excerpt got worse. Everything that was lost was lost in the last row.
+**Read the third row again.** The hunter had the right note only about half of the time, and that was enough for a gain. No excerpt got worse. The last row shows the opposite: cuts where the reference says "no note" cost 2.55 dB on their own.
 
 ## 5. Why did it not work?
 
-- **Proven here:** the loss came from cuts at moments that the reference calls unsung. The hunter found a voice in 33 to 63 % of all moments. The reference has a sung note in 0 to 33 %.
+- **What the test shows:** cuts at the moments that the reference calls unsung are a major source of the harm. It does not divide the whole loss exactly, because changes in SI-SDR cannot simply be added up. The hunter found a voice in 33 to 63 % of all moments. The reference has a sung note in 0 to 33 %.
 - **Our reading:** the two kinds of mistakes do not cost the same. A cut in the right place removes a small leftover. A cut in the wrong place removes a tone that an instrument is playing.
-- **Take care with the word "unsung".** The reference is strict. It accepts only clean, certain notes. In 50 to 80 % of the moments the lead voice is doing something, for example a breath, a consonant or an unclear note. A later count showed that the cut reduced the error in 85 % of the sung moments and also in 30 % of the "unsung" ones. So "no clear sung note" is correct, and "nobody was singing" would be too much.
+- **Take care with the word "unsung".** The reference is strict. It accepts only clean, certain notes. In 50 to 80 % of the moments the lead voice is doing something, for example a breath, a consonant or an unclear note. A later count looked at the moments where the hunter proposed a cut. The cut lowered the error of Other in 85 % of those that the reference calls sung, and also in 30 % of those it calls unsung. So "no clear sung note" is correct, and "nobody was singing" would be too much. In the excerpt with 0 %, the reference itself was at fault: its lead voice file was silent, and the voice was in another part.
 
-The scores in section 3 had told us half of it. The best hunter had the most right notes and also the most false alarms. We had looked at the first column.
+The scores in section 3 had told us half of it. The best hunter had the most right notes and also the most false alarms. We had worked on the first column.
 
 ## 6. What we changed
 
@@ -82,10 +82,10 @@ The scores in section 3 had told us half of it. The best hunter had the most rig
 
 These are our recommendations.
 
-1. **If a method needs two answers, replace one at a time by the truth.** It took a table of five rows to see that we had worked on the wrong half.
+1. **If a method needs two answers, replace one at a time by the truth.** It took a table of five rows to see that better notes were not what we needed most. Check what your swap really changes: ours was not perfectly clean.
 2. **Do it before you improve anything.** We built better trackers first and asked this question afterwards.
 3. **Look at false alarms as closely as at hits.** Ask what each of the two mistakes costs in the finished sound.
-4. **Test a building block with perfect input first.** If the comb had failed with the true melody, no tracker could have saved it.
+4. **Test a building block with perfect input first.** Test each version of it, too. Our first comb built the voice, the later one only cut leftovers. These are two different tests.
 5. **Better scores in the middle do not promise a better result at the end.** Measure the end.
 
 ## 8. Limits

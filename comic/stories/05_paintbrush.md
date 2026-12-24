@@ -1,12 +1,12 @@
 # 5. The Fussy Paintbrush
 
-![Comic in seven panels: a sung note is a ladder of tones. A plain brush paints every step, a fussy brush paints only the steps that stand out. With the same amount of paint the fussy brush leaves more voice in the music in every excerpt, because the steps that stand out often belong to an instrument.](05_paintbrush.svg)
+![Comic in seven panels: a sung note is a ladder of tones. A plain brush paints every step, a fussy brush paints only the steps that stand out. With the same amount of paint the fussy brush leaves more voice in the music in every excerpt. Its strictest choice meets instruments more often, and every skipped step keeps its voice.](05_paintbrush.svg)
 
 ---
 
 # The full explanation
 
-**In short.** Our program leaves a little of the voice in the music. We tried to move the rest over by using the melody: a sung note consists of tones at known places. One version treated all these places alike. The other chose only the places where a tone stood out clearly. With the same amount of added sound, the choosing version left 4.7 to 6.7 dB more voice in the music, in every one of the 70 main excerpts. The clearest tones were often not the voice.
+**In short.** Our program leaves a little of the voice in the music. We tried to move the rest over by using the melody: a sung note consists of tones at known places. One version treated all these places alike. The other chose only the places where a tone stood out clearly. With the same planned amount of added sound, the choosing version left 4.7 to 6.7 dB more voice in the music, in every one of the 70 main excerpts. The clearest tones were often not the voice, and the places it skipped kept theirs.
 
 **What you can reuse:** a fair way to test any selector (against a version that does not choose but spends the same amount), a simple count that shows what a selector really selects, and a warning about trial runs.
 
@@ -33,7 +33,7 @@ The hope was simple. A step that stands out from its surroundings should be a le
 
 ## 3. The test
 
-A selector that paints less will nearly always take less music by mistake. That alone proves nothing. So the opponent was a **plain brush with the same amount of paint**: it painted every step of the ladder, but more weakly, so that the added energy was the same in every recording.
+A selector that paints less will nearly always take less music by mistake. That alone proves nothing. So the opponent was a **plain brush with the same amount of paint**: it painted every step of the ladder, but more weakly, so that both added the same energy to the spectrum in every recording. In the finished sound the amounts differ a little (section 8).
 
 `strength of the plain brush = √( energy the fussy brush adds / energy of painting everything )`
 
@@ -43,7 +43,7 @@ The two main sets have 35 excerpts each. Two more sets, with 54 excerpts of whol
 
 ## 4. What happened
 
-Fussy brush minus plain brush, same amount of paint:
+Fussy brush minus plain brush, same planned amount of paint:
 
 | | Needed | A bit fussy | Fussy | Very fussy |
 |---|---:|---:|---:|---:|

@@ -15,7 +15,7 @@ Each story is one page: first the comic, then the full explanation.
 | 3 | [The Very Good Iron](stories/03_iron.md) | We made the quiet hints loud, perhaps the bad ones too |
 | 4 | [The Longer Memory](stories/04_memory.md) | It remembered more, and the sound got worse |
 | 5 | [The Fussy Paintbrush](stories/05_paintbrush.md) | It chose what was clear, and clear was often not the voice |
-| 6 | [The Melody Hunter](stories/06_hunter.md) | We improved the half that was not broken |
+| 6 | [The Melody Hunter](stories/06_hunter.md) | We worked on the right notes, and the false alarms did great harm |
 | 7 | The Perfect Pitch | *To be continued* |
 
 Many more stand in the garage behind it. The rest of this page says how the comic is made.

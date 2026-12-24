@@ -44,7 +44,7 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <td width="50%" valign="top">
 <p align="center"><b><a href="comic/stories/06_hunter.md">6. The Melody Hunter</a></b></p>
 <a href="comic/stories/06_hunter.md"><img src="comic/art/peek_06.svg" width="420" alt="Panels from story 6: a hunter with a net follows a synthesizer instead of the singer"></a>
-<p>We taught it to follow the singer. We forgot to ask when the singer sings.</p>
+<p>It caught more and more right notes. It also shouted "Voice!" far too often.</p>
 </td>
 </tr>
 </table>

@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-labelledby="t d">
-<title id="t">Next: The Fussy Paintbrush</title>
-<desc id="d">A paintbrush with a doubtful face in a cone of light in a dark garage. It chose every spot with great care. It chose badly.</desc>
+<title id="t">Next: The Perfect Pitch</title>
+<desc id="d">A smiling tuning fork in a cone of light in a dark garage. It always knew the right note. That was not enough.</desc>
 <rect width="960" height="300" fill="#fffdf7"/>
 <rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="#2f2926" stroke-width="4"/>
 <path d="M480 4L250 294H710Z" fill="#f3dfae" stroke="#2f2926" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M30 268H930" fill="none" stroke="#b8ad99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="rotate(16 480 170)">
-<rect x="467" y="40" width="26" height="92" rx="12" fill="#b23f30" stroke="#2f2926" stroke-width="3"/>
-<rect x="444" y="126" width="72" height="58" rx="6" fill="#cfd6d8" stroke="#2f2926" stroke-width="3"/>
-<circle cx="465" cy="146" r="4" fill="#2f2926" stroke="#2f2926" stroke-width="0"/><circle cx="495" cy="146" r="4" fill="#2f2926" stroke="#2f2926" stroke-width="0"/><path d="M476 160a4 5 0 1 0 8 0a4 5 0 1 0 -8 0" fill="none" stroke="#2f2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M446 184Q440 224 472 252Q514 232 514 184Z" fill="#dc9a3e" stroke="#2f2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M464 188Q462 214 472 234M484 188V230M500 188Q500 210 492 226" fill="none" stroke="#2f2926" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<path d="M446 52V136Q446 168 480 168Q514 168 514 136V52M480 168V262" fill="none" stroke="#2f2926" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M446 52V136Q446 168 480 168Q514 168 514 136V52M480 168V262" fill="none" stroke="#cfd6d8" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="480" cy="176" r="30" fill="#cfd6d8" stroke="#2f2926" stroke-width="3"/>
+<circle cx="469" cy="170" r="4" fill="#2f2926" stroke="#2f2926" stroke-width="0"/><circle cx="491" cy="170" r="4" fill="#2f2926" stroke="#2f2926" stroke-width="0"/><path d="M471 182Q480 190 489 182" fill="none" stroke="#2f2926" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M414 70q-14 20 0 40M394 60q-20 30 0 60M546 70q14 20 0 40M566 60q20 30 0 60" fill="none" stroke="#dc9a3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="140" y="70" font-size="30" text-anchor="middle" fill="#dc9a3e" font-weight="700">NEXT</text>
-<text x="140" y="104" font-size="20" text-anchor="middle" fill="#fffdf7">Story 5</text>
-<text x="828" y="70" font-size="20" text-anchor="middle" fill="#fffdf7">It chose every spot</text><text x="828" y="96" font-size="20" text-anchor="middle" fill="#fffdf7">with great care.</text><text x="828" y="122" font-size="20" text-anchor="middle" fill="#fffdf7"></text><text x="828" y="148" font-size="20" text-anchor="middle" fill="#fffdf7">It chose badly.</text>
+<text x="140" y="104" font-size="20" text-anchor="middle" fill="#fffdf7">Story 7</text>
+<text x="828" y="70" font-size="20" text-anchor="middle" fill="#fffdf7">It always knew</text><text x="828" y="96" font-size="20" text-anchor="middle" fill="#fffdf7">the right note.</text><text x="828" y="122" font-size="20" text-anchor="middle" fill="#fffdf7"></text><text x="828" y="148" font-size="20" text-anchor="middle" fill="#fffdf7">That was not enough.</text>
 </svg>

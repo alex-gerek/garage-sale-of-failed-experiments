@@ -22,6 +22,10 @@ The model was sound; the tracker followed synth leads.
 
 Finding the voice's pitch in a mix.
 
+## In the comic
+
+[Story 6](../../comic/stories/06_hunter.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

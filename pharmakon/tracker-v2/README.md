@@ -22,6 +22,10 @@ The pitch was already good enough. The loss came from cutting where nobody sang.
 
 Deciding when the voice sings.
 
+## In the comic
+
+[Story 6](../../comic/stories/06_hunter.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

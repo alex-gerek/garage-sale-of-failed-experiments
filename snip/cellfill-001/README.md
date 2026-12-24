@@ -26,6 +26,10 @@ It does not show that every way of choosing must fail.
 
 - [A softer harmonic fill](../../snip/softfill-001/README.md): helped, but not safely
 
+## In the comic
+
+[Story 5](../../comic/stories/05_paintbrush.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

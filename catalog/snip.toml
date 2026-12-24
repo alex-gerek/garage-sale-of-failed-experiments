@@ -526,7 +526,6 @@ closed = true
 
 [[experiment]]
 id = "remixsel-001"
-comic = 7
 title = "Training on voices over other songs"
 theme = "Models and training"
 verdict = "mixed"
@@ -684,7 +683,6 @@ closed = true
 
 [[experiment]]
 id = "wide-001"
-comic = 6
 title = "A network four times wider"
 theme = "Models and training"
 verdict = "mixed"
@@ -698,7 +696,6 @@ closed = true
 
 [[experiment]]
 id = "maskcal-001"
-comic = 8
 title = "Recalibrate a timid mask"
 theme = "Models and training"
 verdict = "no"
@@ -712,7 +709,6 @@ closed = true
 
 [[experiment]]
 id = "stereoout-001"
-comic = 9
 title = "A stereo correction at the output"
 theme = "Recent corrections of the Snip mask"
 verdict = "mixed"
@@ -752,7 +748,6 @@ closed = true
 
 [[experiment]]
 id = "tfread-001"
-comic = 10
 title = "Is it worth building a time-and-frequency network?"
 theme = "Recent corrections of the Snip mask"
 verdict = "unanswered"
@@ -766,7 +761,6 @@ closed = true
 
 [[experiment]]
 id = "nbrscreen-001"
-comic = 11
 title = "Neighbours in time and frequency together"
 theme = "Recent corrections of the Snip mask"
 verdict = "no"
@@ -780,7 +774,6 @@ closed = true
 
 [[experiment]]
 id = "timebin-001"
-comic = 12
 title = "A small correction from neighbouring moments"
 theme = "Recent corrections of the Snip mask"
 verdict = "mixed"

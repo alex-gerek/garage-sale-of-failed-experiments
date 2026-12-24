@@ -14,9 +14,11 @@ Each story is one page: first the comic, then the full explanation.
 | 2 | [The Compass That Points at Itself](stories/02_compass.md) | We followed the error and lost the sound |
 | 3 | [The Very Good Iron](stories/03_iron.md) | We made the quiet hints loud, perhaps the bad ones too |
 | 4 | [The Longer Memory](stories/04_memory.md) | It remembered more, and the sound got worse |
-| 5 | The Fussy Paintbrush | *To be continued* |
+| 5 | [The Fussy Paintbrush](stories/05_paintbrush.md) | It chose what was clear, and clear was often not the voice |
+| 6 | [The Melody Hunter](stories/06_hunter.md) | We improved the half that was not broken |
+| 7 | The Perfect Pitch | *To be continued* |
 
-Seven more stand in the garage behind it. The rest of this page says how the comic is made.
+Many more stand in the garage behind it. The rest of this page says how the comic is made.
 
 ## The idea in short
 
@@ -34,7 +36,7 @@ Snip is never shown and never explained. Three things stand for it:
 - **The sheep with scissors.** Now and then it looks out of the box. It never speaks and answers no questions.
 - **The door** with the sign LAB, DO NOT ENTER. The sheep carries bags marked FAILED out of it. That is where the things on the tables come from.
 
-The last panel of every story shows the sheep, the bag and the door. No panel, caption or text shows how Snip is built or what works inside it. A small hint is allowed only if the story cannot be understood without it, and the owner decides. Settings and measurements of the product stay out. We tease, but we never claim anything about Snip that is not true.
+The last panel of every story shows the sheep, the bag and the door. If the story comes from one of the open projects, the sign on the door says OPEN, PLEASE COME IN. No panel, caption or text shows how Snip is built or what works inside it. A small hint is allowed only if the story cannot be understood without it, and the owner decides. Settings and measurements of the product stay out. We tease, but we never claim anything about Snip that is not true.
 
 ## Characters
 

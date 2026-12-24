@@ -35,7 +35,7 @@ A fact is therefore written once. If a page is wrong, the catalogue entry is cor
 | `source` | Where the record is, if it is not a research journal |
 | `evidence` | Folders or files copied from the source |
 | `closed`, `date` | For Snip only: the record is not published, so the date stands here |
-| `comic` | Number of the item in issue 1 of the comic, if there is one |
+| `comic` | Number of the story in the comic, if there is one |
 
 Naming another experiment by its id in any text links the two pages automatically.
 

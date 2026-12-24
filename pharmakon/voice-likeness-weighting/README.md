@@ -22,6 +22,10 @@ The low harmonics decide the search, and the weights hardly touched them.
 
 Nothing further here.
 
+## In the comic
+
+[Story 6](../../comic/stories/06_hunter.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

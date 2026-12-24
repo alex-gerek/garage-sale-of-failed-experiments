@@ -119,6 +119,7 @@ evidence = []
 
 [[experiment]]
 id = "pitch-contour-on-mix"
+comic = 6
 title = "Follow the pitch of the voice in the mix"
 theme = "Splitting a mix into stems"
 verdict = "no"
@@ -197,6 +198,7 @@ evidence = ["whisper_rule.py"]
 
 [[experiment]]
 id = "voice-likeness-weighting"
+comic = 6
 title = "Favour voice-like sound before tracking"
 theme = "Cutting the voice out by its pitch"
 verdict = "no"
@@ -223,6 +225,7 @@ evidence = ["hybrid_sep_eval.py", "hybrid_bin_eval.py", "hybrid_sweep.py", "hybr
 
 [[experiment]]
 id = "tracker-v2"
+comic = 6
 title = "A better pitch tracker"
 theme = "Cutting the voice out by its pitch"
 verdict = "no"

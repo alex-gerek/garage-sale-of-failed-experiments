@@ -35,13 +35,25 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>We gave the network a memory. It loved its notes. The music did not.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/05_paintbrush.md">5. The Fussy Paintbrush</a></b></p>
+<a href="comic/stories/05_paintbrush.md"><img src="comic/art/peek_05.svg" width="420" alt="Panels from story 5: a brush that chooses where to paint leaves more voice in the music than a plain one"></a>
+<p>It chose every spot with great care. It chose badly.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/06_hunter.md">6. The Melody Hunter</a></b></p>
+<a href="comic/stories/06_hunter.md"><img src="comic/art/peek_06.svg" width="420" alt="Panels from story 6: a hunter with a net follows a synthesizer instead of the singer"></a>
+<p>We taught it to follow the singer. We forgot to ask when the singer sings.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: a paintbrush with a doubtful face in a dark garage. It chose every spot with great care. It chose badly.](comic/art/next.svg)
+![Next: a smiling tuning fork in a dark garage. It always knew the right note. That was not enough.](comic/art/next.svg)
 
-Paint only where it is needed. What could go wrong?
+What if somebody simply told us the right note?
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

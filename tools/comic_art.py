@@ -146,13 +146,13 @@ def sheep_in_box(x, y):
     return out + box(x - 66, y - 82, 132, 82, "#c99f6a", 3) + stamp(x, y - 40, "NOT FOR SALE", angle=-4, size=13)
 
 
-def closing(y, n, h=292):
-    """The last panel of every story: where the failures come from."""
+def closing(y, n, h=292, is_open=False):
+    """The last panel of every story: where the failures come from. is_open: the project is open, so is the door."""
     f = y + h - 26
-    out = panel(4, y, 952, h, n, ["Where do all these things come from? Do not ask the sheep."])
+    out = panel(4, y, 952, h, n, ["This one comes from an open workshop. Go in and look, the sheep will not mind." if is_open else "Where do all these things come from? Do not ask the sheep."])
     # the laboratory
     out += box(70, f - 190, 130, 190, "#7d8f93", 0) + box(82, f - 178, 106, 178, "#93a5a8", 0, 2) + dot(174, f - 84, 6, GOLD, 2.5)
-    out += box(90, f - 166, 90, 72, GOLD, 4) + lines(135, f - 145, ["LAB", "DO NOT", "ENTER"], 15, 20, bold=True)
+    out += box(90, f - 166, 90, 72, GOLD, 4) + lines(135, f - 145, ["OPEN", "PLEASE", "COME IN"] if is_open else ["LAB", "DO NOT", "ENTER"], 15, 20, bold=True)
     out += shape(f"M206 {f}V{f - 186}", w=5, color=GOLD) + shape(f"M30 {f}H930", w=3)
     # the sheep with the rubbish
     x = 420
@@ -447,16 +447,165 @@ def story_04():
         "7: the sheep carries a bag marked failed out of the closed laboratory."), o
 
 
+def brush(x, y, mood="ok", paint=GOLD, angle=0, k=1.0, hat=False):
+    """A paintbrush with a face. (x, y) is the tip of its hair."""
+    o = shape("M-34 -68Q-40 -28 -8 0Q34 -20 34 -68Z", paint) + shape("M-16 -64Q-18 -38 -8 -18M4 -64V-22M20 -64Q20 -42 12 -26", w=2.5)
+    o += box(-13, -212, 26, 92, RED, 12) + box(-36, -126, 72, 58, "#cfd6d8", 6) + face(0, -106, mood, 15)
+    if hat:  # the fussy one wears glasses
+        o += "".join(f'<circle cx="{s * 15}" cy="-106" r="11" fill="none" stroke="{INK}" stroke-width="3"/>' for s in (-1, 1)) + shape("M-4 -106h8", w=3)
+    return f'<g transform="translate({x} {y}) rotate({angle}) scale({k})">{o}</g>'
+
+
+def ladder(x, y, w, widths, fills, step=26):
+    """The tones of one sung note, one above the other. widths: how loud each tone is, 0 to 1."""
+    out = shape(f"M{x} {y + 6}V{y - step * len(widths) + 8}M{x + w} {y + 6}V{y - step * len(widths) + 8}", w=4, color=GREY)
+    for i, (v, c) in enumerate(zip(widths, fills)):
+        h = 5 + 13 * v
+        out += box(x, round(y - i * step - h / 2 - 6, 1), w, round(h, 1), c, 3, 2.5)
+    return out
+
+
+# cellfill-001: voice left in the music, the fussy brush minus the plain one, dB, at three grades of fussiness. Two sets of 35 excerpts. Measured.
+FUSSY = [(6.20, 6.03), (6.70, 5.58), (5.29, 4.69)]
+# Share of the painted spots where the voice is louder than the music, percent: all spots, then the three grades. Four sets of songs. Measured.
+VOICE_LED = [(61, 63, 59, 50), (61, 63, 59, 50), (54, 51, 46, 37), (53, 52, 49, 41)]
+
+
+def story_05():
+    W, o = 960, []
+    a = o.append
+    loud = (.9, .35, .75, .2, .55, .15)
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program takes the voice out of a song.", "A little of the voice stays in the music."]))
+    a(robot(100, 236) + shape("M160 160L206 132m-12 -2l12 2l-4 12M160 200L206 228m-6 -12l6 12l-13 1"))
+    a(wave(222, 132, 220, 24, RED, 4, 30) + text(332, 176, "the voice", 15))
+    a(wave(222, 234, 220, 32, BLUE, 1, 30) + "".join(shape(f"M{x} {234 - h}V{234 + h}", w=5, color=RED) for x, h in ((266, 12), (302, 16), (352, 11), (406, 15))))
+    a(text(332, 292, "the music, with bits of voice", 15))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["A sung note is a ladder of tones. So we", "know on which steps to look for the rest."]))
+    a(ladder(530, 278, 150, loud, [RED] * 6) + text(605, 308, "one sung note", 15))
+    a(shape("M700 196h44m-10 -8l10 8l-10 8") + lines(846, 156, ["Paint a step, and", "its sound moves", "from the music", "to the voice."], 17, 26))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["Two brushes. One paints every step. One", "paints only the steps that stand out."]))
+    a(ladder(26, 640, 104, loud, [GOLD] * 6) + brush(182, 640, "ok", GOLD, 0, .82) + text(182, 448, "plain", 17, bold=True))
+    a(ladder(262, 640, 104, loud, [GOLD if v > .5 else WHITE for v in loud]) + brush(420, 640, "ok", GOLD, 0, .82, True) + text(420, 448, "fussy", 17, bold=True))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["A fair race: both get the same amount", "of paint. The fussy one is sure to win."]))
+    a(shape("M721 640V520M660 640H782M590 520H852", w=7) + dot(721, 520, 9, GOLD, 3))
+    for x in (590, 852):
+        a(shape(f"M{x} 520L{x - 40} 580M{x} 520L{x + 40} 580", w=3) + shape(f"M{x - 52} 580H{x + 52}", w=6) + brush(x, 568, "ok", GOLD, 0, .42, x > 721) + box(x - 28, 538, 56, 42, "#cfd6d8", 3) + f'<rect x="{x - 26}" y="540" width="52" height="13" fill="{GOLD}"/>')
+    a(bubble(850, 436, ["Every spot?", "How careless."], (852, 480)) + text(590, 616, "plain", 15) + text(852, 616, "fussy", 15) + text(590, 440, "the same paint", 16))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["The fussy brush left more voice in the music. In every excerpt. At every grade of fussiness."]))
+    a(shape("M60 960H560", w=4) + text(310, 750, "voice left in the music, compared with the plain brush", 15))
+    for i, pair in enumerate(FUSSY):
+        for j, v in enumerate(pair):
+            x, h = 88 + i * 158 + j * 62, v * 24
+            a(box(x, round(960 - h, 1), 56, round(h, 1), (RED, GOLD)[j], 0, 2.5) + text(x + 28, round(951 - h, 1), f"+{v:.1f}", 16, bold=True) + text(x + 28, 950, "AB"[j], 16, color=(WHITE, INK)[j], bold=True))
+        a(text(147 + i * 158, 984, ("a bit fussy", "fussy", "very fussy")[i], 16))
+    a(text(310, 1014, "decibels; A and B are two sets of songs", 14, color="#756b5b"))
+    for k, (ok, t) in enumerate(((0, ["More voice left behind:", "35 of 35 in A, 35 of 35 in B."]), (1, ["A little less music taken by", "mistake: 0.2 to 0.8 dB."]), (0, ["Good enough for our program?", "Neither of the two."]))):
+        y = 748 + k * 92
+        a(box(600, y, 336, 80, WHITE, 8) + dot(628, y + 40, 13, TEAL if ok else RED, 2.5)
+          + (shape(f"M621 {y + 40}l5 6l9 -12", w=3.5, color=WHITE) if ok else shape(f"M622 {y + 34}l12 12m0 -12l-12 12", w=3.5, color=WHITE)) + lines(652, y + 34, t, 16, 24, anchor="start"))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["We looked at what it picked. The very fussy choice hit an instrument more often than", "painting everywhere did. And every skipped step keeps all its voice."]))
+    X, Y = lambda i: 112 + i * 108, lambda v: 1344 - (v - 30) * 5
+    a(shape(f"M112 {Y(50)}H436", w=3, color="#756b5b") + "".join(text(100, Y(v) + 6, f"{v} %", 15, anchor="end") for v in (40, 50, 60)))
+    a(text(28, 1158, "painted spots where the voice is the louder part", 15, anchor="start"))
+    for d in VOICE_LED[1:]:
+        a(shape("M" + "L".join(f"{X(i)} {Y(v)}" for i, v in enumerate(d)), w=4, color=RED) + "".join(dot(X(i), Y(v), 6, RED, 2) for i, v in enumerate(d)))
+    a("".join(lines(X(i), 1366, [t], 14) for i, t in enumerate(("every spot", "a bit fussy", "fussy", "very fussy"))))
+    a(lines(452, Y(50) - 4, ["50 on two", "of the sets"], 14, 18, anchor="start") + text(452, Y(41) + 5, "41", 14, anchor="start") + text(452, Y(37) + 5, "37", 14, anchor="start"))
+    a(brush(640, 1378, "oh", GOLD, 0, .86, True) + bubble(632, 1156, ["But it was so", "loud and clear!"], (640, 1200)))
+    a(sheep_in_box(836, 1376) + closing(1412, 7))
+    return W, 1708, "The Fussy Paintbrush", (
+        "Seven panels. 1: a program takes the voice out of a song, and a little of the voice stays in the music. 2: a sung note is a ladder of tones; painting a step moves its sound from the music to the voice. "
+        "3: a plain brush paints every step, a fussy brush with glasses paints only the steps that stand out. 4: both get the same amount of paint; the fussy one says: every spot? how careless. "
+        "5: a chart with real measurements: the fussy brush left 4.7 to 6.7 decibels more voice in the music than the plain one, in all 35 excerpts of both sets, and took a little less music by mistake; neither brush was good enough. "
+        "6: a chart with real measurements: with every spot painted, the voice is the louder part in 53 to 61 percent of the painted spots; with the very fussy choice only in 37 to 50 percent; a skipped step keeps all its voice. The brush says: but it was so loud and clear. "
+        "7: the sheep carries a bag marked failed out of the closed laboratory."), o
+
+
+def hunter(x, y, mood="ok", k=1.0, glasses=False, flip=1):
+    """The Melody Hunter: a round creature with a hat and a net. (x, y) is the point between its feet."""
+    o = shape("M-14 -20V0h-8M14 -20V0h8", w=4) + shape("M-34 -20V-62Q-34 -92 0 -92Q34 -92 34 -62V-20Z", "#9cb27f", 3.5) + face(0, -62, mood)
+    o += shape("M-50 -84Q0 -98 50 -84Q26 -90 24 -92Q22 -118 0 -118Q-22 -118 -24 -92Q-26 -90 -50 -84Z", "#c99f6a", 3)
+    if glasses:
+        o += "".join(f'<circle cx="{s * 13}" cy="-62" r="10" fill="none" stroke="{INK}" stroke-width="3"/>' for s in (-1, 1)) + shape("M-3 -62h6", w=3)
+    net = shape("M34 -44L78 -92", w=6, color="#8a6a42") + shape("M70 -84Q64 -122 96 -124Q124 -122 114 -92Q104 -62 70 -84Z", WHITE, 3) + shape("M80 -116L108 -80M96 -122L114 -96M72 -98L96 -76M78 -78L108 -116M72 -96L92 -122", w=1.5, color=GREY)
+    return f'<g transform="translate({x} {y}) scale({k * flip} {k})">{net}</g><g transform="translate({x} {y}) scale({k})">{o}</g>'
+
+
+def thread(x0, x1, y, amp, color, seed=0.0, w=6):
+    """A melody as a thread."""
+    pts = [(x0 + (x1 - x0) * i / 40, y + amp * (math.sin(i * .33 + seed) + .5 * math.sin(i * .81 + seed * 2)) / 1.5) for i in range(41)]
+    return shape("M" + "L".join(f"{px:.1f} {py:.1f}" for px, py in pts), w=w, color=color)
+
+
+# tracker-v2: change of the quality of the rest of the music, dB, mean of 10 excerpts. Measured.
+HUNT = [("melody by the hunter,", "moments by the hunter", -2.07), ("true melody,", "true moments", .66), ("melody by the hunter,", "true moments", .49), ("only the moments with", "no clear sung note", -2.55)]
+
+
+def story_06():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["Another program of ours takes a song apart:", "voice, drums, bass, and all the rest."]))
+    a(wave(26, 190, 96, 44, BLUE, 1, 13) + wave(29, 190, 96, 26, RED, 4, 13) + shape("M134 190h26m-9 -8l9 8l-9 8") + robot(216, 246))
+    for i, (t, c) in enumerate((("voice", RED), ("drums", GOLD), ("bass", TEAL), ("the rest", BLUE))):
+        a(shape(f"M270 190L300 {112 + i * 50}", w=2.5) + wave(308, 112 + i * 50, 76, 15, c, i + 1, 11) + text(394, 117 + i * 50, t, 15, anchor="start"))
+    a(shape("M330 246V278M352 252V272", w=5, color=RED) + text(300, 306, "some voice is still in the rest", 14))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["A melody is a thread through the song. Hold", "it, and you can pull the voice out."]))
+    a(wave(510, 170, 420, 44, BLUE, 1, 58) + thread(510, 934, 170, 26, INK, 0, 11) + thread(510, 934, 170, 26, RED, 0, 6))
+    a(lines(721, 258, ["With the melody read from the clean voice,", "the voice came out 5 dB better. A great plan!"], 15, 24))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["Only nobody hands you the clean voice. So", "we sent the Melody Hunter into the song."]))
+    a(thread(30, 450, 440, 16, RED, 0) + text(446, 486, "the singer", 14, anchor="end", color=RED) + thread(196, 450, 552, 18, BLUE, 2, 8) + text(446, 600, "a synthesizer", 14, anchor="end", color="#3f6f86"))
+    a(hunter(110, 640, "ok", .85) + bubble(110, 498, ["Got you!"], (110, 536)))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["It caught the singer 40 % of the time.", "Glasses? No help. A quieter place? Better."]))
+    for i, (v, t) in enumerate(((40.2, ["in the full", "song"]), (39.3, ["the same,", "with glasses"]), (52.3, ["in the voice we had", "already split off"]))):
+        x = 560 + i * 154
+        a(box(x - 34, round(596 - v * 2.0, 1), 68, round(v * 2.0, 1), (GREY, GREY, GOLD)[i], 0) + text(x, round(586 - v * 2.0, 1), f"{v:.0f} %", 19, bold=True) + lines(x, 620, t, 14, 19))
+    a(shape("M500 596H942", w=3) + text(721, 428, "sung moments with the right note", 15))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["We cut along the thread of the best hunter. The rest of the music got worse. Why?"]))
+    y0 = 836
+    a(text(30, 756, "quality of the rest", 15, anchor="start") + shape(f"M30 {y0}H690", w=4))
+    for i, (t, u, v) in enumerate(HUNT):
+        x, h = 108 + i * 166, abs(v) * 46
+        a(box(x - 40, round(y0 - h if v > 0 else y0, 1), 80, round(h, 1), TEAL if v > 0 else RED, 0) + text(x, round(y0 - h - 9 if v > 0 else y0 + h + 21, 1), f"{v:+.2f} dB".replace("-", "\u2212"), 18, bold=True)
+          + lines(x, 994, [t, u], 13, 18))
+    a(box(716, 750, 224, 258, WHITE, 8) + lines(828, 782, ["Give it the true", "moments to cut, and its", "own melody is good", "enough: +0.49 dB."], 16, 25) + shape("M740 876H916", w=2.5) + lines(828, 906, ["The harm came from", "cutting where there", "was no clear", "sung note."], 16, 25, bold=True))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["So the hunter could follow a melody. It often did not know when there was none.", "Where nobody clearly sang, it caught an instrument, and we cut a hole in the music."]))
+    for y, t, segs, c in ((1168, "clear sung notes", ((190, 90), (430, 60)), RED), (1226, "the hunter: \u201cVoice!\u201d", ((190, 90), (306, 72), (396, 130), (556, 66)), GOLD)):
+        a(text(30, y + 5, t, 14, anchor="start") + shape(f"M190 {y}H640", w=3, color=GREY) + "".join(box(x, y - 14, w, 28, c, 4) for x, w in segs))
+    a("".join(scissors(x, 1280, 0) for x in (342, 411, 508, 589)) + text(30, 1282, "harmful cuts", 14, anchor="start") + text(415, 1330, "(a sketch, not a measurement)", 13, color="#756b5b"))
+    a(hunter(850, 1380, "oh", 1.0, flip=-1) + bubble(806, 1186, ["There! And there!", "And there! No?"], (850, 1256)))
+    a(lines(30, 1362, ["New question: when does somebody sing? We tried 33 rules.", "None was good enough. That is another table in this garage."], 15, 22, anchor="start"))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Melody Hunter", (
+        "Seven panels. 1: a program takes a song apart into voice, drums, bass and the rest; some voice is still in the rest. 2: a melody is a thread; with the melody read from the clean voice, the voice came out 5 decibels better. "
+        "3: a small hunter with a hat and a net goes into the song and says: got you, but the thread nearest to its net is a synthesizer. 4: a chart with real measurements: the right note in 40 percent of the sung moments, 39 with glasses, 52 when it listened to the voice already split off. "
+        "5: a chart with real measurements: cutting along its melody makes the rest of the music 2.07 decibels worse; with the true melody and the true moments it gains 0.66; with its own melody at the true moments it gains 0.49; cutting only where there is no clear sung note loses 2.55. "
+        "6: the hunter could follow a melody but often did not know when there was none, and holes were cut in the music. The new question is when somebody sings; 33 rules were tried and none was good enough. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
 def next_story():
-    """To be continued: the thing for story 5, still half in the dark."""
+    """To be continued: the thing for story 7, still half in the dark."""
     x = 480
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
          shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    o += [f'<g transform="rotate(16 {x} 170)">', box(x - 13, 40, 26, 92, RED, 12), box(x - 36, 126, 72, 58, "#cfd6d8", 6), face(x, 146, "oh", 15),
-          shape(f"M{x - 34} 184Q{x - 40} 224 {x - 8} 252Q{x + 34} 232 {x + 34} 184Z", GOLD), shape(f"M{x - 16} 188Q{x - 18} 214 {x - 8} 234M{x + 4} 188V230M{x + 20} 188Q{x + 20} 210 {x + 12} 226", w=2.5), "</g>"]
-    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 5", 20, color=WHITE),
-          lines(828, 70, ["It chose every spot", "with great care.", "", "It chose badly."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Fussy Paintbrush", "A paintbrush with a doubtful face in a cone of light in a dark garage. It chose every spot with great care. It chose badly.", o
+    fork = f"M{x - 34} 52V136Q{x - 34} 168 {x} 168Q{x + 34} 168 {x + 34} 136V52M{x} 168V262"
+    o += [shape(fork, w=24), shape(fork, w=16, color="#cfd6d8"), dot(x, 176, 30, "#cfd6d8", 3), face(x, 170, "ok", 11),
+          shape(f"M{x - 66} 70q-14 20 0 40M{x - 86} 60q-20 30 0 60M{x + 66} 70q14 20 0 40M{x + 86} 60q20 30 0 60", w=4, color=GOLD)]
+    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 7", 20, color=WHITE),
+          lines(828, 70, ["It always knew", "the right note.", "", "That was not enough."], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Perfect Pitch", "A smiling tuning fork in a cone of light in a dark garage. It always knew the right note. That was not enough.", o
 
 
 def hero():
@@ -475,8 +624,9 @@ def cut(story, y, h):
     return piece
 
 
-STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04,
-           "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708)}
+STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06,
+           "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
+           "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708)}
 
 
 def render(story):

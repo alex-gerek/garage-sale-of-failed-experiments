@@ -2,6 +2,16 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 5, 2026-12-24: stories 7 and 8
+
+Done by the consultant before publication, against the records and the published paper. All twelve remarks were accepted.
+
+- **Story 7 described the calculation wrongly.** The later version does not move the sound that had stayed in the music. It adds an estimate of the missing part. The same sentence stood in story 5, which was already public. Both are corrected.
+- **Story 7:** the "true" note is now the reference note, because it is computed from the clean voice and can be wrong. A percentage of decibels is no longer called a share of the effect. The two versions of the test are kept apart.
+- **Story 8:** the published strengths of the wave fit our scores but do not explain the miss, and the text now says so. The late group of marks at Virgo is no longer called a sound. "Near the wave" is defined. The false-alarm rate is a target, not a guarantee.
+- **Story 8, data credit:** link to the license, what we changed, citation and acknowledgment are added, see [Credits](CREDITS.md).
+- Numbers, privacy and the closed parts of Snip: no fault found. The consultant did not run the detector or rebuild the pages.
+
 ## Review 4, 2026-12-24: stories 5 and 6
 
 Done by the consultant before publication, against the records and the code. All nine remarks were accepted.

@@ -159,4 +159,4 @@ Who does what is in [AGENTS.md](AGENTS.md). How the repository is built is in [d
 
 ## License
 
-[MIT](LICENSE). It covers the texts, the drawings and the code in this repository. Snip itself is not here and is not part of it.
+[MIT](LICENSE). It covers the texts, the drawings and the code in this repository. Snip itself is not here and is not part of it. Data of other people keep their own license: [Credits](docs/CREDITS.md).

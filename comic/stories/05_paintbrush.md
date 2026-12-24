@@ -27,7 +27,7 @@ There is a catch. Instruments play the same notes. Their steps lie on the same p
    `prominence = 10 · log10( mean power on the step / mean power beside it )`
 
 4. **Choose.** The fussy brush painted only steps with a prominence of at least 3, 6 or 10 dB. In the comic these are "a bit fussy", "fussy" and "very fussy". The three values were fixed before the run.
-5. **Paint.** On a painted step, the sound that had stayed in the music moves to the voice.
+5. **Paint.** On a painted step, we add to the voice an estimate of the part that is still missing there, and take the same amount out of the music.
 
 The hope was simple. A step that stands out from its surroundings should be a leftover of the voice. Music that fills the whole region evenly should not stand out.
 

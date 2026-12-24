@@ -21,7 +21,7 @@
 
    `score = ( raw score − median of the noise ) / spread of the noise`
 
-5. An alarm needs a score above a bar. The bar comes from other pieces of noise and is set so that about 1 in 100 pieces of pure noise would pass it.
+5. An alarm needs a score above a bar. The bar comes from other pieces of noise and aims at about one alarm in 100 pieces without a signal. That is the target, not a guarantee: it assumes that the later noise behaves like the noise that was learned.
 
 ## 2. The test
 
@@ -31,23 +31,25 @@ For each detector the program learned its noise from 707 pieces around the event
 
 ## 3. What happened
 
+"Near the wave" means: within half a second of the known time, and between 35 and 250 Hz. This region was fixed before the run. A score there does not prove that the group of marks *is* the wave.
+
 | Detector | Best score near the wave | Bar | Result |
 |---|---:|---:|---|
 | Livingston | **8.89** | 2.24 | found |
 | Hanford | 1.14 | 2.59 | **missed** |
 | Virgo | 0.66 | 4.01 | **missed** |
 
-**The trap at Virgo.** The best score in the whole four seconds at Virgo was 3.62, quite close to the bar at 4.01. At first that reads like "almost found". But this score belongs to something else: a narrow sound near 374 Hz, 1.6 seconds after the wave. We do not know what it was. Near the wave, Virgo had only 0.66. With a slightly lower bar the program would have raised an alarm in the right four seconds for the wrong reason, and we might have celebrated it.
+**The trap at Virgo.** The best score in the whole four seconds at Virgo was 3.62, quite close to the bar at 4.01. At first that reads like "almost found". But this score belongs to a separate group of marks near 374 Hz, 1.6 seconds after the wave. We do not know where it came from. Near the wave, Virgo had only 0.66. A lower bar could have let this later group through, in the right four seconds and for the wrong reason. It would not have shown that we had found the wave.
 
 ## 4. Where was it lost?
 
 We followed the Hanford recording through every step.
 
-- **The recording was fine.** It was not missing, and no later filter threw the signal out.
+- **The recording was there.** It was not missing, and no check of the data quality and no later filter caused the miss.
 - **The marks were there.** The strongest group on the finest map lies at the right time, between 48 and 208 Hz.
 - **The group was too weak.** Its raw score was 123. The noise in Hanford has a median of 69, and an alarm needed 192. In Livingston the strongest group on the same map had 465 and needed 175.
 
-So the wave was not cut out by a strange rule. In our calculation it did not stand out enough from the noise of that detector.
+So nothing cut the wave out by accident. In our calculation, nothing near the wave stood out enough from the noise of that detector.
 
 ## 5. What we tried
 
@@ -71,9 +73,9 @@ The strongest group near the wave did not grow at all. The gap was not the probl
 
 **We do not know.** What can be said:
 
-- **A likely part of the answer, from outside our test:** the wave was simply weaker in Hanford. [The discovery paper](https://arxiv.org/abs/1709.09660) gives a signal-to-noise ratio of 13.7 for Livingston, 7.3 for Hanford and 4.4 for Virgo. The order is the same as that of our scores. Those numbers come from a search with templates. A program that does not know the shape has a harder task with the same signal.
-- **A possible part:** our program divides by the loudness around a moment. In a separate control with artificial signals, a strong signal raised this loudness itself and so made itself look smaller. Whether this happened to the wave in Hanford has not been shown. The next try, [a slower estimate of the background](../../blind-signal-discovery/slower-envelope/README.md), did not find the wave either.
-- **Ruled out in this form:** the one-step gap and the four starting points.
+- **From outside our test:** [the discovery paper](https://arxiv.org/abs/1709.09660) also has its strongest signal in Livingston. It gives a signal-to-noise ratio of 13.7 for Livingston, 7.3 for Hanford and 4.4 for Virgo. The order is the same as that of our scores. But those numbers come from a different method, a comparison with templates. They fit our result and do not explain our miss.
+- **A possible part:** our program divides by the loudness around a moment. In a separate control with artificial signals, a strong signal raised this loudness itself and so made itself look smaller. Whether this happened to the wave in Hanford has not been shown. The next try, [a slower estimate of the background](../../blind-signal-discovery/slower-envelope/README.md), looked promising at first: the raw score in Hanford rose from 123 to 253. But the noise scored higher as well, and the raw score needed for an alarm rose from 192 to 290. Still missed.
+- **Did not help in the form we tested:** the one-step gap and the four starting points.
 
 ## 7. What we did not do
 
@@ -85,7 +87,7 @@ The detector stayed as it was, and the miss stays on record.
 
 These are our recommendations.
 
-1. **Check that the alarm is about your signal.** Compare the time and the frequency, not only the piece of the recording.
+1. **Check that the alarm is about your signal.** Compare the time and the frequency, not only the piece of the recording. Fix the region before you look.
 2. **Follow a miss through every step.** "Not found" can mean a missing recording, a filter, or a score that is too low. Each needs a different repair.
 3. **A known event is a check, not a target.** Do not tune for it.
 4. **After every change, set the bar anew.** The old bar belongs to the old program. Then count the false alarms again.
@@ -105,6 +107,6 @@ The project is open, so you can check them:
 - The missed wave: [page](../../blind-signal-discovery/gw170814-h1/README.md), [original record](../../blind-signal-discovery/gw170814-h1/record.md) and [files](../../blind-signal-discovery/gw170814-h1/files/)
 - Joining the pieces: [page](../../blind-signal-discovery/gap-link/README.md), [original record](../../blind-signal-discovery/gap-link/record.md) and [files](../../blind-signal-discovery/gap-link/files/)
 
-The detector data come from the [Gravitational Wave Open Science Center](https://gwosc.org/), a service of the LIGO, Virgo and KAGRA collaborations, under the license CC BY 4.0. The masses and the signal-to-noise ratios come from B. P. Abbott et al., "GW170814: A Three-Detector Observation of Gravitational Waves from a Binary Black Hole Coalescence", 2017. The judgement of our program is ours alone.
+**Data credit.** The recordings are the open data of [GW170814](https://gwosc.org/events/GW170814/) from the [Gravitational Wave Open Science Center](https://gwosc.org/), a service of the LIGO Scientific Collaboration, the Virgo Collaboration and KAGRA, under the license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We scaled, filtered, resampled and analysed them. The full citation and acknowledgment are on the page [Credits](../../docs/CREDITS.md). The masses and the signal-to-noise ratios come from B. P. Abbott et al., "GW170814: A Three-Detector Observation of Gravitational Waves from a Binary Black Hole Coalescence", 2017. The judgement of our program is ours alone.
 
 The bars in panel 5 are the real scores. The other panels are drawings.

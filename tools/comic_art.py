@@ -604,7 +604,7 @@ def fork(x, y, mood="ok", k=1.0, ring=True):
     return f'<g transform="translate({x} {y}) scale({k})">{o}</g>'
 
 
-# softfill-001: music pulled into the voice, dB, when 1/8, 1/4, 1/2 or all of the sound on the steps is moved. Measured, two sets of 35 excerpts.
+# softfill-001: music pulled into the voice, dB, when the steps are filled at 1/8, 1/4, 1/2 or full strength. Measured, two sets of 35 excerpts.
 PULL_TRUE = ((.24, .46, .86, 1.50), (.80, 1.46, 2.54, 4.08))
 PULL_GUESS = ((.86, 1.62, 2.92, 4.90), (1.12, 2.06, 3.57, 5.74))
 
@@ -624,25 +624,25 @@ def story_07():
     a(ladder(530, 278, 150, loud, [RED] * 6) + text(605, 308, "one sung note", 15))
     a(fork(842, 306, "ok", .82) + bubble(752, 108, ["I can!"], (806, 176)))
     # 3
-    a(panel(4, 332, 470, 336, 3, ["In a test we can cheat: we own the clean", "voice. The fork listens to it and knows."]))
+    a(panel(4, 332, 470, 336, 3, ["In a test we can cheat: we own the clean", "voice. The fork reads the note from it."]))
     a(box(28, 450, 210, 96, WHITE, 8) + wave(44, 498, 180, 28, RED, 4, 22) + text(133, 574, "the clean voice", 15))
     a(shape("M250 498h46m-10 -8l10 8l-10 8") + fork(376, 646, "ok", .84) + text(133, 622, "(no real song comes with this)", 14, color="#756b5b"))
     # 4
-    a(panel(486, 332, 470, 336, 4, ["We move all the sound on those steps to", "the voice. Look how little stays behind!"]))
+    a(panel(486, 332, 470, 336, 4, ["We fill those steps up for the voice. Look", "how little of it stays in the music!"]))
     for i, (t, v) in enumerate((("songs A", "16 dB less"), ("songs B", "26 dB less"))):
         y = 474 + i * 92
         a(text(506, y + 6, t, 16, anchor="start", bold=True) + box(590, y - 24, 130, 48, RED, 3) + shape(f"M732 {y}h34m-9 -8l9 8l-9 8") + box(780, y - 24, (130 * 10 ** (-(16, 26)[i] / 20)), 48, RED, 2, 2) + text(812, y + 6, v, 17, anchor="start", bold=True))
-    a(text(721, 640, "voice left in the music, drawn to scale", 14, color="#756b5b"))
+    a(text(721, 640, "voice left in the music, to scale, full filling", 14, color="#756b5b"))
     # 5
-    a(panel(4, 680, 952, 352, 5, ["But music came along. So we moved less and less. It was nearly always too much."]))
+    a(panel(4, 680, 952, 352, 5, ["But music came along. So we filled less and less. It was nearly always too much."]))
     X, Y = lambda i: 128 + i * 130, lambda v: 966 - v * 32
     a(shape(f"M96 {Y(0)}H556", w=4) + "".join(text(84, Y(v) + 6, str(v), 15, anchor="end") for v in (0, 2, 4, 6)) + text(28, 754, "music pulled into the voice, dB", 15, anchor="start"))
     a(f'<path d="M96 {Y(.3):.1f}H556" stroke="{TEAL}" stroke-width="4" stroke-dasharray="10 7" fill="none"/>')
     for rows, c in ((PULL_GUESS, GREY), (PULL_TRUE, GOLD)):
         for r, mark in zip(rows, "AB"):
             a(shape("M" + "L".join(f"{X(i)} {Y(v):.1f}" for i, v in enumerate(r)), w=4, color=c) + "".join(dot(X(i), round(Y(v), 1), 6, c, 2) for i, v in enumerate(r)) + text(X(3) + 16, round(Y(r[3]) + 6, 1), mark, 16, anchor="start", bold=True))
-    a("".join(text(X(i), 992, t, 15) for i, t in enumerate(("one eighth", "a quarter", "half", "all"))) + text(323, 1016, "how much of the sound on the steps we moved", 14, color="#756b5b"))
-    for i, (c, t) in enumerate(((GREY, ["our own guess of the note"]), (GOLD, ["the right note, from the fork"]), (TEAL, ["the limit: 0.3 dB"]))):
+    a("".join(text(X(i), 992, t, 15) for i, t in enumerate(("one eighth", "a quarter", "half", "full"))) + text(323, 1016, "how strongly we filled the steps", 14, color="#756b5b"))
+    for i, (c, t) in enumerate(((GREY, ["our own guess of the note"]), (GOLD, ["the note from the clean voice"]), (TEAL, ["the limit: 0.3 dB"]))):
         a(shape(f"M600 {762 + i * 28}h34", w=6, color=c) + text(646, 768 + i * 28, t[0], 16, anchor="start"))
     a(box(600, 846, 336, 162, WHITE, 8) + lines(768, 876, ["The fork did much better.", "But only one of its points is", "inside the limit: one eighth", "in songs A. In songs B the same", "point is outside."], 16, 27))
     # 6
@@ -656,8 +656,8 @@ def story_07():
     a(sheep_in_box(836, 1376) + closing(1412, 7))
     return W, 1708, "The Perfect Pitch", (
         "Seven panels. 1: a program takes the voice out of a song, and a little of the voice stays in the music. 2: a sung note is a ladder of tones; if only somebody could tell us the right note. A tuning fork says: I can. "
-        "3: in a test the fork may listen to the clean voice, so it knows the note; no real song comes with that. 4: all the sound on the steps moves to the voice, and 16 and 26 decibels less voice stay in the music. "
-        "5: a chart with real measurements: the more sound is moved, the more music is pulled into the voice; with the right note much less than with our own guess, but only one point, one eighth in songs A, stays inside the limit of 0.3 decibels. "
+        "3: in a test the fork may listen to the clean voice, so it can read the note; no real song comes with that. 4: the steps are filled up for the voice, and 16 and 26 decibels less voice stay in the music. "
+        "5: a chart with real measurements: the stronger the filling, the more music is pulled into the voice; with the note from the clean voice much less than with our own guess, but only one point, one eighth in songs A, stays inside the limit of 0.3 decibels. "
         "6: the right note says where to look, not how much there is voice; singer and piano often stand on the same step, drawn as shared bars. The fork says: right note, wrong question? "
         "7: the sheep carries a bag marked failed out of the closed laboratory."), o
 
@@ -708,7 +708,7 @@ def story_08():
     a(f'<rect x="{x + 20}" y="{y0 - VIRGO_LATE * 23:.1f}" width="56" height="{VIRGO_LATE * 23:.1f}" fill="{PAPER}" stroke="{INK}" stroke-width="3" stroke-dasharray="7 5"/>' + text(x + 48, round(y0 - WAVE[2][2] * 23 - 10, 1), "3.6", 17, bold=True) + text(x + 48, 944, "?", 26, bold=True))
     a(shape("M452 786h34", w=6, color=GOLD) + text(496, 792, "the bar", 16, anchor="start"))
     a(box(644, 750, 292, 258, WHITE, 8) + lines(790, 780, ["Virgo seemed to be close:", "3.6, and the bar is at 4.0."], 16, 25, bold=True) + shape("M668 822H912", w=2.5)
-      + lines(790, 850, ["But that was another sound,", "1.6 seconds later and much", "higher in pitch. We do not", "know what it was. Near the", "wave Virgo had only 0.7."], 16, 27))
+      + lines(790, 850, ["But that was something else,", "1.6 seconds later and much", "higher in pitch. We do not", "know what it was. Near the", "wave Virgo had only 0.7."], 16, 27))
     # 6
     a(panel(4, 1044, 952, 356, 6, ["Why did we miss it? We do not know. Two repairs did not help. And the easy one is", "forbidden: a bar that you lower after you know the answer proves nothing."]))
     for i, t in enumerate((["Join the broken", "pieces of a signal"], ["Start listening", "at another second"])):
@@ -720,7 +720,7 @@ def story_08():
     return W, 1708, "The Wave We Missed", (
         "Seven panels. 1: a small listener with a horn listens for unusual signals; nobody tells it what they look like. 2: on 14 August 2017 a wave from two black holes ran through the Earth; three detectors felt it. "
         "3: the recordings are public and are played to the program. 4: it learns the noise of each place; the noise sets a bar, and an alarm must jump it. "
-        "5: a chart with real measurements: Livingston 8.9 with the bar at 2.2, found; Hanford 1.1 with the bar at 2.6, missed; Virgo 0.7 near the wave with the bar at 4.0, missed. Another sound in Virgo reached 3.6, but 1.6 seconds later and much higher. "
+        "5: a chart with real measurements: Livingston 8.9 with the bar at 2.2, found; Hanford 1.1 with the bar at 2.6, missed; Virgo 0.7 near the wave with the bar at 4.0, missed. Something else in Virgo reached 3.6, but 1.6 seconds later and much higher. "
         "6: why it was missed is not known. Joining broken pieces and starting to listen at another second did not help. Lowering the bar after the answer is known is forbidden, because it proves nothing. "
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 

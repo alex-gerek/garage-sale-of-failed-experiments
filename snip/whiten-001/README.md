@@ -26,6 +26,10 @@ One map and one setting; the learning rate was not retuned.
 
 - [Is natural-gradient training worth building?](../../snip/natgrad-001/README.md): did not work
 
+## In the comic
+
+[Story 3](../../comic/stories/03_iron.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

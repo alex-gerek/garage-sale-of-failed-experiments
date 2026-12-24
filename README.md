@@ -10,16 +10,16 @@ Take what you like. The price is five minutes of reading. The hours are already 
 
 Each story shows the idea in pictures first. Below the comic is the full explanation: how it worked, why it did not, and what you can use in your own project.
 
-| [1. The Gate Nobody Could Pass](comic/stories/01_gate.md) | [2. The Compass That Points at Itself](comic/stories/02_compass.md) |
-|---|---|
-| [![Panels from story 1: a quick test rejects three clues and even a clue made of the true mistakes](comic/art/peek_01.svg)](comic/stories/01_gate.md) | [![Panels from story 2: the copy with the least error leaves more voice in the music](comic/art/peek_02.svg)](comic/stories/02_compass.md) |
-| We built a test for new ideas. Everything failed. Then we sent in the right answer, and it failed too. | The compass said: this copy makes the least error. It was right. That was the problem. |
+| [1. The Gate Nobody Could Pass](comic/stories/01_gate.md) | [2. The Compass That Points at Itself](comic/stories/02_compass.md) | [3. The Very Good Iron](comic/stories/03_iron.md) |
+|---|---|---|
+| [![Panels from story 1: a quick test rejects three clues and even a clue made of the true mistakes](comic/art/peek_01.svg)](comic/stories/01_gate.md) | [![Panels from story 2: the copy with the least error leaves more voice in the music](comic/art/peek_02.svg)](comic/stories/02_compass.md) | [![Panels from story 3: an iron makes everything equally loud, and the error on new songs goes up](comic/art/peek_03.svg)](comic/stories/03_iron.md) |
+| We built a test for new ideas. Everything failed. Then we sent in the right answer, and it failed too. | The compass said: this copy makes the least error. It was right. That was the problem. | It smoothed everything. Training looked better than before. Then came the new songs. |
 
 ### To be continued
 
-![Next: a smiling flat iron in a cone of light in a dark garage. It smoothed everything. Everything.](comic/art/next.svg)
+![Next: a small robot under a long line of paper notes in a dark garage. It remembered much more. It did not help.](comic/art/next.svg)
 
-Training looked better than before. Then came the songs it had not heard before.
+We gave the network a longer memory. You would think that helps.
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

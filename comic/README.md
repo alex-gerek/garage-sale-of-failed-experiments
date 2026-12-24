@@ -12,9 +12,10 @@ Each story is one page: first the comic, then the full explanation.
 |---|---|---|
 | 1 | [The Gate Nobody Could Pass](stories/01_gate.md) | A test asked for more than there was |
 | 2 | [The Compass That Points at Itself](stories/02_compass.md) | We followed the error and lost the sound |
-| 3 | The Very Good Iron | *To be continued* |
+| 3 | [The Very Good Iron](stories/03_iron.md) | We made every hint equally loud, the bad ones too |
+| 4 | The Longer Memory | *To be continued* |
 
-Nine more stand in the garage behind the iron. The rest of this page says how the comic is made.
+Eight more stand in the garage behind it. The rest of this page says how the comic is made.
 
 ## The idea in short
 

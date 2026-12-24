@@ -288,18 +288,108 @@ def story_02():
         "6: the compass says it was asked for the least error, not for sound; now the sound decides, and copy 40 stays. 7: the sheep carries a bag marked failed out of the closed laboratory."), o
 
 
+def hint(x, y, r, fill, mood="ok"):
+    """A small hint in the sound: a round creature. (x, y) is the point between its feet."""
+    out = shape(f"M{x - r * .4:.1f} {y - r * .3:.1f}V{y}M{x + r * .4:.1f} {y - r * .3:.1f}V{y}", w=max(2, r * .11)) + dot(x, y - r * 1.2, r, fill, max(2, r * .09))
+    if r < 12:
+        return out + dot(x - r * .35, y - r * 1.3, 1.6) + dot(x + r * .35, y - r * 1.3, 1.6)
+    if mood == "shout":
+        return out + dot(x - r * .4, y - r * 1.5, r * .11) + dot(x + r * .4, y - r * 1.5, r * .11) + f'<ellipse cx="{x}" cy="{y - r * .85:.1f}" rx="{r * .34:.1f}" ry="{r * .38:.1f}" fill="{INK}"/>'
+    return out + f'<g transform="translate({x} {y - r * 1.35:.1f}) scale({r / 34:.2f})">' + face(0, 0, mood) + "</g>"
+
+
+def iron(x, y, mood="ok", k=1.0):
+    """The very good iron. (x, y) is the middle of its sole."""
+    handle = "M-20 -96Q-6 -150 44 -150H82Q112 -150 108 -96"
+    return (f'<g transform="translate({x} {y}) scale({k})">' + shape("M-130 0Q-104 -92 20 -96H120V0Z", "#cfd6d8", 4) + shape("M-136 0H126", w=10)
+            + shape(handle, w=22) + shape(handle, w=14, color=RED) + face(28, -58, mood, 18) + "</g>")
+
+
+def steam(x, y, n=3):
+    return "".join(shape(f"M{x - k * 18} {y}q-8 -11 0 -21t0 -21", w=3, color=GREY) for k in range(n))
+
+
+# whiten-001: error with ironed inputs, if the error with the usual inputs at the same moment is 100.
+# Mean of two trainings, 41 evenly spaced checks. Measured, not invented.
+IRON_NEW = [100, 117.9, 119.4, 119.7, 123.7, 126.0, 124.6, 124.7, 125.4, 129.6, 128.8, 125.2, 129.8, 129.3, 124.7, 128.2, 129.0, 128.7, 131.0, 125.5, 128.1,
+            130.7, 130.3, 131.3, 131.9, 128.0, 129.3, 131.0, 130.3, 130.1, 130.7, 130.7, 130.3, 130.6, 130.0, 131.2, 130.9, 130.1, 130.6, 130.8, 130.8]
+IRON_KNOWN = [100, 75.6, 73.4, 72.1, 77.1, 76.8, 77.6, 74.2, 81.4, 79.6, 80.4, 80.6, 81.8, 82.2, 79.9, 83.3, 83.5, 84.0, 83.1, 80.3, 84.9,
+              85.4, 85.8, 85.6, 85.6, 85.8, 85.8, 86.3, 85.8, 86.4, 87.5, 87.1, 87.5, 87.7, 88.0, 87.9, 88.1, 88.4, 88.3, 88.4, 88.2]
+
+
+def story_03():
+    W, o = 960, []
+    a = o.append
+    kinds = (BLUE, GOLD, "#9cb27f")
+    small = [(x, 9 if i % 3 else 7, kinds[(i * 2) % 3]) for i, x in enumerate(range(0, 216, 24))]
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program takes the voice out of a song.", "It uses many small hints in the sound."]))
+    a(wave(28, 190, 104, 34, BLUE, 1) + wave(31, 190, 104, 22, RED, 4) + text(82, 262, "the song"))
+    a(shape("M148 190h24m-9 -8l9 8l-9 8"))
+    for i in range(12):
+        r, c = divmod(i, 3)
+        a(hint(206 + c * 34, 134 + r * 42, 11 + (i * 5) % 4, kinds[(i + r) % 3]))
+    a(text(240, 288, "the hints") + shape("M312 190h24m-9 -8l9 8l-9 8") + robot(400, 246) + text(400, 276, "voice or music?", 15))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["The hints are uneven. A few shout, the rest", "whisper, and many say the same thing."]))
+    for x, c in ((540, BLUE), (634, BLUE), (728, GOLD)):
+        a(hint(x, 290, 40, c, "shout"))
+    a(bubble(545, 150, ["LOW!"], (542, 194), 19) + bubble(634, 112, ["LOW!"], (634, 194), 19) + bubble(728, 150, ["DRUM!"], (728, 194), 19))
+    for i, (x, r, c) in enumerate(small[:8]):
+        a(hint(792 + (i % 4) * 40, 238 + (i // 4) * 48, r, c))
+    a(text(852, 206, "psst... psst...", 15, color="#756b5b"))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["So we iron them: all equally loud, and no", "more repeats. Learning should get easier."]))
+    a(shape("M30 610H448", w=10, color="#c99f6a") + shape("M120 616L200 656M360 616L280 656", w=6))
+    for i, (r, c) in enumerate(((30, BLUE), (7, GOLD), (9, "#9cb27f"))):
+        a(hint((70, 112, 138)[i], 604, r, c, "oh" if i == 0 else "ok"))
+    a(iron(258, 602, k=.66) + steam(168, 550, 2))
+    for i in range(3):
+        a(hint(378 + i * 28, 604, 13, kinds[i]))
+    a(bubble(240, 444, ["Smooth everything?", "With pleasure!"], (272, 496)))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["First look: hooray! On the songs it learns", "from, the error is 11 to 12 % lower."]))
+    for x, v, c, t in ((568, 100, GREY, ["not", "ironed"]), (668, 88.2, BLUE, ["ironed", ""])):
+        a(box(x - 32, 616 - v * 1.6, 64, v * 1.6, c, 0) + text(x, 604 - v * 1.6, "100" if v == 100 else "88", 20, bold=True) + lines(x, 634, t, 14, 17))
+    a(shape("M520 616H716", w=3) + iron(838, 616, k=.74) + bubble(838, 448, ["Told you!"], (856, 500), 18))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["Then the new songs. The error was higher, and it was higher at every single check."]))
+    X, Y = lambda i: 96 + i * 13.6, lambda v: 878 - (v - 100) * 3.6
+    a(shape(f"M96 {Y(100)}H640", w=3, color="#756b5b") + "".join(text(84, Y(v) + 6, str(v), 15, anchor="end") for v in (80, 100, 120)))
+    for d, c in ((IRON_NEW, RED), (IRON_KNOWN, BLUE)):
+        a(shape("M" + "L".join(f"{X(i):.1f} {Y(v):.1f}" for i, v in enumerate(d)), w=3, color=c) + "".join(dot(round(X(i), 1), round(Y(v), 1), 4.5, c, 1.5) for i, v in enumerate(d)))
+    a(lines(664, Y(130.8) + 2, ["NEW SONGS", "30 to 32 % more error"], 19, 25, anchor="start", color=RED, bold=True))
+    a(text(664, Y(100) + 6, "100 = the same without ironing", 16, anchor="start", color="#756b5b"))
+    a(lines(664, Y(88.2) + 6, ["SONGS IT LEARNS FROM", "11 to 12 % less error"], 19, 25, anchor="start", color="#3f6f86", bold=True))
+    a(text(28, 762, "error", 15, anchor="start"))
+    a(text(96, 1010, "start of the training", 15, anchor="start") + text(640, 1010, "end", 15, anchor="end"))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? We do not know. Our guess: ironing made the whispers as loud as the shouts,", "and some whispers were only small accidents of the songs it learned from."]))
+    for i, (x, c) in enumerate(((66, BLUE), (150, "#9cb27f"), (234, GOLD), (318, "#9cb27f"))):
+        a(hint(x, 1376, 32, c, "shout"))
+    a(bubble(66, 1232, ["LOW!"], (66, 1292), 19) + bubble(150, 1170, ["CREAK!"], (150, 1292), 19) + bubble(234, 1232, ["DRUM!"], (234, 1292), 19) + bubble(318, 1170, ["ACHOO!"], (318, 1292), 19))
+    a(iron(556, 1376, "oh", .84) + bubble(560, 1184, ["You said:", "smooth everything."], (578, 1246)))
+    a(sheep_in_box(836, 1376) + closing(1412, 7))
+    return W, 1708, "The Very Good Iron", (
+        "Seven panels. 1: a program takes the voice out of a song and works from many small hints in the sound. 2: the hints are uneven: a few shout, the rest whisper, many say the same. "
+        "3: a smiling iron makes them all equally loud. 4: on the songs the program learns from, the error is 11 to 12 percent lower. "
+        "5: a chart with real measurements: on new songs the error is 30 to 32 percent higher at the end, and higher at every check after the start. "
+        "6: why is not known; the guess is that whispers which were only accidents of the training songs now shout as loudly as the useful hints. The iron says: you said, smooth everything. "
+        "7: the sheep carries a bag marked failed out of the closed laboratory."), o
+
+
 def next_story():
-    """To be continued: the thing for story 3, still half in the dark."""
+    """To be continued: the thing for story 4, still half in the dark."""
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
          shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    x, y = 480, 262
-    o += [shape(f"M{x - 130} {y}Q{x - 104} {y - 92} {x + 20} {y - 96}H{x + 120}V{y}Z", "#cfd6d8", 4), shape(f"M{x - 136} {y}H{x + 126}", w=10),
-          shape(f"M{x - 20} {y - 96}Q{x - 6} {y - 150} {x + 44} {y - 150}H{x + 82}Q{x + 112} {y - 150} {x + 108} {y - 96}", w=22), shape(f"M{x - 20} {y - 96}Q{x - 6} {y - 150} {x + 44} {y - 150}H{x + 82}Q{x + 112} {y - 150} {x + 108} {y - 96}", w=14, color=RED),
-          face(x + 28, y - 58, "ok", 18)]
-    o += [shape(f"M{x - 160 - k * 22} {y - 10}q-10 -14 0 -26t0 -26", w=3.5, color=WHITE) for k in range(3)]
-    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 3", 20, color=WHITE),
-          lines(828, 70, ["It smoothed", "everything.", "", "Everything."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Very Good Iron", "A smiling flat iron in a cone of light in a dark garage. It smoothed everything. Everything.", o
+    line = lambda t: (270 + 420 * t, 84 + 56 * t * (1 - t) * 2)  # a clothesline, and a note pegged at every point of it
+    o.append(shape("M270 84Q480 140 690 84", w=3, color=RED) + robot(480, 262, "oh"))
+    for k in range(9):
+        x, y = line((k + .5) / 9)
+        o.append(f'<g transform="rotate({(k * 37) % 13 - 6} {x:.0f} {y:.0f})">' + box(round(x) - 17, round(y), 34, 42, WHITE if k % 2 else "#f3c98b", 3) + shape(f"M{x - 9:.0f} {y + 14:.0f}h18M{x - 9:.0f} {y + 25:.0f}h12", w=2.5) + dot(round(x), round(y) + 1, 4, RED, 2) + "</g>")
+    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 4", 20, color=WHITE),
+          lines(828, 70, ["It remembered", "much more.", "", "It did not help."], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Longer Memory", "A small robot under a long line of paper notes, in a cone of light in a dark garage. It remembered much more. It did not help.", o
 
 
 def hero():
@@ -318,8 +408,8 @@ def cut(story, y, h):
     return piece
 
 
-STORIES = {"01_gate": story_01, "02_compass": story_02,
-           "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708)}
+STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03,
+           "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708)}
 
 
 def render(story):

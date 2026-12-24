@@ -27,6 +27,10 @@ Filling only selected cells, tested in cellfill-001.
 - [Fill only the prominent harmonics](../../snip/cellfill-001/README.md): did not work
 - [Harmonic fill with an estimated pitch](../../snip/hfmix-001/README.md): helped, but not safely
 
+## In the comic
+
+[Story 7](../../comic/stories/07_pitch.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

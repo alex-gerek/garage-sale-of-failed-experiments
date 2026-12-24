@@ -315,6 +315,7 @@ closed = true
 
 [[experiment]]
 id = "ceiling-002-harmonic"
+comic = 7
 title = "True pitch on top of Snip"
 theme = "Harmonic fill"
 verdict = "mixed"
@@ -328,6 +329,7 @@ closed = true
 
 [[experiment]]
 id = "hfmix-001"
+comic = 7
 title = "Harmonic fill with an estimated pitch"
 theme = "Harmonic fill"
 verdict = "mixed"
@@ -341,6 +343,7 @@ closed = true
 
 [[experiment]]
 id = "softfill-001"
+comic = 7
 title = "A softer harmonic fill"
 theme = "Harmonic fill"
 verdict = "mixed"

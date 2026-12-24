@@ -595,17 +595,147 @@ def story_06():
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 
+def fork(x, y, mood="ok", k=1.0, ring=True):
+    """A tuning fork with a face. (x, y) is the foot of its handle."""
+    d = "M-34 -210V-126Q-34 -94 0 -94Q34 -94 34 -126V-210M0 -94V0"
+    o = shape(d, w=24) + shape(d, w=16, color="#cfd6d8") + dot(0, -86, 30, "#cfd6d8", 3) + face(0, -92, mood, 11)
+    if ring:
+        o += shape("M-62 -196q-12 18 0 36M-80 -204q-18 26 0 52M62 -196q12 18 0 36M80 -204q18 26 0 52", w=4, color=TEAL)
+    return f'<g transform="translate({x} {y}) scale({k})">{o}</g>'
+
+
+# softfill-001: music pulled into the voice, dB, when 1/8, 1/4, 1/2 or all of the sound on the steps is moved. Measured, two sets of 35 excerpts.
+PULL_TRUE = ((.24, .46, .86, 1.50), (.80, 1.46, 2.54, 4.08))
+PULL_GUESS = ((.86, 1.62, 2.92, 4.90), (1.12, 2.06, 3.57, 5.74))
+
+
+def story_07():
+    W, o = 960, []
+    a = o.append
+    loud = (.9, .35, .75, .2, .55, .15)
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program takes the voice out of a song.", "A little of the voice stays in the music."]))
+    a(robot(100, 236) + shape("M160 160L206 132m-12 -2l12 2l-4 12M160 200L206 228m-6 -12l6 12l-13 1"))
+    a(wave(222, 132, 220, 24, RED, 4, 30) + text(332, 176, "the voice", 15))
+    a(wave(222, 234, 220, 32, BLUE, 1, 30) + "".join(shape(f"M{x} {234 - h}V{234 + h}", w=5, color=RED) for x, h in ((266, 12), (302, 16), (352, 11), (406, 15))))
+    a(text(332, 292, "the music, with bits of voice", 15))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["A sung note is a ladder of tones. If only", "somebody could tell us the right note!"]))
+    a(ladder(530, 278, 150, loud, [RED] * 6) + text(605, 308, "one sung note", 15))
+    a(fork(842, 306, "ok", .82) + bubble(752, 108, ["I can!"], (806, 176)))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["In a test we can cheat: we own the clean", "voice. The fork listens to it and knows."]))
+    a(box(28, 450, 210, 96, WHITE, 8) + wave(44, 498, 180, 28, RED, 4, 22) + text(133, 574, "the clean voice", 15))
+    a(shape("M250 498h46m-10 -8l10 8l-10 8") + fork(376, 646, "ok", .84) + text(133, 622, "(no real song comes with this)", 14, color="#756b5b"))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["We move all the sound on those steps to", "the voice. Look how little stays behind!"]))
+    for i, (t, v) in enumerate((("songs A", "16 dB less"), ("songs B", "26 dB less"))):
+        y = 474 + i * 92
+        a(text(506, y + 6, t, 16, anchor="start", bold=True) + box(590, y - 24, 130, 48, RED, 3) + shape(f"M732 {y}h34m-9 -8l9 8l-9 8") + box(780, y - 24, (130 * 10 ** (-(16, 26)[i] / 20)), 48, RED, 2, 2) + text(812, y + 6, v, 17, anchor="start", bold=True))
+    a(text(721, 640, "voice left in the music, drawn to scale", 14, color="#756b5b"))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["But music came along. So we moved less and less. It was nearly always too much."]))
+    X, Y = lambda i: 128 + i * 130, lambda v: 966 - v * 32
+    a(shape(f"M96 {Y(0)}H556", w=4) + "".join(text(84, Y(v) + 6, str(v), 15, anchor="end") for v in (0, 2, 4, 6)) + text(28, 754, "music pulled into the voice, dB", 15, anchor="start"))
+    a(f'<path d="M96 {Y(.3):.1f}H556" stroke="{TEAL}" stroke-width="4" stroke-dasharray="10 7" fill="none"/>')
+    for rows, c in ((PULL_GUESS, GREY), (PULL_TRUE, GOLD)):
+        for r, mark in zip(rows, "AB"):
+            a(shape("M" + "L".join(f"{X(i)} {Y(v):.1f}" for i, v in enumerate(r)), w=4, color=c) + "".join(dot(X(i), round(Y(v), 1), 6, c, 2) for i, v in enumerate(r)) + text(X(3) + 16, round(Y(r[3]) + 6, 1), mark, 16, anchor="start", bold=True))
+    a("".join(text(X(i), 992, t, 15) for i, t in enumerate(("one eighth", "a quarter", "half", "all"))) + text(323, 1016, "how much of the sound on the steps we moved", 14, color="#756b5b"))
+    for i, (c, t) in enumerate(((GREY, ["our own guess of the note"]), (GOLD, ["the right note, from the fork"]), (TEAL, ["the limit: 0.3 dB"]))):
+        a(shape(f"M600 {762 + i * 28}h34", w=6, color=c) + text(646, 768 + i * 28, t[0], 16, anchor="start"))
+    a(box(600, 846, 336, 162, WHITE, 8) + lines(768, 876, ["The fork did much better.", "But only one of its points is", "inside the limit: one eighth", "in songs A. In songs B the same", "point is outside."], 16, 27))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["The right note says where to look. It does not say how much there is voice.", "Our reading: singer and piano often stand on the same step."]))
+    a(shape("M44 1180V1376M394 1180V1376", w=5, color=GREY))
+    for i, v in enumerate((.7, .35, .85, .5)):
+        y = 1352 - i * 46
+        a(f'<rect x="44" y="{y - 13}" width="{350 * v:.0f}" height="26" fill="{RED}"/><rect x="{44 + 350 * v:.0f}" y="{y - 13}" width="{350 * (1 - v):.0f}" height="26" fill="{BLUE}"/>' + box(44, y - 13, 350, 26, "none", 3))
+    a(dot(424, 1220, 9, RED, 2.5) + text(442, 1226, "voice", 16, anchor="start") + dot(424, 1250, 9, BLUE, 2.5) + text(442, 1256, "piano", 16, anchor="start") + lines(424, 1316, ["a sketch, not", "a measurement"], 14, 18, anchor="start", color="#756b5b"))
+    a(fork(640, 1384, "oh", .84, False) + bubble(640, 1156, ["Right note!", "Wrong question?"], (640, 1200)))
+    a(sheep_in_box(836, 1376) + closing(1412, 7))
+    return W, 1708, "The Perfect Pitch", (
+        "Seven panels. 1: a program takes the voice out of a song, and a little of the voice stays in the music. 2: a sung note is a ladder of tones; if only somebody could tell us the right note. A tuning fork says: I can. "
+        "3: in a test the fork may listen to the clean voice, so it knows the note; no real song comes with that. 4: all the sound on the steps moves to the voice, and 16 and 26 decibels less voice stay in the music. "
+        "5: a chart with real measurements: the more sound is moved, the more music is pulled into the voice; with the right note much less than with our own guess, but only one point, one eighth in songs A, stays inside the limit of 0.3 decibels. "
+        "6: the right note says where to look, not how much there is voice; singer and piano often stand on the same step, drawn as shared bars. The fork says: right note, wrong question? "
+        "7: the sheep carries a bag marked failed out of the closed laboratory."), o
+
+
+def ear(x, y, mood="ok", k=1.0, color=TEAL):
+    """A listener with a big horn on its head. (x, y) is the point between its feet."""
+    return (f'<g transform="translate({x} {y}) scale({k})">' + shape("M-14 -20V0h-8M14 -20V0h8", w=4) + shape("M6 -84Q10 -112 34 -128L22 -164Q74 -150 84 -96L50 -110Q28 -104 22 -80Z", GOLD, 3.5)
+            + shape("M-34 -20V-58Q-34 -88 0 -88Q34 -88 34 -58V-20Z", color, 3.5) + "".join(dot(s * 13, -58, 8, WHITE) + dot(s * 13, -57, 3.5) for s in (-1, 1))
+            + shape({"ok": "M-9 -38Q0 -31 9 -38", "sad": "M-9 -33Q0 -41 9 -33", "oh": "M-4 -36a4 5 0 1 0 8 0a4 5 0 1 0 -8 0"}[mood], w=3, color=WHITE) + "</g>")
+
+
+# gw170814-h1: score and bar of the three detectors; for Virgo the best score near the wave, then the best score anywhere in the four seconds. Measured.
+WAVE = [("Livingston", 8.892, 2.240), ("Hanford", 1.145, 2.591), ("Virgo", .664, 4.007)]
+VIRGO_LATE = 3.619
+
+
+def story_08():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program listens for unusual signals.", "Nobody tells it what they look like."]))
+    a(ear(110, 296, "ok", 1.0) + wave(214, 230, 236, 20, GREY, 2, 30) + shape("M330 178V282M338 160V296M346 188V270", w=5, color=RED) + bubble(330, 112, ["What was that?"], (338, 150)))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["On 14 August 2017 a wave from two black", "holes ran through the Earth."]))
+    a(f'<rect x="488" y="74" width="466" height="244" fill="#2b3338"/>')
+    for r in (40, 66, 92):
+        a(f'<circle cx="630" cy="172" r="{r}" fill="none" stroke="{GOLD}" stroke-width="3" stroke-opacity="{1 - r / 190:.2f}"/>')
+    a(dot(616, 170, 15, "#0f1214") + dot(646, 170, 13, "#0f1214") + f'<circle cx="616" cy="170" r="15" fill="none" stroke="{WHITE}" stroke-width="2"/><circle cx="646" cy="170" r="13" fill="none" stroke="{WHITE}" stroke-width="2"/>')
+    a(dot(866, 170, 40, BLUE, 3) + shape("M840 156q14 -18 28 -8t22 -6M846 188q16 -12 30 2", w=5, color="#9cb27f") + lines(721, 284, ["Three detectors on Earth felt it, and", "the researchers found it."], 15, 21, color=WHITE))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["The recordings are public. We played them", "to our program. All of us knew the answer."]))
+    a(box(32, 470, 170, 110, "#5b6168", 8) + dot(78, 520, 24, WHITE, 3) + dot(156, 520, 24, WHITE, 3) + dot(78, 520, 6) + dot(156, 520, 6) + text(117, 568, "14.8.2017", 14, color=WHITE))
+    a(shape("M216 524h44m-10 -8l10 8l-10 8") + ear(330, 646, "ok", 1.0) + bubble(318, 444, ["Anything unusual?", "Let me listen."], (318, 540)))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["First it learns the noise of each place. The", "noise sets a bar. An alarm must jump it."]))
+    a(shape("M514 640H930", w=3) + wave(520, 612, 190, 24, GREY, 5, 26) + text(615, 660, "only noise", 14))
+    a(shape("M508 560H736", w=7, color=TEAL) + text(622, 546, "the bar", 16, bold=True, color=TEAL))
+    a(shape("M806 640V470M906 640V470", w=6) + shape("M800 560H912", w=8, color=TEAL) + shape("M764 632Q800 380 890 506", w=3, color="#756b5b") + dot(890, 512, 17, RED, 3) + dot(884, 508, 2.5) + dot(896, 508, 2.5) + shape("M884 517q6 5 12 0", w=2.5) + text(856, 446, "Alarm!", 17, bold=True, color=RED))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["In Livingston it jumped high over the bar. In Hanford and at Virgo we missed it."]))
+    y0 = 984
+    a(shape(f"M40 {y0}H620", w=4) + text(180, 760, "how unusual it was", 15, anchor="start"))
+    for i, (t, v, bar) in enumerate(WAVE):
+        x = 108 + i * 186
+        a(box(x - 44, round(y0 - v * 23, 1), 88 if i < 2 else 56, round(v * 23, 1), TEAL if v > bar else RED, 0) + shape(f"M{x - 60} {y0 - bar * 23:.1f}H{x + (60 if i < 2 else 88)}", w=6, color=GOLD)
+          + text(x + (0 if i < 2 else 16), 1014, t, 17, bold=True) + text(x - (0 if i < 2 else 16), round(y0 - max(v, bar if i else 0) * 23 - 10, 1), f"{v:.1f}", 17, bold=True))
+    x = 480
+    a(f'<rect x="{x + 20}" y="{y0 - VIRGO_LATE * 23:.1f}" width="56" height="{VIRGO_LATE * 23:.1f}" fill="{PAPER}" stroke="{INK}" stroke-width="3" stroke-dasharray="7 5"/>' + text(x + 48, round(y0 - WAVE[2][2] * 23 - 10, 1), "3.6", 17, bold=True) + text(x + 48, 944, "?", 26, bold=True))
+    a(shape("M452 786h34", w=6, color=GOLD) + text(496, 792, "the bar", 16, anchor="start"))
+    a(box(644, 750, 292, 258, WHITE, 8) + lines(790, 780, ["Virgo seemed to be close:", "3.6, and the bar is at 4.0."], 16, 25, bold=True) + shape("M668 822H912", w=2.5)
+      + lines(790, 850, ["But that was another sound,", "1.6 seconds later and much", "higher in pitch. We do not", "know what it was. Near the", "wave Virgo had only 0.7."], 16, 27))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why did we miss it? We do not know. Two repairs did not help. And the easy one is", "forbidden: a bar that you lower after you know the answer proves nothing."]))
+    for i, t in enumerate((["Join the broken", "pieces of a signal"], ["Start listening", "at another second"])):
+        x = 122 + i * 218
+        a(box(x - 98, 1160, 196, 150, WHITE, 6) + lines(x, 1194, t, 17, 25) + stamp(x, 1268, "STILL MISSED", size=17, angle=-5))
+    a(shape("M516 1376V1150M656 1376V1150", w=6) + shape("M508 1210H664", w=8, color=TEAL) + f'<path d="M508 1310H664" stroke="{RED}" stroke-width="6" stroke-dasharray="10 7" fill="none"/>' + shape("M586 1226V1290m-9 -10l9 10l9 -10", w=4, color=RED) + stamp(586, 1346, "NO", size=22))
+    a(ear(810, 1380, "sad", 1.0) + bubble(776, 1172, ["If I lower it a bit,", "I can hear it too!"], (800, 1276)))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Wave We Missed", (
+        "Seven panels. 1: a small listener with a horn listens for unusual signals; nobody tells it what they look like. 2: on 14 August 2017 a wave from two black holes ran through the Earth; three detectors felt it. "
+        "3: the recordings are public and are played to the program. 4: it learns the noise of each place; the noise sets a bar, and an alarm must jump it. "
+        "5: a chart with real measurements: Livingston 8.9 with the bar at 2.2, found; Hanford 1.1 with the bar at 2.6, missed; Virgo 0.7 near the wave with the bar at 4.0, missed. Another sound in Virgo reached 3.6, but 1.6 seconds later and much higher. "
+        "6: why it was missed is not known. Joining broken pieces and starting to listen at another second did not help. Lowering the bar after the answer is known is forbidden, because it proves nothing. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
 def next_story():
-    """To be continued: the thing for story 7, still half in the dark."""
+    """To be continued: the thing for story 9, still half in the dark."""
     x = 480
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
          shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    fork = f"M{x - 34} 52V136Q{x - 34} 168 {x} 168Q{x + 34} 168 {x + 34} 136V52M{x} 168V262"
-    o += [shape(fork, w=24), shape(fork, w=16, color="#cfd6d8"), dot(x, 176, 30, "#cfd6d8", 3), face(x, 170, "ok", 11),
-          shape(f"M{x - 66} 70q-14 20 0 40M{x - 86} 60q-20 30 0 60M{x + 66} 70q14 20 0 40M{x + 86} 60q20 30 0 60", w=4, color=GOLD)]
-    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 7", 20, color=WHITE),
-          lines(828, 70, ["It always knew", "the right note.", "", "That was not enough."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Perfect Pitch", "A smiling tuning fork in a cone of light in a dark garage. It always knew the right note. That was not enough.", o
+    for k, (c, t) in enumerate(((BLUE, "bass"), (RED, ""), (GOLD, "drums"))):  # three on one seat
+        o.append(hint(x + (k - 1) * 74, 190 if k != 1 else 176, 38, c, ("ok", "oh", "ok")[k]))
+    o += [box(x - 130, 186, 260, 22, "#c99f6a", 4), shape(f"M{x - 106} 208V266M{x + 106} 208V266", w=8), text(x, 246, "RESERVED FOR SINGER", 13, bold=True)]
+    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 9", 20, color=WHITE),
+          lines(828, 70, ["The singer always sits", "in the middle.", "", "So does the bass."], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Middle Seat", "Three round creatures on one narrow bench that is reserved for the singer. The singer always sits in the middle. So does the bass.", o
 
 
 def hero():
@@ -624,9 +754,9 @@ def cut(story, y, h):
     return piece
 
 
-STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06,
+STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08,
            "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
-           "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708)}
+           "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708)}
 
 
 def render(story):

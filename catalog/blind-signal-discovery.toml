@@ -119,6 +119,7 @@ evidence = ["regime_warning_monitor"]
 
 [[experiment]]
 id = "gw170814-h1"
+comic = 8
 title = "GW170814 in the Hanford detector"
 theme = "The missed event"
 verdict = "no"
@@ -132,6 +133,7 @@ evidence = ["gw170814_current_control", "gw170814_miss_analysis"]
 
 [[experiment]]
 id = "gap-link"
+comic = 8
 title = "Bridge short gaps in a signal"
 theme = "The missed event"
 verdict = "no"

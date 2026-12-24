@@ -22,6 +22,10 @@ The gap was not what kept the event below the threshold.
 
 No threshold sweep should follow from this.
 
+## In the comic
+
+[Story 8](../../comic/stories/08_wave.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

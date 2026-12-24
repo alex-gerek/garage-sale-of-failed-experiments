@@ -47,13 +47,25 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>It caught more and more right notes. It also shouted "Voice!" far too often.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/07_pitch.md">7. The Perfect Pitch</a></b></p>
+<a href="comic/stories/07_pitch.md"><img src="comic/art/peek_07.svg" width="420" alt="Panels from story 7: a tuning fork knows the right note, and music still comes along with the voice"></a>
+<p>It always knew the right note. That was not enough.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/08_wave.md">8. The Wave We Missed</a></b></p>
+<a href="comic/stories/08_wave.md"><img src="comic/art/peek_08.svg" width="420" alt="Panels from story 8: the program finds a gravitational wave in Livingston and misses it in Hanford and at Virgo"></a>
+<p>A real gravitational wave ran through the Earth. We had the recording, and we knew the answer.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: a smiling tuning fork in a dark garage. It always knew the right note. That was not enough.](comic/art/next.svg)
+![Next: three creatures on one narrow bench in a dark garage. The singer always sits in the middle. So does the bass.](comic/art/next.svg)
 
-What if somebody simply told us the right note?
+If you want to find the singer, look in the middle. Or not.
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

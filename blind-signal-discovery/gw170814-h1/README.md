@@ -22,6 +22,10 @@ A known event is a check, not a target to tune for.
 
 The miss was mapped in detail, but its physical cause is not established.
 
+## In the comic
+
+[Story 8](../../comic/stories/08_wave.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

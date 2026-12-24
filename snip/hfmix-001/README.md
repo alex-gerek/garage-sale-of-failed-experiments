@@ -27,6 +27,10 @@ A softer rule, tested in softfill-001.
 - [True pitch on top of Snip](../../snip/ceiling-002-harmonic/README.md): helped, but not safely
 - [A softer harmonic fill](../../snip/softfill-001/README.md): helped, but not safely
 
+## In the comic
+
+[Story 7](../../comic/stories/07_pitch.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

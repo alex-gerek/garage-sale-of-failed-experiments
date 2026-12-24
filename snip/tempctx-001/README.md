@@ -22,6 +22,10 @@ The network used the branch and got worse. More input is not always more help.
 
 One design only. It does not show that context cannot help.
 
+## In the comic
+
+[Story 4](../../comic/stories/04_memory.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

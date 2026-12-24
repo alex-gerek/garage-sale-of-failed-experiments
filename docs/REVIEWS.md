@@ -1,6 +1,27 @@
 # Reviews by the consultant
 
-Both reviews were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
+Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
+
+## Review 3, 2026-12-24: the four comic stories
+
+**Scope.** Codex compared the text and the panels of stories 1 to 4 with the closed records and recalculated the numbers that were computed for the stories: both curves of story 3 and the bars, shares and errors of story 4. Codex did not run the build and did not listen to recordings.
+
+**Result.** The verdicts and the main numbers hold. Ten remarks: seven accepted, three accepted in part.
+
+| # | Remark | Answer |
+|---|---|---|
+| 1 | Story 3 gives measurements of Snip's inputs and the exact setting | **Accepted.** Both are out. The method and its formula stay, because they are general knowledge. |
+| 2 | Story 4 describes the product and the trial version more closely than needed | **Accepted in part.** The size of the extra part and the content of its input are out. The design of the memory stays: it was rejected, it is not in the product, and without it the page has no value for a researcher. The owner allowed the one sentence that Snip decides moment by moment. |
+| 3 | Story 1: "even a feature that removes all the error scores only 0.064" leaves out the control | **Accepted.** The limit now holds for the measured controls only. |
+| 4 | Story 3: "as close as possible", "all equally loud" and "no more repeats" are too absolute | **Accepted,** in the text and in the panels. |
+| 5 | Story 2, panel 5 counts mistakes, but the real error squares them | **Accepted, with other words.** The panel says that the invented mistakes have equal size, and the page explains the difference. |
+| 6 | "New songs" sounds like an untouched exam | **Accepted in part.** The panels now say "other songs" or "songs new to it", and the limit stands beside the results. "Held-out development mixes" stays out of the pictures, because a reader from outside would not understand it. |
+| 7 | Story 4: a growing connection does not prove that the memory was used | **Accepted.** Panel and text speak of the link only and say what was not measured. |
+| 8 | Story 1: "a fair bar" sounds validated | **Accepted.** The panel says that the bar was chosen after the test. |
+| 9 | Story 4: "1.5 seconds before, now and after" can be misread | **Accepted.** |
+| 10 | Mark general advice as our own recommendation | **Accepted in part.** Done in stories 3 and 4, where the run did not test every point. In stories 1 and 2 the advice comes from what was done there. |
+
+The bars for the link in story 4 had been rounded by hand. They now show the exact means.
 
 ## Review 2, 2026-12-23
 

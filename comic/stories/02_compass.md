@@ -1,6 +1,6 @@
 # 2. The Compass That Points at Itself
 
-![Comic in seven panels: of 40 saved copies of a program, copy 5 makes the least error, but on new songs it leaves more voice in the music than the last copy. The error counts mistakes and does not say which kind.](02_compass.svg)
+![Comic in seven panels: of 40 saved copies of a program, copy 5 makes the least error, but on other songs it leaves more voice in the music than the last copy. The error adds up mistakes and does not say which kind.](02_compass.svg)
 
 ---
 
@@ -48,6 +48,8 @@ The limits were fixed before the exam. The music had to gain at least 0.15 dB on
 | Quality of the voice | at least 0 dB | −0.07 dB | −0.11 dB |
 | Voice left in the music | at most 0 dB | **+0.86 dB** | **+0.76 dB** |
 | Groups with over 0.5 dB more voice left | 0 | 5 of 8 | 5 of 8 |
+
+These songs played no part in training the network or in choosing copy 5. But they were not untouched: we had used them in earlier tests.
 
 Copy 5 missed every average limit on both sets. In the worst group it left 1.67 dB more voice.
 
@@ -104,6 +106,8 @@ The main run of the exam took 2 h 6 min. No training was needed.
 ## 9. Where the numbers come from
 
 They come from the journal of Snip and were checked against it. The journal and the code are closed, so a reader cannot check them here. The example in section 5 is invented and can be checked with a pencil.
+
+In panel 5 all mistakes have the same size, so that they can be counted. The real error squares each mistake, so a large one weighs more.
 
 In the comic, "error 93" and "error 100" are our own conversion: the error of copy 40 is set to 100, and copy 5 is 7.2 % lower.
 

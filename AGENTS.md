@@ -17,7 +17,7 @@ The consultant's advice is weighed, not followed automatically. The lead answers
 3. **Texts live in `catalog/`.** Pages that are generated are never edited by hand. See [the architecture](docs/ARCHITECTURE.md).
 4. **Write by [the editing rules](docs/EDITING.md).** Every file is in plain English.
 5. **Nothing private.** No local paths, e-mail addresses, keys or audio. `python tools/test_tools.py` and `python tools/check.py` must both say OK before every push.
-6. **Snip and PHARMAKON PRO are closed.** This repository is public, so there are no links to them, no code and no records of Snip, and nothing about what works inside it. `tools/check.py` guards this.
+6. **Snip and PHARMAKON PRO are closed.** This repository is public, so there are no links to them, no code and no records of Snip, and nothing that shows how it is built or what works inside it. A small hint that a story cannot do without is allowed by the owner; settings and measurements of the product are not. `tools/check.py` guards this.
 7. **Everything pushed here is public at once** and cannot be taken back. When in doubt, leave it out and ask the owner.
 8. **The source projects are read only from here.**
 9. **After each finished step:** build, check, commit, refresh the offline bundle, push.

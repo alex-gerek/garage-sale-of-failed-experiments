@@ -16,7 +16,7 @@ On the second set both outputs lost 0.23 dB SI-SDR; on the first nothing changed
 
 ## What it taught us
 
-The network used the branch and got worse. More input is not always more help.
+The connection to the branch grew in training, and the sound quality got worse. More input is not always more help.
 
 ## What stays open
 

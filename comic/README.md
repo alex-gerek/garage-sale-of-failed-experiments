@@ -34,7 +34,7 @@ Snip is never shown and never explained. Three things stand for it:
 - **The sheep with scissors.** Now and then it looks out of the box. It never speaks and answers no questions.
 - **The door** with the sign LAB, DO NOT ENTER. The sheep carries bags marked FAILED out of it. That is where the things on the tables come from.
 
-The last panel of every story shows the sheep, the bag and the door. No panel, caption or text gives a hint about what is behind the door. We tease, but we never claim anything about Snip that is not true.
+The last panel of every story shows the sheep, the bag and the door. No panel, caption or text shows how Snip is built or what works inside it. A small hint is allowed only if the story cannot be understood without it, and the owner decides. Settings and measurements of the product stay out. We tease, but we never claim anything about Snip that is not true.
 
 ## Characters
 

@@ -23,6 +23,13 @@ Reviews 1 and 2 were made while the records of Snip were still part of this arch
 
 The bars for the link in story 4 had been rounded by hand. They now show the exact means.
 
+**Second look, same day.** Codex checked the corrections. Seven remarks were resolved. Four points were still open, and all four are accepted:
+
+- Story 1: our correction said that there is "no fixed upper limit". That was wrong. The error is bounded, so the score is bounded too. It now says only that 0.064 is not the limit for every possible control.
+- Story 3 still described the inputs of the product in words. That is out.
+- The front page and the page of `tempctx-001` still said that the memory was used. They now speak of the connection.
+- The comic's own rule about hints did not match `AGENTS.md`. It does now.
+
 ## Review 2, 2026-12-23
 
 **Scope.** Codex read the remaining 58 entries marked "Did not work", including later corrections in their records. With review 1, every entry has now been read by the consultant.

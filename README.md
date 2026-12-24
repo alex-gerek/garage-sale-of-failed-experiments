@@ -17,7 +17,7 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 
 | [3. The Very Good Iron](comic/stories/03_iron.md) | [4. The Longer Memory](comic/stories/04_memory.md) |
 |---|---|
-| [![Panels from story 3: an iron makes everything almost equally loud, and the error on other songs goes up](comic/art/peek_03.svg)](comic/stories/03_iron.md) | [![Panels from story 4: a robot uses its notes, and the sound gets worse](comic/art/peek_04.svg)](comic/stories/04_memory.md) |
+| [![Panels from story 3: an iron makes everything almost equally loud, and the error on other songs goes up](comic/art/peek_03.svg)](comic/stories/03_iron.md) | [![Panels from story 4: the link between a robot and its notes grows, and the sound gets worse](comic/art/peek_04.svg)](comic/stories/04_memory.md) |
 | It smoothed everything. Training looked better than before. Then came songs it did not know. | We gave the network a memory. It loved its notes. The music did not. |
 
 ### To be continued

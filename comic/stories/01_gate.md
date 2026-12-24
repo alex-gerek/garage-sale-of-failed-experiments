@@ -78,7 +78,7 @@ The reason is arithmetic. These are the average losses on the 16 groups:
 | Needed to pass: 0.10 × 0.123 | 0.0123 | **9** |
 | Removed by the clean control | 0.0026 | 2 |
 
-A feature that removes all the remaining error would score 0.0078 / 0.123, which is about **0.064**, before the control is subtracted. A control that does harm raises the score, so there is no fixed upper limit for every possible control. But with the controls we really measured, the highest possible score was between 0.0643 and 0.0647. The threshold was 0.10.
+A feature that removes all the remaining error would score 0.0078 / 0.123, which is about **0.064**, before the control is subtracted. A control that does harm raises the score, so 0.064 is not the limit for every possible control. With the controls we really measured, the highest possible score was between 0.0643 and 0.0647. The threshold was 0.10.
 
 How did this happen? We wanted a new feature to bring "a tenth of what the network brought". That sounds modest. But the network had already done most of the work, and it was measured on the songs it had learned from, where its remaining error is small. A tenth of the past was more than everything that was left. Neither the author nor the reviewer compared the two numbers before the run.
 

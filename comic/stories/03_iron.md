@@ -14,12 +14,9 @@
 
 Snip is our stem splitter: a small, proud neural network that takes a song apart into voice and music. How it is built stays behind the door. This story needs only its input.
 
-For every moment of a song the network receives a long list of numbers that describe the sound. In the comic they are the hints. They are very uneven:
+For every moment of a song the network receives a long list of numbers that describe the sound. In the comic they are the hints. Many of them overlap: if one frequency is loud, its neighbour is usually loud too. Such inputs have a few strong common patterns and many weak ones.
 
-- **Many say almost the same.** If one frequency is loud, its neighbour is usually loud too.
-- **A few patterns carry nearly everything.** If we count independent directions by their strength, the inputs use only a small part of what the length of the list would allow.
-
-Training on such inputs can be slow in principle. The steps that fit the strong directions are far too small for the weak ones. An earlier study of ours had found this unevenness, and we wanted to know whether it holds the network back.
+Training on such inputs can be slow in principle. The steps that fit the strong directions are far too small for the weak ones. We wanted to test whether evening out the inputs would help.
 
 ## 2. What whitening does
 
@@ -30,7 +27,7 @@ Whitening is one fixed multiplication, applied to the inputs before the network 
 3. Divide every direction by the square root of its variance, with a small floor ε: multiply by 1 / √(λ + ε).
 4. Turn the result back toward the original axes. This version is called ZCA. Taken together, the new inputs stay as close to the old ones as whitening allows. A single input may still change a lot.
 
-After this step a direction has the variance λ / (λ + ε). Where λ is much larger than ε, this is close to 1. Where λ is smaller than ε, the direction stays weak. So the strengths become much more alike, but not identical. In our case nearly all directions were in real use afterwards, instead of a small part.
+After this step a direction has the variance λ / (λ + ε). Where λ is much larger than ε, this is close to 1. Where λ is smaller than ε, the direction stays weak. So the strengths become much more alike, but not identical.
 
 ## 3. The test
 
@@ -108,6 +105,6 @@ These are our recommendations. Points 3 and 4 follow from our guess in section 5
 
 They come from the journal of Snip and its result files and were checked against them. The journal and the code are closed, so a reader cannot check them here. The example in section 5 is invented and can be checked with a calculator.
 
-We counted the directions in real use as the exponential of the entropy of the eigenvalues, each divided by their sum. In the comic, "100" is always the plain partner at the same moment of the training.
+In the comic, "100" is always the plain partner at the same moment of the training.
 
 Pages of the steps: [whitening the inputs](../../snip/whiten-001/README.md), and the study before it, [natural-gradient training](../../snip/natgrad-001/README.md).

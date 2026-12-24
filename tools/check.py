@@ -82,7 +82,7 @@ def main():
         if m:
             bad("closed detail", f"{rel}: {m.group(0)[:40]!r}")
         if f.suffix == ".md" and "](" in text:
-            for link in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", text):
+            for link in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", text) + (re.findall(r'(?:href|src)="([^"]+)"', text) if f.parent == ROOT else []):
                 target = link.partition("#")[0]
                 if target and "://" not in target and not (f.parent / target).exists():
                     bad("link that leads nowhere", f"{rel} -> {link}")

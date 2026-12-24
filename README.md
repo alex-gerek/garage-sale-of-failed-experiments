@@ -10,15 +10,32 @@ Take what you like. The price is five minutes of reading. The hours are already 
 
 Each story shows the idea in pictures first. Below the comic is the full explanation: how it worked, why it did not, and what you can use in your own project.
 
-| [1. The Gate Nobody Could Pass](comic/stories/01_gate.md) | [2. The Compass That Points at Itself](comic/stories/02_compass.md) |
-|---|---|
-| [![Panels from story 1: a quick test rejects three clues and even a clue made of the true mistakes](comic/art/peek_01.svg)](comic/stories/01_gate.md) | [![Panels from story 2: the copy with the least error leaves more voice in the music](comic/art/peek_02.svg)](comic/stories/02_compass.md) |
-| We built a test for new ideas. Everything failed. Then we sent in the right answer, and it failed too. | The compass said: this copy makes the least error. It was right. That was the problem. |
-
-| [3. The Very Good Iron](comic/stories/03_iron.md) | [4. The Longer Memory](comic/stories/04_memory.md) |
-|---|---|
-| [![Panels from story 3: an iron makes everything almost equally loud, and the error on other songs goes up](comic/art/peek_03.svg)](comic/stories/03_iron.md) | [![Panels from story 4: the link between a robot and its notes grows, and the sound gets worse](comic/art/peek_04.svg)](comic/stories/04_memory.md) |
-| It smoothed everything. Training looked better than before. Then came songs it did not know. | We gave the network a memory. It loved its notes. The music did not. |
+<table>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/01_gate.md">1. The Gate Nobody Could Pass</a></b></p>
+<a href="comic/stories/01_gate.md"><img src="comic/art/peek_01.svg" width="420" alt="Panels from story 1: a quick test rejects three clues and even a clue made of the true mistakes"></a>
+<p>We built a test for new ideas. Everything failed. Then we sent in the right answer, and it failed too.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/02_compass.md">2. The Compass That Points at Itself</a></b></p>
+<a href="comic/stories/02_compass.md"><img src="comic/art/peek_02.svg" width="420" alt="Panels from story 2: the copy with the least error leaves more voice in the music"></a>
+<p>The compass said: this copy makes the least error. It was right. That was the problem.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/03_iron.md">3. The Very Good Iron</a></b></p>
+<a href="comic/stories/03_iron.md"><img src="comic/art/peek_03.svg" width="420" alt="Panels from story 3: an iron makes everything almost equally loud, and the error on other songs goes up"></a>
+<p>It smoothed everything. Training looked better than before. Then came songs it did not know.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/04_memory.md">4. The Longer Memory</a></b></p>
+<a href="comic/stories/04_memory.md"><img src="comic/art/peek_04.svg" width="420" alt="Panels from story 4: the link between a robot and its notes grows, and the sound gets worse"></a>
+<p>We gave the network a memory. It loved its notes. The music did not.</p>
+</td>
+</tr>
+</table>
 
 ### To be continued
 

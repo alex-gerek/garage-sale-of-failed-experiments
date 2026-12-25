@@ -1,6 +1,6 @@
 # 9. The Middle Seat
 
-![Comic in seven panels: a rule says that whoever sits in the middle is the singer. Almost no voice is left in the music, but bass and drums sat in the middle too, and the music is damaged.](09_seat.svg)
+![Comic in seven panels: a rule says that whoever sits in the middle is the singer. Almost no voice is left in the music, but part of the music has gone with it. Bass and drums stand for instruments that may sit in the middle too.](09_seat.svg)
 
 ---
 
@@ -55,7 +55,7 @@ Look at the first row and only at the voice: 27 dB less! That is about one twent
 
 ## 5. Why did it not work?
 
-**The middle is a place and not a name.** On set A almost no voice was left. So the poor quality cannot come from the voice. It comes from the music that the rule took away. The formula can only take what the two channels have in common, so a large part of this music was common to both.
+**The middle is a place and not a name.** On set A so little voice was left that the poor quality points mainly to the music that the rule took away with it. The test did not separate the two faults inside this number. The formula takes what the two channels have in common, so much of this music must have been common to both.
 
 *Which instruments sat there, we did not measure.* Bass, kick drum and many synthesizers are commonly mixed to the middle. That is why they are on the bench in the comic. They are an example.
 
@@ -72,7 +72,7 @@ That was our next hope, and we tested it in the same run. We had another clue fo
 
 On set B more voice stayed in **18 of 18** songs.
 
-The reason is plain arithmetic. Both shares lie between 0 and 1, so the product is never larger than either of them. The second clue can only take back something that the first one had given to the voice. Where the voice is wide, the middle rule says "not the singer", and the voice goes back into the music. We had fixed in advance how much the pair had to win: at least 1 dB less voice left. It won nothing.
+One part of the reason is plain arithmetic. Both shares lie between 0 and 1, so the product is never larger than either of them. The second clue can only take back something that the first one had given to the voice. Where the voice is wide, the middle rule says "not the singer", and the voice goes back into the music. The arithmetic does not say what happens to the *quality* of the music, because a smaller share for the voice also returns music that had been taken by mistake. On set A the quality even rose by 0.1 dB. That it fell on set B is a measurement. We had fixed in advance how much the pair had to win: at least 1 dB less voice left. It won nothing.
 
 ## 7. What we changed
 

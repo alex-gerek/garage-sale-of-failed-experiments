@@ -142,7 +142,7 @@ verdict = "faded"
 status = "not adopted"
 tried = "Use whole songs, and also give loud drum hits less weight."
 result = "Whole songs improved the limit to -30 dB. The weighted version passed every test, yet read -92.5 dB where the simple one read -23.9 dB."
-lesson = "It passed because the test leak was unrealistic: it looked where real leakage is not. It was refused although the written rule allowed it."
+lesson = "The test leak was spread evenly, and the weighted version hardly listens at loud drum hits, where real leakage may sit. It was refused although the written rule allowed it."
 open = "A more realistic test leak, tried next."
 evidence = ["2026-11-26_stem_leakage_full"]
 

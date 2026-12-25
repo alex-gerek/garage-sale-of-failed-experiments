@@ -16,7 +16,7 @@ The centre cue took music with it (instrumental SI-SDR only +1.9 dB on set A and
 
 ## What it taught us
 
-Being in the centre does not mean being the voice: bass, drums and synths sit there too.
+Being in the centre does not mean being the voice: much of this music sat there too. Which instruments, was not measured.
 
 ## What stays open
 

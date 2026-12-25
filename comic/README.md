@@ -19,7 +19,7 @@ Each story is one page: first the comic, then the full explanation.
 | 7 | [The Perfect Pitch](stories/07_pitch.md) | Knowing where to look did not say how much to take |
 | 8 | [The Wave We Missed](stories/08_wave.md) | A real signal stayed below the bar, and we did not move the bar |
 | 9 | [The Middle Seat](stories/09_seat.md) | The rule knew the place and not the singer |
-| 10 | [The Witness](stories/10_witness.md) | It passed our test, and our test was wrong |
+| 10 | [The Witness](stories/10_witness.md) | It passed our test, and our test asked an easier question |
 | 11 | The Two Sieves | *To be continued* |
 
 Many more stand in the garage behind it. The rest of this page says how the comic is made.

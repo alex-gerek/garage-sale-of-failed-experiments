@@ -2,6 +2,16 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 6, 2026-12-25: stories 9 and 10
+
+Done by the consultant before publication, against the records, the stored results and the code. All eight remarks were accepted.
+
+- **Story 10 turned a suspicion into a fact.** That leaked voice sits under the loud drum hits was shown only for leaks that we built ourselves. The page, the picture and the text for the picture now call it a suspicion. The lesson on the page of `leak-002`, already public, had the same fault and is corrected.
+- **Story 10, the method:** the mask of the harder test is computed from the true parts and is not that of an ideal splitter. All conditions for passing are named, and the details needed to rebuild the method are added. Passing the first rule would have meant a preliminary place among the tools, not a final one.
+- **Story 9:** the poor quality of the music points mainly to lost music; the test did not separate the two faults. The arithmetic of the product explains the voice that stayed, not the lower quality of the music.
+- **Story 9, the picture:** bass and drums are now clearly an example, also in the text for the picture and on the page of the experiment. The sign between the two clues is a multiplication sign.
+- Numbers: recomputed by the consultant, no fault found. No paths, addresses, keys or names in the additions. The consultant did not look at the drawings or run the experiments.
+
 ## Review 5, 2026-12-24: stories 7 and 8
 
 Done by the consultant before publication, against the records and the published paper. All twelve remarks were accepted.

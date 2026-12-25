@@ -16,7 +16,7 @@ Whole songs improved the limit to -30 dB. The weighted version passed every test
 
 ## What it taught us
 
-It passed because the test leak was unrealistic: it looked where real leakage is not. It was refused although the written rule allowed it.
+The test leak was spread evenly, and the weighted version hardly listens at loud drum hits, where real leakage may sit. It was refused although the written rule allowed it.
 
 ## What stays open
 

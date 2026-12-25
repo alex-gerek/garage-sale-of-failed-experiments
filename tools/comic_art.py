@@ -766,7 +766,7 @@ def story_09():
     a(panel(4, 680, 952, 352, 5, ["Then we measured the music. Part of it had gone out with the voice. In both tests the", "result stayed far below what we needed."]))
     a(bench(230, 940, 330, "RESERVED FOR SINGER"))
     a(singer(230, 940, "ok") + hint(122, 940, 30, BLUE, "sad") + hint(342, 940, 30, GOLD, "sad"))
-    a(text(122, 862, "bass", 16, bold=True) + text(342, 862, "drums", 16, bold=True) + text(230, 822, "They all sat in the middle.", 17, bold=True) + text(230, 1018, "(an example)", 14))
+    a(text(122, 862, "bass", 16, bold=True) + text(342, 862, "drums", 16, bold=True) + text(230, 822, "Who else may sit in the middle?", 17, bold=True) + text(230, 1018, "(an example)", 14))
     y0 = 962
     a(text(694, 768, "quality of the music, in dB: more is better", 16, bold=True) + shape(f"M480 {y0}H930", w=4))
     for i, (t, u, before, after, need) in enumerate(SEAT):
@@ -780,13 +780,13 @@ def story_09():
     a(box(28, 1130, 280, 250, WHITE, 8) + text(168, 1160, "One seat, many guests", 17, bold=True) + bench(168, 1290, 220, "MIDDLE") + hint(96, 1290, 26, BLUE) + singer(162, 1290, r=26) + hint(240, 1290, 26, GOLD) + text(168, 1370, "The rule takes them all.", 15))
     a(box(322, 1130, 316, 250, WHITE, 8) + text(480, 1160, "One guest, many seats", 17, bold=True))
     a("".join(bench(390 + k * 90, 1290, 80) for k in range(3)) + f'<ellipse cx="480" cy="1254" rx="128" ry="34" fill="{RED}" stroke="{INK}" stroke-width="3"/>' + face(480, 1248, "oh") + text(480, 1370, "The rule leaves the edges behind.", 15))
-    a(box(652, 1130, 280, 250, WHITE, 8) + text(792, 1160, "Together with another clue", 17, bold=True) + clue(724, 1296, "slow", "sad") + clue(850, 1296, "stereo", "oh") + text(786, 1262, "+", 30, bold=True)
+    a(box(652, 1130, 280, 250, WHITE, 8) + text(792, 1160, "Together with another clue", 17, bold=True) + clue(724, 1296, "slow", "sad") + clue(850, 1296, "stereo", "oh") + text(786, 1264, "×", 32, bold=True)
       + lines(792, 1324, ["With the songs' own voices,", "more voice stayed than", "without it: 18 of 18 songs."], 15, 21))
     a(closing(1412, 7))
     return W, 1708, "The Middle Seat", (
         "Seven panels. 1: a program that takes the voice out of songs asks who the singer is. 2: an old hint says that in many songs the singer is in the middle, between the ears. "
         "3: a rule is made: whoever sits in the middle is the singer and has to go out. 4: in the easiest test almost no voice is left in the music, which looks like a triumph. "
-        "5: part of the music has gone out as well, for example bass and drums, which sat in the middle too. A chart with real measurements shows the quality of the music in dB. With a live voice exactly in the middle: 0.6 before, 1.9 after, 4.6 needed. With the songs' own voices: 1.9 before, 1.3 after, 4.2 needed. "
+        "5: part of the music has gone out as well; bass and drums on the bench are an example of who else may sit in the middle. A chart with real measurements shows the quality of the music in dB. With a live voice exactly in the middle: 0.6 before, 1.9 after, 4.6 needed. With the songs' own voices: 1.9 before, 1.3 after, 4.2 needed. "
         "6: a seat says where a sound is and not whose it is, and a voice that is wide in stereo does not fit on one seat. Together with another clue, more voice stayed than without the rule in 18 of 18 songs with their own voices. "
         "7: the sheep carries a bag marked failed out of the laboratory."), o
 
@@ -856,8 +856,8 @@ def story_10():
     a(witness(96, 852, "ok", False, .62) + lines(150, 806, ["plain witness", "(it listens all the time)"], 15, 21, anchor="start") + witness(96, 962, "ok", True, .62) + lines(150, 916, ["witness with", "covered ears"], 15, 21, anchor="start"))
     a(lines(36, 1000, ["Nobody knows the right answer here."], 15, anchor="start", bold=True))
     # 6
-    a(panel(4, 1044, 952, 356, 6, ["Why? When a program splits a song, we expect the voice under the loud hits. Our", "test had spread it evenly. The witness covered its ears at the wrong moments."]))
-    for x, t, even, s in ((28, "Our test", True, "Easy to find in the gaps"), (330, "In real songs, we expect", False, "Nothing to find in the gaps")):
+    a(panel(4, 1044, 952, 356, 6, ["Why? We suspect that the voice hides under the loud hits. Our test had spread it", "evenly. Then the witness covers its ears at the wrong moments."]))
+    for x, t, even, s in ((28, "Our test", True, "Easy to find in the gaps"), (330, "In real songs, we suspect", False, "Nothing to find in the gaps")):
         a(box(x, 1130, 288, 172, WHITE, 8) + text(x + 144, 1158, t, 17, bold=True) + hits(x + 12, 1262, even) + text(x + 144, 1288, s, 14))
     a(box(40, 1310, 22, 22, GOLD, 0, 2) + text(72, 1327, "drums", 15, anchor="start") + box(146, 1310, 22, 22, RED, 0, 2) + text(178, 1327, "voice", 15, anchor="start") + text(260, 1327, "(a sketch)", 14, anchor="start"))
     a(lines(40, 1358, ["Our own rule said: take this witness. We did not,", "and wrote down that we broke the rule."], 16, 23, anchor="start", bold=True))
@@ -867,7 +867,7 @@ def story_10():
         "Seven panels. 1: a program has split a song into its parts, but a little voice still hides in the drums. 2: to find out how much, the voice part of the same song is asked as a witness. "
         "3: to test the witness, the voice of another song is hidden in the drums at a known level. 4: one witness covers its ears at the loud drum hits and listens in the gaps; it passes every test. "
         "5: a chart with real measurements. Song 1: the plain witness says the voice is 16 times quieter than the drums, the one with covered ears says 42,000 times. Song 2: 18 times and 140 times. Nobody knows the right answer here. "
-        "6: a sketch of the reason: when a program splits a song, the voice is expected under the loud hits, and the test had spread it evenly. The rule fixed before said to take this witness; it was not taken, and the broken rule was written down. In a new test with the voice under the hits, 32 times quieter was hidden, and the answer was 17,000 times. "
+        "6: a sketch of the reason: we suspect that in real songs the voice hides under the loud hits, and the test had spread it evenly. The rule fixed before said to take this witness; it was not taken, and the broken rule was written down. In a new test with the voice under the hits, 32 times quieter was hidden, and the answer was 17,000 times. "
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 

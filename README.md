@@ -62,7 +62,7 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <tr>
 <td width="50%" valign="top">
 <p align="center"><b><a href="comic/stories/09_seat.md">9. The Middle Seat</a></b></p>
-<a href="comic/stories/09_seat.md"><img src="comic/art/peek_09.svg" width="420" alt="Panels from story 9: whoever sits in the middle must go out, and bass and drums sat there too"></a>
+<a href="comic/stories/09_seat.md"><img src="comic/art/peek_09.svg" width="420" alt="Panels from story 9: whoever sits in the middle must go out, and part of the music goes out as well"></a>
 <p>The singer sits in the middle. We asked everybody in the middle to leave.</p>
 </td>
 <td width="50%" valign="top">

@@ -37,7 +37,7 @@ def inline(t):
 def table(rows):
     cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
     right = [c.endswith(":") for c in cells[1]]
-    line = lambda tag, r: "<tr>" + "".join(f'<{tag}{" class=r" if k else ""}>{inline(c)}</{tag}>' for c, k in zip(r, right)) + "</tr>"
+    line = lambda tag, r: "<tr>" + "".join(f'<{tag}{' class="r"' if k else ""}>{inline(c)}</{tag}>' for c, k in zip(r, right)) + "</tr>"
     return '<div class="t"><table><thead>' + line("th", cells[0]) + "</thead><tbody>" + "".join(line("td", r) for r in cells[2:]) + "</tbody></table></div>"
 
 
@@ -57,7 +57,8 @@ def body(md, folder):
             out.append("<blockquote><p>" + inline(" ".join(x.lstrip("> ") for x in ls)) + "</p></blockquote>")
         elif re.match(r"(- |\d+\. )", ls[0]):
             tag = "ul" if ls[0][0] == "-" else "ol"
-            out.append(f"<{tag}>" + "".join("<li>" + inline(re.sub(r"^(- |\d+\. )", "", x)) + "</li>" for x in ls) + f"</{tag}>")
+            first = "" if tag == "ul" or ls[0].startswith("1. ") else f' start="{ls[0].split(".")[0]}"'  # a list may go on after a formula
+            out.append(f"<{tag}{first}>" + "".join("<li>" + inline(re.sub(r"^(- |\d+\. )", "", x)) + "</li>" for x in ls) + f"</{tag}>")
         else:
             out.append("<p>" + inline(" ".join(ls)) + "</p>")
     return "\n".join(out)

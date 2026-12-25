@@ -872,17 +872,126 @@ def story_10():
 
 
 
+def sieve(x, y, mood="ok", k=1.0, tag="", grains=(), drops=()):
+    """A sieve. (x, y) is the middle of its bottom. grains lie in it, drops fall out of it: colours."""
+    out = "".join(dot(-34 + i % 5 * 17, -80 - i // 5 * 14 - (i % 2) * 5, 8, c, 2) for i, c in enumerate(grains))
+    out += shape("M-58 -72H58L44 0H-44Z", "#c99f6a") + shape("".join(f"M{-40 + i * 16} 0v9" for i in range(6)), w=3) + face(0, -46, mood) + (text(0, -10, tag, 13, bold=True) if tag else "")
+    out += "".join(dot(-26 + i * 26, 28 + (i % 2) * 12, 7, c, 2) for i, c in enumerate(drops))
+    return f'<g transform="translate({x} {y}) scale({k})">{out}</g>'
+
+
+# stage1-011 (medians, 12 songs per set) and ceiling-001-nmf (means over singer groups): voice left in the music, minus Snip of that time, dB. Measured.
+SIEVES = [("sieve 1", (6.1, 3.8)), ("sieve 2", (1.4, 5.1)), ("sieve 2, with the answer", (2.4, 7.1))]
+
+
+def story_11():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program takes the voice out of songs.", "What if a simple sieve could do it?"]))
+    a(robot(100, 304, "ok") + bubble(196, 114, ["Music here, voice there."], (116, 172)) + sieve(350, 262, "ok", 1.1, "", (BLUE, RED, GOLD, BLUE, GOLD, RED, BLUE, GOLD), (RED, RED, RED)))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["The idea: music is made of a few patterns", "that return. A voice does something new."]))
+    a(text(536, 146, "music", 16, bold=True) + text(536, 246, "voice", 16, bold=True))
+    for i in range(8):
+        a(box(580 + i * 44, 124, 36, 36, (BLUE, GOLD)[i % 2], 4))
+    a(shape("M582 244q18 -52 44 -8t40 -14q18 -34 40 12t50 -26q26 -20 38 22t44 -30q30 -14 46 20t42 -18", w=8, color=RED))
+    a(text(740, 188, "the same again and again", 14) + text(740, 292, "never quite the same", 14))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["Sieve 1 looks for few patterns by itself.", "What does not fit should fall through."]))
+    a(sieve(150, 580, "sad", 1.35, "", (BLUE, RED, GOLD, RED, BLUE, RED, GOLD, RED, BLUE, GOLD), (BLUE,)) + bubble(350, 462, ["The voice", "stays in!"], (312, 540)) + singer(300, 632, "ok", 28))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["Sieve 2 learns 48 patterns of this very song", "in the moments when nobody sings."]))
+    a(sieve(596, 600, "ok", 1.35, "48", (BLUE, GOLD, BLUE, GOLD, BLUE)) + box(736, 430, 200, 206, WHITE, 6) + text(836, 458, "OUR HELP", 16, bold=True) + shape("M750 470H922", w=2.5)
+      + lines(836, 500, ["We know the true", "voice of the test", "song. So we tell the", "sieve exactly when", "nobody sings."], 15, 25))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["Every sieve left more voice in the music than our program did at that time. Even the", "one that was allowed to learn from the true music, the answer itself."]))
+    y0 = 978
+    a(text(40, 772, "more voice left than with our program, in dB", 15, anchor="start", bold=True) + shape(f"M40 {y0}H930", w=5) + text(46, y0 - 10, "our program = 0", 15, anchor="start"))
+    for i, (t, v) in enumerate(SIEVES):
+        x = 290 + i * 246
+        for dx, b, c, s in ((-46, v[0], BLUE, "songs A" if i == 0 else "songs C"), (46, v[1], GOLD, "songs B" if i == 0 else "songs D")):
+            a(box(x + dx - 34, round(y0 - b * 22, 1), 68, round(b * 22, 1), c, 0) + text(x + dx, round(y0 - b * 22 - 9, 1), f"+{b}", 17, bold=True) + text(x + dx, y0 + 19, s, 13))
+        a(text(x, y0 + 42, t, 17, bold=True))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? The music was not made of a few patterns, at least not in this picture of the", "sound. And with the answer in its hands, the second sieve still did not pass."]))
+    a(box(28, 1130, 440, 250, WHITE, 8) + text(248, 1160, "Sieve 1: how many patterns?", 17, bold=True))
+    a(text(52, 1200, "hoped for: a few", 15, anchor="start") + box(52, 1210, 14, 28, TEAL, 0) + text(52, 1270, "found: 124 of about 280", 15, anchor="start") + box(52, 1280, 392, 28, WHITE, 0) + box(52, 1280, 174, 28, RED, 0))
+    a(lines(248, 1340, ["With so many patterns, the voice", "fits into the music as well."], 15, 21))
+    a(box(486, 1130, 446, 250, WHITE, 8) + text(709, 1160, "Sieve 2: a test with the answer", 17, bold=True) + sieve(566, 1300, "sad", 1.0, "48", (BLUE, GOLD, RED, BLUE, GOLD), (RED, RED)) + stamp(566, 1358, "FAILED", size=17, angle=-4))
+    a(lines(778, 1204, ["We wanted to build a", "detector for the moments", "without a voice."], 15, 22) + lines(778, 1286, ["It failed with the true", "moments. A detector", "cannot know them better."], 15, 22, bold=True) + text(778, 1362, "So we did not build it.", 15))
+    a(closing(1412, 7))
+    return W, 1708, "The Two Sieves", (
+        "Seven panels. 1: a program that takes the voice out of songs wonders if a simple sieve could do it. 2: the idea is that music is made of a few patterns that return, while a voice does something new. "
+        "3: sieve 1 looks for few patterns by itself, but the voice stays in it. 4: sieve 2 learns 48 patterns of the song in the moments when nobody sings; as a help it is told exactly when that is. "
+        "5: a chart with real measurements: every sieve left more voice in the music than the program did at that time. Sieve 1: 6.1 and 3.8 dB more. Sieve 2: 1.4 and 5.1 dB more. Sieve 2 that learned from the true music: 2.4 and 7.1 dB more. "
+        "6: sieve 1 was to find a few patterns and found 124 of about 280, so the voice fits into the music as well. Sieve 2 failed even with the answer, so the detector for moments without a voice was not built. "
+        "7: the sheep carries a bag marked failed out of the laboratory."), o
+
+
+def meter(x, y, mood="ok", k=1.0, new=False):
+    """A round meter with a needle. (x, y) is the point between its feet."""
+    out = shape("M-20 -14V0h-9M20 -14V0h9") + dot(0, -58, 48, "#9cb27f" if new else "#d8d2c4", 3.5) + shape("M-30 -74A34 34 0 0 1 30 -74", w=3) + shape(f"M0 -74L{-12 if new else 20} -92", w=4, color=RED) + face(0, -56, mood)
+    return f'<g transform="translate({x} {y}) scale({k})">{out}</g>'
+
+
+def spectrum(x, y, w, peaks, h=60):
+    """A calm line with peaks: (position 0..1, height, half width)."""
+    pts = []
+    for i in range(161):
+        u = i / 160
+        v = 14 + 5 * math.sin(u * 21) + 3 * math.sin(u * 47) + sum(p * math.exp(-((u - c) / s) ** 2) for c, p, s in peaks)
+        pts.append(f"{x + u * w:.1f} {y - v:.1f}")
+    return shape("M" + "L".join(pts), w=3.5) + shape(f"M{x} {y}H{x + w}", w=2.5, color=GREY)
+
+
+def story_12():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program cares for finished songs. Some", "have a fault: a steady, metallic ring."]))
+    a(wave(40, 212, 250, 58, TEAL, 3, 28) + shape("M40 126q8 -14 16 0" + "t16 0" * 15, w=3, color=RED) + text(300, 110, "ring", 16, bold=True, color=RED) + meter(386, 304, "oh", 1.15))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["The plan of our first meter: average a whole", "minute, then take the sharpest peak."]))
+    a(spectrum(520, 288, 400, ((.18, 40, .02), (.40, 104, .012), (.66, 52, .012), (.86, 34, .02))) + bubble(690, 108, ["That one!"], (681, 156)) + text(560, 312, "low", 14) + text(890, 312, "high", 14))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["In one song it found a very strong peak", "and called it the worst fault."]))
+    a(meter(110, 640, "ok", 1.3) + bubble(150, 446, ["Found the fault!"], (112, 506)) + box(236, 520, 212, 84, WHITE, 8) + text(342, 552, "WORST FAULT", 16, bold=True, color=RED) + text(342, 584, "2,093 hertz", 21, bold=True))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["But 2,093 hertz has another name.", "It is a note: a high C."]))
+    a("".join(box(508 + i * 60, 520, 60, 124, GOLD if i == 3 else WHITE, 3) for i in range(7)) + "".join(box(549 + i * 60, 520, 38, 70, INK, 3) for i in (0, 1, 3, 4)) + text(718, 634, "C", 22, bold=True) + hint(718, 517, 21, GOLD, "sad") + bubble(718, 430, ["I belong to the song!"], (718, 468)))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["Why? In an average over a minute, a long note and a fault can look alike. The", "difference is in the shape, and in what happens over time."]))
+    for x, t in ((28, "a note"), (330, "a fault"), (632, "one average of it all")):
+        a(box(x, 768, 292, 210, WHITE, 8) + text(x + 146, 794, t, 17, bold=True))
+    a(spectrum(50, 900, 248, ((.45, 78, .012),)) + shape("M50 936h44M128 936h26M192 936h70", w=7, color=GOLD) + text(174, 966, "thin, comes and goes", 14))
+    a(spectrum(352, 900, 248, ((.45, 48, .09),)) + shape("M352 936h248", w=7, color=RED) + text(476, 966, "wide, colours everything", 14))
+    a(spectrum(654, 936, 248, ((.30, 78, .014), (.72, 62, .05))) + text(728, 838, "?", 24, bold=True) + text(833, 848, "?", 24, bold=True) + text(778, 966, "which one is the fault?", 14) + text(480, 1010, "(a sketch)", 14))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["So we made songs with a known answer: some without a fault, some with one that we", "had put in. The old meter against a new one that watches shape and time."]))
+    a(meter(330, 1236, "sad", .82) + text(330, 1258, "old meter", 15, bold=True) + meter(480, 1236, "ok", .82, True) + text(480, 1258, "new meter", 15, bold=True))
+    for i, (t, p, q) in enumerate((("false alarm, no fault there", "12 of 12", "0 of 12"), ("fault found (6 dB)", "4 of 36", "32 of 36"), ("the same in real songs", "0 of 30", "22 of 30"))):
+        y = 1292 + i * 34
+        a(text(28, y, t, 15, anchor="start") + text(330, y, p, 18, bold=True, color=RED) + text(480, y, q, 18, bold=True, color=TEAL) + shape(f"M28 {y + 11}H548", w=1.5, color=GREY))
+    a(box(580, 1130, 352, 250, WHITE, 8) + lines(756, 1162, ["Our program had already", "trusted this kind of meter."], 16, 23, bold=True) + "".join(box(624 + i * 44, 1236, 36, 72, WHITE, 3) for i in range(6)) + box(712, 1286, 36, 22, GOLD, 3) + scissors(730, 1262, 0)
+      + lines(756, 1340, ["In 6 of 6 clean test songs it", "cut a note by 8 to 10 dB."], 16, 23))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Fault That Was C7", (
+        "Seven panels. 1: a program that cares for finished songs hunts for a fault, a steady metallic ring. 2: the first meter averages a whole minute and takes the sharpest peak. 3: it finds the worst fault of a song at 2,093 hertz. "
+        "4: 2,093 hertz is a note, a high C, and the note says that it belongs to the song. 5: sketches: a note is thin and comes and goes; a fault is wide and colours everything; in one average they can look alike. "
+        "6: in test songs with a known answer the old meter raised a false alarm in 12 of 12 songs without a fault, the new one in none. Of faults put in at 6 dB the old one found 4 of 36, the new one 32 of 36; in real songs 0 and 22 of 30. The program had already trusted this kind of meter and cut a note by 8 to 10 dB in 6 of 6 clean test songs. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
 def next_story():
-    """To be continued: the thing for story 11, still half in the dark."""
-    x = 480
+    """To be continued: the thing for story 13, still half in the dark."""
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
          shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    for dx, mood in ((-78, "ok"), (78, "sad")):  # two sieves side by side
-        o += [shape(f"M{x + dx - 58} 150H{x + dx + 58}L{x + dx + 44} 222H{x + dx - 44}Z", "#c99f6a"), shape("".join(f"M{x + dx - 40 + k * 16} 222v10" for k in range(6)), w=3), face(x + dx, 178, mood),
-              "".join(dot(x + dx - 34 + k * 17, 138 - (k % 2) * 9, 8, (RED, BLUE, GOLD)[k % 3], 2) for k in range(5)), "".join(dot(x + dx - 24 + k * 24, 250 + (k % 2) * 6, 5, (RED, BLUE, RED)[k], 2) for k in range(3))]
-    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 11", 20, color=WHITE),
-          lines(828, 70, ["Two sieves for sound.", "We gave one of them", "all the help we could.", "", "Then we looked", "underneath."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Two Sieves", "Two sieves side by side, full of coloured grains. Red and blue grains fall through both.", o
+    for k in range(3):  # the same singers again and again
+        o.append(singer(388 + k * 84, 266, "ok", 30))
+    o += [text(480, 176, "la la la", 20, bold=True), text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 13", 20, color=WHITE),
+          lines(828, 70, ["Music repeats.", "A voice does not.", "", "Then came", "the chorus."], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Chorus That Came Back", "Three singers in a row, all alike, sing the same words. Music repeats, a voice does not. Then came the chorus.", o
 
 
 def hero():
@@ -901,10 +1010,10 @@ def cut(story, y, h):
     return piece
 
 
-STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08, "09_seat": story_09, "10_witness": story_10,
+STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08, "09_seat": story_09, "10_witness": story_10, "11_sieves": story_11, "12_note": story_12,
            "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
            "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708),
-           "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708)}
+           "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708), "../art/peek_11": cut(story_11, 328, 708), "../art/peek_12": cut(story_12, 328, 708)}
 
 
 def render(story):

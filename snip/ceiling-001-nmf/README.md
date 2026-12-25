@@ -22,6 +22,10 @@ Test an idea with perfect information first. If that loses, the realistic versio
 
 Other sizes and kinds of dictionary were not compared.
 
+## In the comic
+
+[Story 11](../../comic/stories/11_sieves.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

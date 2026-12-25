@@ -13,7 +13,7 @@
 | [Stereo centre as a voice cue](snip/stage1-001/README.md)<br>`stage1-001` | Did not work | The centre cue took music with it (instrumental SI-SDR only +1.9 dB on set A and -0.9 dB on set B validation) and made the combination worse than repetition alone. |
 | [Similar frames as the background](snip/stage1-002/README.md)<br>`stage1-002` | Did not work | 7.0 dB more voice left and 5.1 dB less SI-SDR on set A development than with the fixed period. |
 | [A second, chord-cycle period](snip/stage1-003/README.md)<br>`stage1-003` | Did not work | On set A development it left 3.1 dB more voice and lost 2.0 dB SI-SDR against the shorter period alone. |
-| [Low-rank background (RPCA)](snip/stage1-011/README.md)<br>`stage1-011` | Did not work | 6.1 and 9.2 dB more voice left than the existing method, at two settings. |
+| [Low-rank background (RPCA)](snip/stage1-011/README.md)<br>`stage1-011` | Did not work | 6.1 and 9.2 dB more voice left than the existing method on the main set, at two settings. On the other sets it was worse as well. |
 | [Spread across repeats](snip/stage1-012/README.md)<br>`stage1-012` | Did not work | Weighted AUC 0.627 on the deciding set; the gate was 0.75. |
 | [Four remedies for Snip's loss of clean voice](snip/stage1-019/README.md)<br>`stage1-019` | Helped, but not safely | The best change of the estimate gained 0.5 dB, another gained nothing, and a guard never acted on a real voice. The change of the lowest band helped most sets, but one song lost 1.02 dB against a limit of 1.0 dB. |
 | [Lower crossover with a kick guard](snip/stage1-020/README.md)<br>`stage1-020` | Helped, but not safely | The guard fired 12 to 50 % of the time, even on voices without music, and kept only part of the gain. Some female voices lost 0.4 to 0.7 dB. |

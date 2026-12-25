@@ -42,13 +42,14 @@ closed = true
 
 [[experiment]]
 id = "stage1-011"
+comic = 11
 title = "Low-rank background (RPCA)"
 theme = "Background and repetition"
 verdict = "no"
 status = "rejected"
 tried = "Split the middle band into a low-rank part (music) and a sparse part (voice) with an own solver."
-result = "6.1 and 9.2 dB more voice left than the existing method, at two settings."
-lesson = "In these mixes the low-rank part was close to full rank, so the voice went into the music part."
+result = "6.1 and 9.2 dB more voice left than the existing method on the main set, at two settings. On the other sets it was worse as well."
+lesson = "Count the patterns. The low-rank part needed 124 or 261 of them, so it was not a small set, and voice ended up in the music part."
 open = "Closed for this basis only."
 date = "2026-11-29"
 closed = true
@@ -303,6 +304,7 @@ closed = true
 
 [[experiment]]
 id = "ceiling-001-nmf"
+comic = 11
 title = "A learned dictionary of the accompaniment (NMF)"
 theme = "Hand-made cues for the voice"
 verdict = "no"

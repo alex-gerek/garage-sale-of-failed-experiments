@@ -21,4 +21,8 @@ for p in ["https://example.org/home/page", f"{B}n{B}t", f"a{B * 2}b", "and/or", 
 
 assert check.supported("-0.561", {-0.5612}) and not check.supported("+0.561", {-0.561})
 assert check.supported("0.56", {-0.561}) and not check.supported("0.57", {-0.561})
+import book  # noqa: E402
+own = lambda k: "#" + k
+for key, title, svg, alts, md, folder in book.load():  # stops if a panel has no description or a link leads nowhere
+    assert "<h" in book.html_of(md, folder, own, svg), title
 print("OK")

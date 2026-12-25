@@ -71,13 +71,25 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>It passed every test. Then we asked it about a real song.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/11_sieves.md">11. The Two Sieves</a></b></p>
+<a href="comic/stories/11_sieves.md"><img src="comic/art/peek_11.svg" width="420" alt="Panels from story 11: two sieves leave more voice in the music than our program"></a>
+<p>Hold back the music, let the voice fall through. We even showed one of them the answer.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/12_note.md">12. The Fault That Was C7</a></b></p>
+<a href="comic/stories/12_note.md"><img src="comic/art/peek_12.svg" width="420" alt="Panels from story 12: a meter calls a high C the worst fault of a song"></a>
+<p>Our meter found the worst fault in the song. It was a high C.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: two sieves side by side in a dark garage, full of coloured grains. Red and blue grains fall through both.](comic/art/next.svg)
+![Next: three singers in a row in a dark garage, all alike, sing the same words.](comic/art/next.svg)
 
-A sieve is a simple thing. It only has to know which grains are the voice.
+If it repeats, it is the music. Somebody should have told the singers.
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

@@ -2,13 +2,14 @@
 
 [[experiment]]
 id = "resonance-v1"
+comic = 12
 title = "First resonance meter"
 theme = "Mastering chain"
 verdict = "no"
 status = "not discriminative"
 tried = "Find artificial resonances as peaks in a 60-second average spectrum."
 result = "Its strongest finds were musical notes: 2093 Hz is C7 and 1661 Hz is G#6."
-lesson = "An average over time cannot tell a long note from a defect."
+lesson = "This average over a minute could not tell a long note from a defect."
 open = "A second version that follows peaks over time was built and used."
 source = "NOTE:12"
 evidence = []

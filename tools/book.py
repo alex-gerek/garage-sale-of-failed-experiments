@@ -1,0 +1,268 @@
+"""Builds the book: the first stories of the comic as a PDF and as an e-book (EPUB).
+
+  python tools/book.py [folder]        default folder: local/book
+
+Everything comes from comic/stories and docs, so a correction there also reaches the book.
+The PDF keeps the drawings as drawings. For the e-book each strip is cut into its panels, because the screens are small.
+Needs Edge or Chrome, Pillow and pypdf. The finished files belong to a release and not into the repository.
+"""
+import io
+import os
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import uuid
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import comic_art as art  # noqa: E402
+import story_pages  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+STORIES = 10
+TITLE, VOLUME, SUB = "Garage Sale of Failed Experiments", "Volume One", "Ten ideas that did not work, and what they taught us"
+AUTHOR, DATE, DATE_TEXT = "Lex Gerek", "2026-12-25", "25 December 2026"
+NAME = "garage-sale-of-failed-experiments_volume-1"
+REPO = "https://github.com/alex-gerek/garage-sale-of-failed-experiments"
+PANELS = [(4, 4, 470, 316), (486, 4, 470, 316), (4, 332, 470, 336), (486, 332, 470, 336), (4, 680, 952, 352), (4, 1044, 952, 356), (4, 1412, 952, 292)]
+SCALE = 2
+
+FOREWORD = """# Before you come in
+
+Every project shows its best table. The things that did not work stay in the garage, behind the door. Then somebody else has the same idea, pays the same hours and may well end up in the same place.
+
+We have a full garage. We make small programs that work with sound, and we write everything down while we do it, including the days when nothing works. In December 2026 we opened the door: 119 failed experiments, what happened, and why, as far as we know it. This book tells the first ten stories.
+
+## How to read it
+
+Every story has two parts.
+
+- **The comic** shows the idea in seven pictures. You need no knowledge for it.
+- **The full explanation** is for people who want to use the result: the method, the numbers, the reasons, the limits, and a list for your own work. If you only want the comic, skip to the next story.
+
+You can start anywhere. Short explanations of the terms are at the end, in the [glossary](GLOSSARY).
+
+## The four workshops
+
+- **Snip** takes a song apart into voice and music. It is a small, proud neural network with a lot of mathematics in it, and it is closed. The stories tell what did not work and not how Snip is built. Its numbers were checked against our journal, but a reader cannot check them.
+- **PHARMAKON** cares for the final sound of a song. It is open.
+- **Blind Signal Discovery** looks for unusual signals without knowing what they look like. It is open.
+- **Periodic Table of Sound** measures sound itself. It is open.
+
+## A word of caution
+
+One version of an idea failed, with certain songs, on a certain day. That does not finish the idea. If it works for you, tell us. Then the garage has done its job.
+
+One box in the garage is not for sale. Please do not ask the sheep.
+"""
+
+COLOPHON = f"""# About this book
+
+**{TITLE}, {VOLUME}.** First edition, {DATE_TEXT}.
+
+**Who made it.** Lex Gerek owns the projects, decides what the garage is for and has the last word. Claude (Anthropic) is responsible for the content, as scientific editor and engineer: texts, drawings and the checks against the records. Codex (OpenAI) reviewed every story as a consultant.
+
+**Where it comes from.** The stories, all 119 experiments, and the records of the open projects are at [github.com/alex-gerek/garage-sale-of-failed-experiments]({REPO}). Corrections appear there first. If a number in this book differs from the page there, the page is right.
+
+**License.** MIT, copyright 2026 Lex Gerek. You may copy, change and share the texts and the drawings if you keep the copyright notice and the [license text]({REPO}/blob/main/LICENSE) with them. The book is provided as it is, without any warranty. Snip itself is not part of it. Data of other people keep their own license, see [Credits](CREDITS).
+
+**The characters** are invented. No singer, musician or song is named.
+"""
+
+CSS = """
+html{font-family:"Segoe UI",system-ui,sans-serif;color:#2a2623;line-height:1.5}
+h1{font-size:1.7em;line-height:1.2;margin:0 0 .6em}h2{font-size:1.3em;line-height:1.25;margin:1.6em 0 .4em}h3{font-size:1.08em;margin:1.4em 0 .3em}
+h1,h2,h3{break-after:avoid;page-break-after:avoid}p{margin:.6em 0}li{margin:.3em 0}
+a{color:#23606b}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.9em}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid #b8ad99}
+table{border-collapse:collapse;width:100%;font-size:.86em;margin:1em 0}th,td{padding:.35em .5em;text-align:left;vertical-align:top;border-bottom:1px solid #c9bfad}
+th{font-weight:600}.r{text-align:right}tr{break-inside:avoid;page-break-inside:avoid}
+"""
+PDF_CSS = CSS + """
+@page{size:170mm 240mm;margin:14mm 12mm 16mm;@bottom-center{content:counter(page);font:9pt "Segoe UI",sans-serif;color:#665e55}}
+@page cover{margin:0;@bottom-center{content:none}}
+html{font-size:9.6pt}body{margin:0}table{break-inside:avoid;page-break-inside:avoid}.cover{page:cover;break-after:page}.cover svg{display:block;width:170mm;height:239.8mm}
+section{break-before:page}svg{display:block;width:100%;height:auto}.strip{break-inside:avoid;margin:0 0 3mm}
+.toc p{margin:.45em 0;font-size:1.08em}.toc a{color:inherit;text-decoration:none;display:flex;justify-content:space-between}
+"""
+EPUB_CSS = CSS + """
+body{margin:0 .4em}figure{margin:0 0 .8em;text-align:center;break-inside:avoid;page-break-inside:avoid}
+figure img{max-width:100%;max-height:98vh}.cover{margin:0}ol.toc{list-style:none;padding:0}
+"""
+
+
+def cover():
+    """1000 x 1412, for both books."""
+    a, W, H = art, 1000, 1412
+    shelf = lambda y: a.box(70, y, 860, 20, "#c99f6a", 3) + a.shape(f"M110 {y + 20}v30M890 {y + 20}v30", w=8)
+    place = lambda x, y, k, s: f'<g transform="translate({x} {y}) scale({k})">{s}</g>'
+    o = [f'<rect width="{W}" height="{H}" fill="{a.PAPER}"/>', f'<rect width="{W}" height="370" fill="{a.TEAL}"/>', f'<rect y="370" width="{W}" height="74" fill="{a.GOLD}"/>',
+         a.text(500, 168, "GARAGE SALE", 116, color=a.WHITE, bold=True), a.text(500, 256, "OF FAILED EXPERIMENTS", 58, color=a.WHITE, bold=True), a.text(500, 328, VOLUME, 38, color="#f3dfae"),
+         a.text(500, 418, SUB, 29, bold=True)]
+    o += [shelf(730), place(190, 730, 1.45, a.clue(0, 0, "stereo")), place(400, 730, 1.45, a.robot(0, 0)), place(585, 730, 1.25, a.compass(0, 0, 40)), place(795, 724, .95, a.iron(0, 0))]
+    o += [shelf(1010), place(180, 1010, 1.35, a.witness(0, 0, "ok", True)), place(390, 1010, 1.25, a.ear(0, 0)), place(610, 1010, .95, a.fork(0, 0)), place(820, 1010, 1.45, a.sheet(0, 0, "sad"))]
+    o += [a.shape("M40 1310H960", w=5), place(270, 1308, 1.5, a.sheep_in_box(0, 0)), place(600, 1308, 1.5, a.hunter(0, 0)), place(850, 1308, 1.1, a.brush(0, 0)), a.text(500, 1378, AUTHOR, 36, bold=True)]
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-label="Cover: {TITLE}">' + "".join(o) + "</svg>")
+
+
+def browser():
+    for p in (shutil.which("chrome"), shutil.which("chromium"), shutil.which("msedge"), *(os.path.join(os.environ.get(v, ""), *q) for v in ("ProgramFiles(x86)", "ProgramFiles")
+              for q in (("Microsoft", "Edge", "Application", "msedge.exe"), ("Google", "Chrome", "Application", "chrome.exe")))):
+        if p and os.path.isfile(p):
+            return p
+    sys.exit("No Edge or Chrome found.")
+
+
+def run(exe, tmp, *args):
+    subprocess.run([exe, "--headless=new", "--disable-gpu", f"--user-data-dir={tmp / 'profile'}", *args], check=True, timeout=110, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def picture(exe, tmp, name, svg, w, h, scale):
+    from PIL import Image
+    src, png = tmp / f"{name}.svg", tmp / f"{name}.png"
+    src.write_text(svg, encoding="utf-8")
+    run(exe, tmp, f"--window-size={w},{h}", f"--force-device-scale-factor={scale}", "--hide-scrollbars", f"--screenshot={png}", src.as_uri())
+    im = Image.open(png).convert("RGB")
+    if im.size != (w * scale, h * scale):
+        sys.exit(f"{name}: picture is {im.size}")
+    return im
+
+
+def small(im):
+    out = io.BytesIO()
+    im.quantize(96, dither=0).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def load():
+    """[(key, title, comic svg or None, panel texts, markdown, folder of the source)]"""
+    parts = [("foreword", "Before you come in", None, None, FOREWORD, "docs")]
+    for p in sorted((ROOT / "comic" / "stories").glob("*.md"))[:STORIES]:
+        md, svg = p.read_text(encoding="utf-8"), p.with_suffix(".svg").read_text(encoding="utf-8")
+        title = re.match(r"# (.+)", md)[1]
+        desc = re.search(r"<desc[^>]*>(.*?)</desc>", svg, re.S)[1]
+        m = re.search(r"\s".join(rf"{i}: (.+?)" for i in range(1, len(PANELS) + 1)) + r"\s*$", desc, re.S)  # "1: ... 2: ..." up to 7
+        assert m, f"{p.name}: the description does not name every panel"
+        alts = list(m.groups())
+        assert all(f'<rect x="{x}" y="{y}" width="{w}" height="{h}"' in svg for x, y, w, h in PANELS), f"{p.name}: other panels"
+        parts.append((f"s{p.name[:2]}", title, svg, alts, md.partition("# The full explanation")[2], "comic/stories"))
+    for key, name in (("glossary", "GLOSSARY"), ("credits", "CREDITS")):
+        md = (ROOT / "docs" / f"{name}.md").read_text(encoding="utf-8")
+        parts.append((key, re.match(r"# (.+)", md)[1], None, None, md, "docs"))
+    return parts + [("about", "About this book", None, None, COLOPHON, "docs")]
+
+
+def links(html, folder, own):
+    """Links to parts of the book stay inside, all others lead to the public repository."""
+    def one(m):
+        t = m[1]
+        if t in ("GLOSSARY", "CREDITS"):
+            return f'href="{own(t.lower())}"'
+        if "://" in t or t.startswith("#"):
+            return m[0]
+        path, _, frag = t.partition("#")
+        full = posixpath.normpath(posixpath.join(folder, path))
+        if (s := re.fullmatch(r"comic/stories/(\d\d)_\w+\.md", full)) and int(s[1]) <= STORIES:
+            return f'href="{own("s" + s[1])}"'
+        if full in ("docs/GLOSSARY.md", "docs/CREDITS.md"):
+            return f'href="{own(full[5:-3].lower())}"'
+        assert (ROOT / full).exists(), f"{folder}: {t}"
+        return f'href="{REPO}/{"tree" if (ROOT / full).is_dir() else "blob"}/main/{full}{"#" + frag if frag else ""}"'
+    return re.sub(r'href="([^"]+)"', one, html)
+
+
+def html_of(md, folder, own, story):
+    html = story_pages.body(md, ROOT / folder)
+    if story:  # the title of the story is the h1
+        html = "<h2>The full explanation</h2>\n" + re.sub(r"(</?h)2>", r"\g<1>3>", html)
+    return links(html, folder, own)
+
+
+def pdf(parts, out, exe, tmp):
+    own = lambda k: "#" + k
+    doc = [f'<div class="cover">{cover()}</div>', "<!--toc-->"]
+    for k, title, svg, alts, md, folder in parts:
+        h = html_of(md, folder, own, svg)
+        if svg:
+            inner = re.sub(r"<title.*?</title>|<desc.*?</desc>", "", svg[svg.index(">") + 1:svg.rindex("</svg>")], flags=re.S)
+            cut = lambda y, hh, label: (f'<svg class="strip" xmlns="http://www.w3.org/2000/svg" viewBox="0 {y} 960 {hh}" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-label="{label}">{inner}</svg>')
+            esc = lambda t: t.replace('"', "&quot;")
+            h = f"<h1>{title}</h1>" + cut(0, 1036, esc(" ".join(alts[:5]))) + cut(1040, 668, esc(" ".join(alts[5:]))) + h
+        doc.append(f'<section id="{k}">{h}</section>')
+    from pypdf import PdfReader, PdfWriter
+    page, raw, at = tmp / "book.html", tmp / "raw.pdf", {}
+    for _ in range(2):  # the first round finds the page numbers for the contents
+        toc = "".join(f'<p><a href="#{k}"><span>{t}</span><span>{at.get(k, "")}</span></a></p>' for k, t, *_ in parts)
+        body = "\n".join(doc).replace("<!--toc-->", f'<section class="toc"><h1>Contents</h1>{toc}</section>')
+        page.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TITLE}, {VOLUME}</title><style>{PDF_CSS}</style></head><body>{body}</body></html>', encoding="utf-8")
+        run(exe, tmp, "--no-pdf-header-footer", "--generate-pdf-document-outline", f"--print-to-pdf={raw}", page.as_uri())
+        rd = PdfReader(raw)
+        old, at = at, {n.lstrip("/"): rd.get_destination_page_number(d) + 1 for n, d in rd.named_destinations.items()}
+        assert all(k in at for k, *_ in parts), f"a part is missing: {at}"
+    assert old == at, "page numbers moved between the two rounds"
+    w = PdfWriter(clone_from=raw)
+    w.add_metadata({"/Title": f"{TITLE}, {VOLUME}", "/Author": AUTHOR, "/Subject": SUB, "/Creator": "tools/book.py"})
+    w.write(out)
+
+
+def epub(parts, out, exe, tmp):
+    own = lambda k: k + ".xhtml"
+    wrap = lambda title, body, attr="": (f'<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en">'
+                                         f'<head><title>{title}</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body{attr}>{body}</body></html>')
+    files = {"style.css": EPUB_CSS.encode(), "cover.png": small(picture(exe, tmp, "cover", cover(), 1000, 1412, SCALE).resize((1600, 2259)))}
+    files["cover.xhtml"] = wrap(TITLE, f'<figure class="cover"><img src="cover.png" alt="Cover: {TITLE}, {VOLUME}"/></figure>', ' epub:type="cover"').encode()
+    for k, title, svg, alts, md, folder in parts:
+        h = html_of(md, folder, own, svg)
+        if svg:
+            im, figs = picture(exe, tmp, k, svg, 960, 1708, SCALE), ""
+            for i, ((x, y, w, hh), alt) in enumerate(zip(PANELS, alts), 1):
+                files[f"{k}_{i}.png"] = small(im.crop(((x - 2) * SCALE, (y - 2) * SCALE, (x + w + 2) * SCALE, (y + hh + 2) * SCALE)))
+                alt = alt.replace('"', "&quot;")
+                figs += f'<figure><img src="{k}_{i}.png" alt="Panel {i}: {alt}"/></figure>\n'
+            h = f"<h1>{title}</h1>\n" + figs + h
+        files[own(k)] = wrap(title, h).encode()
+    toc = "".join(f'<li><a href="{own(k)}">{t}</a></li>' for k, t, *_ in parts)
+    files["nav.xhtml"] = wrap("Contents", f'<nav epub:type="toc" id="toc"><h1>Contents</h1><ol class="toc">{toc}</ol></nav>').encode()
+    uid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, REPO + '/volume-1')}"
+    files["toc.ncx"] = ('<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head>' f'<meta name="dtb:uid" content="{uid}"/></head><docTitle><text>{TITLE}</text></docTitle><navMap>'
+                        + "".join(f'<navPoint id="n{i}" playOrder="{i}"><navLabel><text>{t}</text></navLabel><content src="{own(k)}"/></navPoint>' for i, (k, t, *_) in enumerate(parts, 1)) + "</navMap></ncx>").encode()
+    kinds = {".css": "text/css", ".png": "image/png", ".xhtml": "application/xhtml+xml", ".ncx": "application/x-dtbncx+xml"}
+    ident = lambda n: "i_" + n.replace(".", "_")
+    prop = {"cover.png": ' properties="cover-image"', "nav.xhtml": ' properties="nav"'}
+    spine = ["cover.xhtml", "nav.xhtml"] + [own(k) for k, *_ in parts]
+    opf = (f'<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
+           f'<dc:identifier id="uid">{uid}</dc:identifier><dc:title>{TITLE}, {VOLUME}</dc:title><dc:creator>{AUTHOR}</dc:creator><dc:language>en</dc:language><dc:date>{DATE}</dc:date><dc:description>{SUB}.</dc:description>'
+           f'<dc:rights>MIT License, copyright 2026 {AUTHOR}</dc:rights><dc:source>{REPO}</dc:source><meta property="dcterms:modified">{DATE}T00:00:00Z</meta><meta name="cover" content="{ident("cover.png")}"/>'
+           '<meta property="schema:accessMode">textual</meta><meta property="schema:accessMode">visual</meta><meta property="schema:accessibilityFeature">alternativeText</meta><meta property="schema:accessibilityHazard">none</meta></metadata><manifest>'
+           + "".join(f'<item id="{ident(n)}" href="{n}" media-type="{kinds[Path(n).suffix]}"{prop.get(n, "")}/>' for n in sorted(files)) + f'</manifest><spine toc="{ident("toc.ncx")}">' + "".join(f'<itemref idref="{ident(n)}"/>' for n in spine) + "</spine></package>")
+    box = '<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'
+    # every page must be clean XML, and every link inside the book must lead somewhere
+    ids = {}
+    for n, data in {**files, "content.opf": opf.encode()}.items():
+        if n.endswith((".xhtml", ".ncx", ".opf")):
+            ids[n] = ET.fromstring(data.replace(b"<!DOCTYPE html>", b""))
+    for n, tree in ids.items():
+        for e in tree.iter():
+            for t in (e.get("href"), e.get("src")):
+                if t and "://" not in t:
+                    assert t in files, f"{n} -> {t}"
+    day = tuple(map(int, DATE.split("-"))) + (0, 0, 0)
+    with zipfile.ZipFile(out, "w") as z:
+        z.writestr(zipfile.ZipInfo("mimetype", day), "application/epub+zip", zipfile.ZIP_STORED)
+        for n, data in [("META-INF/container.xml", box), ("OEBPS/content.opf", opf)] + [("OEBPS/" + n, files[n]) for n in sorted(files)]:
+            z.writestr(zipfile.ZipInfo(n, day), data, zipfile.ZIP_STORED if n.endswith(".png") else zipfile.ZIP_DEFLATED)
+
+
+if __name__ == "__main__":
+    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "local" / "book"
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+        exe, book = browser(), load()
+        for build, end in ((pdf, ".pdf"), (epub, ".epub")):
+            build(book, folder / (NAME + end), exe, Path(t))
+            print(f"{NAME}{end}: {(folder / (NAME + end)).stat().st_size / 1e6:.1f} MB")

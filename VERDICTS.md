@@ -11,7 +11,7 @@ It missed its target, made things worse or changed nothing useful. 70 experiment
 | [Stereo centre as a voice cue](snip/stage1-001/README.md)<br>`stage1-001` | Snip | The centre cue took music with it (instrumental SI-SDR only +1.9 dB on set A and -0.9 dB on set B validation) and made the combination worse than repetition alone. |
 | [Similar frames as the background](snip/stage1-002/README.md)<br>`stage1-002` | Snip | 7.0 dB more voice left and 5.1 dB less SI-SDR on set A development than with the fixed period. |
 | [A second, chord-cycle period](snip/stage1-003/README.md)<br>`stage1-003` | Snip | On set A development it left 3.1 dB more voice and lost 2.0 dB SI-SDR against the shorter period alone. |
-| [Low-rank background (RPCA)](snip/stage1-011/README.md)<br>`stage1-011` | Snip | 6.1 and 9.2 dB more voice left than the existing method, at two settings. |
+| [Low-rank background (RPCA)](snip/stage1-011/README.md)<br>`stage1-011` | Snip | 6.1 and 9.2 dB more voice left than the existing method on the main set, at two settings. On the other sets it was worse as well. |
 | [Spread across repeats](snip/stage1-012/README.md)<br>`stage1-012` | Snip | Weighted AUC 0.627 on the deciding set; the gate was 0.75. |
 | [Brightness slope as a voice cue](snip/stage1-005/README.md)<br>`stage1-005` | Snip | The validity check failed: a dark tone under noise 30 dB quieter already read as voice-like. An exploratory check gave AUC 0.47, no better than chance. |
 | [Consonants and breath against drums](snip/stage1-006/README.md)<br>`stage1-006` | Snip | AUC 0.70 against a gate of 0.80. Used as a mask, it left 2.9 dB more voice in the high band. |

@@ -12,15 +12,19 @@ Split the middle band into a low-rank part (music) and a sparse part (voice) wit
 
 ## What happened
 
-6.1 and 9.2 dB more voice left than the existing method, at two settings.
+6.1 and 9.2 dB more voice left than the existing method on the main set, at two settings. On the other sets it was worse as well.
 
 ## What it taught us
 
-In these mixes the low-rank part was close to full rank, so the voice went into the music part.
+Count the patterns. The low-rank part needed 124 or 261 of them, so it was not a small set, and voice ended up in the music part.
 
 ## What stays open
 
 Closed for this basis only.
+
+## In the comic
+
+[Story 11](../../comic/stories/11_sieves.md): the comic and the full explanation.
 
 ## Evidence
 

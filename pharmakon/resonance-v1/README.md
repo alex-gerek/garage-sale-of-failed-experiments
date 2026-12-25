@@ -12,7 +12,7 @@ Find artificial resonances as peaks in a 60-second average spectrum.
 
 ## What happened
 
-Its strongest finds were musical notes: 2093 Hz is C7 and 1661 Hz is G#6.
+Several of its strongest finds lay almost exactly on musical notes, such as C7 at 2093 Hz. In clean test songs the same kind of meter gave only false alarms.
 
 ## What it taught us
 

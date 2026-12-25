@@ -1,14 +1,14 @@
 # 11. The Two Sieves
 
-![Comic in seven panels: two sieves are supposed to hold back the music and let the voice fall through. The voice stays in both. The second one fails even after learning from the true music.](11_sieves.svg)
+![Comic in seven panels: two sieves are supposed to hold back the music and let the voice fall through. The voice stays in both. The second one fails even after learning its patterns from the true music.](11_sieves.svg)
 
 ---
 
 # The full explanation
 
-**In short.** Music repeats: the same chord, the same beat, the same bar. So perhaps the music in a song is made of a few patterns, and what does not fit is the voice. We tried two well-known mathematical sieves built on this idea. Both left more voice in the music than our own program did at that time. The first one did not find a few patterns but well over a hundred. The second one got help that no real song offers, and it failed as well. That second test was worth its time: it told us not to build the expensive part.
+**In short.** Music repeats: the same chord, the same beat, the same bar. So perhaps the music in a song is made of a few patterns, and what does not fit is the voice. We tried two well-known mathematical sieves built on this idea. Both left more voice in the music than our own program did at that time. The first one did not get by with a few patterns but used well over a hundred. The second one learned its patterns from the true music, which no real song offers, and it failed as well. That second test was worth its time: it told us not to build the expensive part.
 
-**What you can reuse:** a check that shows quickly whether "a few patterns" is true for your sound, and a way to test a method with the answer in its hands before you build it.
+**What you can reuse:** a check that shows quickly how many patterns the method really uses for your sound, and a way to test a method with perfect help before you build it.
 
 ## 1. The problem
 
@@ -44,6 +44,8 @@ We counted the patterns. The table had about 280 rows, so 280 patterns can rebui
 
 That is not a sieve any more. With so many patterns, the voice could be put together too. The voice left in the music shows that much of it went into `L`.
 
+This is a statement about the sieve and not about music. We counted the patterns in the part that the sieve *called* music. How many the true music needs, we did not measure.
+
 *What we think lies behind it:* in our map, one sung note covers many columns in time. Then the voice is not "almost everywhere zero", and the idea loses its second leg. The direction fits: with the larger `λ`, which makes the voice table more expensive, even more voice stayed in the music. We did not test a much smaller `λ` or another map, so this is a likely reason and not a proven one.
 
 ## 4. Sieve 2: made to measure
@@ -56,7 +58,7 @@ That is not a sieve any more. With so many patterns, the voice could be put toge
 
 (Map: 48 kHz, Hann window of 4096 samples, step 1024. 100 rounds of learning with the Kullback-Leibler measure for each of the two steps.)
 
-**The hard part** would be a detector that finds the moments without a voice in a finished song. Before building it, we asked: is it worth it? In a test song we have the true voice, so we can simply *tell* the sieve where nobody sings. That is the first help. For the second help we went all the way and let it learn from the **true music** of the song.
+**The hard part** would be a detector that finds the moments without a voice in a finished song. Before building it, we asked: is it worth it? In a test song we have the true voice, so we can simply *tell* the sieve where nobody sings. As "nobody sings" we counted every moment where the true voice was at least 30 dB weaker than the music. That is the first help. For the second help we went further and let it learn its 48 patterns from the **true music** of the whole song. It still had to take the mix apart by itself.
 
 **The bar,** fixed before the run, on both sets: the quality of the music at least 1.0 dB better than with our program, and at most 1.0 dB more voice left. 14 whole songs from 12 singers or bands, each of the 12 with the same weight:
 
@@ -82,7 +84,7 @@ How much of a song was free of voice (from 5.5 % to 40 %) did not tell us where 
 
 - Both sieves were closed in this form.
 - **The detector for moments without a voice was not built.** It could only have guessed what we had already told the sieve exactly.
-- Testing with the answer in hand became a habit. [The Perfect Pitch](07_pitch.md) and [The Fussy Paintbrush](05_paintbrush.md) tell what came of it.
+- Testing with perfect help became a habit. [The Perfect Pitch](07_pitch.md) and [The Fussy Paintbrush](05_paintbrush.md) tell what came of it.
 
 The first test took 4 seconds of solving per mix. The second one ran for 1 hour 38 minutes.
 
@@ -90,9 +92,9 @@ The first test took 4 seconds of solving per mix. The second one ran for 1 hour 
 
 These are our recommendations.
 
-1. **Count the patterns.** If a method promises "low rank", look at the rank it finds. 124 of 280 answers the question before you listen to anything.
-2. **Give the method the answer first.** If a method needs information that is hard to get, take it from the truth in a test. If it fails even then, the search for the information cannot help this method.
-3. **Go one step further than the realistic help.** Learning from the true music told us that the sieve was the limit and not the lesson.
+1. **Count the patterns.** If a method promises "low rank", look at the rank it delivers. 124 of 280 is a warning before you listen to anything.
+2. **Give the method perfect help first.** If a method needs information that is hard to get, take it from the truth in a test. If it fails even then, the search for the information cannot help this method.
+3. **Go one step further than the realistic help.** Learning from the true music told us that better lessons alone would not save this sieve.
 4. **A failure with help closes one form of a method.** Write down the form: the number of patterns, the map, the way of sharing.
 5. **Look at the singers one by one.** Four of twelve did better in one number. An average hides that, in both directions.
 

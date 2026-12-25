@@ -105,7 +105,7 @@
 
 | Experiment | Verdict | What happened |
 |---|---|---|
-| [First resonance meter](pharmakon/resonance-v1/README.md)<br>`resonance-v1` | Did not work | Its strongest finds were musical notes: 2093 Hz is C7 and 1661 Hz is G#6. |
+| [First resonance meter](pharmakon/resonance-v1/README.md)<br>`resonance-v1` | Did not work | Several of its strongest finds lay almost exactly on musical notes, such as C7 at 2093 Hz. In clean test songs the same kind of meter gave only false alarms. |
 | [Same loudness before the tape stage](pharmakon/tape-loudness-reference/README.md)<br>`tape-loudness-reference` | Did not work | The spread of distortion between tracks grew from 7.8 to about 11 dB. |
 | [One phase shift for kick and bass](pharmakon/legacy-sub-sync/README.md)<br>`legacy-sub-sync` | Did not work | On 30 synthetic runs the sub level fell by 0.45 dB on average and by 1.17 dB at worst. |
 

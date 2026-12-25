@@ -39,7 +39,7 @@ FOREWORD = """# Before you come in
 
 Every project shows its best table. The things that did not work stay in the garage, behind the door. Then somebody else has the same idea, pays the same hours and may well end up in the same place.
 
-We have a full garage. We make small programs that work with sound, and we write everything down while we do it, including the days when nothing works. In December 2026 we opened the door: 119 failed experiments, what happened, and why, as far as we know it. This book tells the first ten stories.
+We have a full garage. We make small programs that work with sound, and we write everything down while we do it, including the days when nothing works. In December 2026 we opened the door: 119 experiments that failed, helped but broke something else, or gave no answer. We say what happened, and why, as far as we know it. This book tells the first ten stories.
 
 ## How to read it
 
@@ -68,7 +68,7 @@ COLOPHON = f"""# About this book
 
 **{TITLE}, {VOLUME}.** First edition, {DATE_TEXT}.
 
-**Who made it.** The garage sale was the idea of Alex Gerek, also known as Lex, who owns the projects and has the last word. Alex and Claude (Anthropic) are the authors. Claude wrote the texts, made the drawings and checked them against the records. Codex (OpenAI) read every story as a consultant.
+**Who made it.** The garage sale was the idea of Alex Gerek, also known as Lex, who owns the projects and decides what the garage is for, who may see it and when something is published. Alex and Claude (Anthropic) are the authors. Claude wrote the texts, made the drawings, checked them against the records and answers for method and wording. Codex (OpenAI) read every story as a consultant.
 
 **Where it comes from.** The stories, all 119 experiments, and the records of the open projects are at [github.com/alex-gerek/garage-sale-of-failed-experiments]({REPO}). Corrections appear there first. If a number in this book differs from the page there, the page is right.
 
@@ -102,7 +102,7 @@ PDF_CSS = CSS + """
 @page cover{margin:0;@bottom-center{content:none}}
 html{font-size:9.6pt}body{margin:0}table{break-inside:avoid;page-break-inside:avoid}.cover{page:cover;break-after:page}.cover svg{display:block;width:170mm;height:239.8mm}
 section{break-before:page}svg{display:block;width:100%;height:auto}.strip{break-inside:avoid;margin:0 0 3mm}
-.web{overflow:hidden}.web img{float:left;width:32mm;margin:0 4mm 0 0}.toc p{margin:.45em 0;font-size:1.08em}.toc a{color:inherit;text-decoration:none;display:flex;justify-content:space-between}
+.last{break-inside:avoid;page-break-inside:avoid}.legal{font-size:.82em}.web{overflow:hidden}.web img{float:left;width:32mm;margin:0 4mm 0 0}.toc p{margin:.45em 0;font-size:1.08em}.toc a{color:inherit;text-decoration:none;display:flex;justify-content:space-between}
 """
 EPUB_CSS = CSS + """
 body{margin:0 .4em}figure{margin:0 0 .8em;text-align:center;break-inside:avoid;page-break-inside:avoid}
@@ -206,7 +206,9 @@ def small(im):
 def load():
     """[(key, title, comic svg or None, panel texts, markdown, folder of the source)]"""
     parts = [("foreword", "Before you come in", None, None, FOREWORD, "docs"), ("cast", "Who is who", None, None, CAST, "docs")]
-    for p in sorted((ROOT / "comic" / "stories").glob("*.md"))[:STORIES]:
+    files = sorted((ROOT / "comic" / "stories").glob("*.md"))[:STORIES]
+    assert [p.name[:3] for p in files] == [f"{i:02}_" for i in range(1, STORIES + 1)], f"wrong stories: {[p.name for p in files]}"
+    for p in files:
         md, svg = p.read_text(encoding="utf-8"), p.with_suffix(".svg").read_text(encoding="utf-8")
         title = re.match(r"# (.+)", md)[1]
         desc = re.search(r"<desc[^>]*>(.*?)</desc>", svg, re.S)[1]
@@ -269,6 +271,10 @@ def pdf(parts, out, exe, tmp):
             h = h.replace("</h1>", "</h1>" + cast())
         if svg or k == "about":
             h = with_code(h, to_web(page_of(k), "data:image/png;base64," + base64.b64encode(code(page_of(k))).decode()))
+        if svg:  # the last chapter and the square stay on one page
+            at_last = h.rindex("<h3")
+            h = h[:at_last] + '<div class="last">' + h[at_last:] + "</div>"
+        h = h.replace("<h2>The license</h2>", '<h2>The license</h2><div class="legal">') + ("</div>" if k == "about" else "")
         doc.append(f'<section id="{k}">{h}</section>')
     from pypdf import PdfReader, PdfWriter
     page, raw, at = tmp / "book.html", tmp / "raw.pdf", {}
@@ -341,11 +347,26 @@ def epub(parts, out, exe, tmp):
             z.writestr(zipfile.ZipInfo(n, day), data, zipfile.ZIP_STORED if n.endswith(".png") else zipfile.ZIP_DEFLATED)
 
 
+def sound(path, end):
+    """Stops if the file is cut off or damaged."""
+    if end == ".pdf":
+        from pypdf import PdfReader
+        assert b"%%EOF" in path.read_bytes()[-64:], "the PDF has no end"
+        assert len(PdfReader(path, strict=True).pages) > 5 * STORIES, "the PDF is too short"
+    else:
+        with zipfile.ZipFile(path) as z:
+            assert z.testzip() is None and z.namelist()[0] == "mimetype", "the EPUB is damaged"
+
+
 if __name__ == "__main__":
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "local" / "book"
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
         exe, book = browser(), load()
         for build, end in ((pdf, ".pdf"), (epub, ".epub")):
-            build(book, folder / (NAME + end), exe, Path(t))
-            print(f"{NAME}{end}: {(folder / (NAME + end)).stat().st_size / 1e6:.1f} MB")
+            # build beside the finished file, look at it, and only then put it in place
+            part, done = folder / f"{NAME}{end}.part", folder / (NAME + end)
+            build(book, part, exe, Path(t))
+            sound(part, end)
+            os.replace(part, done)
+            print(f"{done.name}: {done.stat().st_size / 1e6:.1f} MB")

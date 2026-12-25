@@ -78,9 +78,9 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>Hold back the music, let the voice fall through. We even showed one of them the answer.</p>
 </td>
 <td width="50%" valign="top">
-<p align="center"><b><a href="comic/stories/12_note.md">12. The Fault That Was C7</a></b></p>
-<a href="comic/stories/12_note.md"><img src="comic/art/peek_12.svg" width="420" alt="Panels from story 12: a meter calls a high C the worst fault of a song"></a>
-<p>Our meter found the worst fault in the song. It was a high C.</p>
+<p align="center"><b><a href="comic/stories/12_note.md">12. Fault or C7?</a></b></p>
+<a href="comic/stories/12_note.md"><img src="comic/art/peek_12.svg" width="420" alt="Panels from story 12: a meter finds the worst fault of a song right next to a high C"></a>
+<p>Our meter found the worst fault in the song. It lay one hertz from a high C.</p>
 </td>
 </tr>
 </table>

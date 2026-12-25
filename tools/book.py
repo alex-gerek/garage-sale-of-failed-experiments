@@ -95,18 +95,18 @@ h1,h2,h3{break-after:avoid;page-break-after:avoid}p{margin:.6em 0}li{margin:.3em
 a{color:#23606b}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.9em}
 blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid #b8ad99}
 table{border-collapse:collapse;width:100%;font-size:.86em;margin:1em 0}th,td{padding:.35em .5em;text-align:left;vertical-align:top;border-bottom:1px solid #c9bfad}
-th{font-weight:600}.r{text-align:right}.address{word-break:break-all}.web{margin:1.6em 0 0;padding:.8em 0 0;border-top:1px solid #c9bfad;break-inside:avoid;page-break-inside:avoid}tr{break-inside:avoid;page-break-inside:avoid}
+th{font-weight:600}.story{font-weight:700}.r{text-align:right}.address{word-break:break-all}.web{margin:1.6em 0 0;padding:.8em 0 0;border-top:1px solid #c9bfad;break-inside:avoid;page-break-inside:avoid}tr{break-inside:avoid;page-break-inside:avoid}
 """
 PDF_CSS = CSS + """
 @page{size:170mm 240mm;margin:14mm 12mm 16mm;@bottom-center{content:counter(page);font:9pt "Segoe UI",sans-serif;color:#665e55}}
 @page cover{margin:0;@bottom-center{content:none}}
 html{font-size:9.6pt}body{margin:0}table{break-inside:avoid;page-break-inside:avoid}.cover{page:cover;break-after:page}.cover svg{display:block;width:170mm;height:239.8mm}
 section{break-before:page}svg{display:block;width:100%;height:auto}.strip{break-inside:avoid;margin:0 0 3mm}
-.last{break-inside:avoid;page-break-inside:avoid}.legal{font-size:.82em}.web{overflow:hidden}.web img{float:left;width:32mm;margin:0 4mm 0 0}.toc p{margin:.45em 0;font-size:1.08em}.toc a{color:inherit;text-decoration:none;display:flex;justify-content:space-between}
+.last{break-inside:avoid;page-break-inside:avoid}.legal{font-size:.82em}.web{overflow:hidden}.web img{float:left;width:32mm;margin:0 4mm 0 0}.toc p{margin:.45em 0;font-size:1.08em}.toc p:not(.story)+.story,.toc .story+p:not(.story){margin-top:1.5em}.toc a{color:inherit;text-decoration:none;display:flex;justify-content:space-between}
 """
 EPUB_CSS = CSS + """
 body{margin:0 .4em}figure{margin:0 0 .8em;text-align:center;break-inside:avoid;page-break-inside:avoid}
-figure img{max-width:100%;max-height:98vh}.web img{width:11em;max-width:60%}.cover{margin:0}ol.toc{list-style:none;padding:0}
+figure img{max-width:100%;max-height:98vh}.web img{width:11em;max-width:60%}.cover{margin:0}ol.toc{list-style:none;padding:0}ol.toc li{margin:.5em 0}
 """
 
 
@@ -279,7 +279,7 @@ def pdf(parts, out, exe, tmp):
     from pypdf import PdfReader, PdfWriter
     page, raw, at = tmp / "book.html", tmp / "raw.pdf", {}
     for _ in range(2):  # the first round finds the page numbers for the contents
-        toc = "".join(f'<p><a href="#{k}"><span>{t}</span><span>{at.get(k, "")}</span></a></p>' for k, t, *_ in parts)
+        toc = "".join(f'<p{" class='story'" if svg else ""}><a href="#{k}"><span>{t}</span><span>{at.get(k, "")}</span></a></p>' for k, t, svg, *_ in parts)
         body = "\n".join(doc).replace("<!--toc-->", f'<section class="toc"><h1>Contents</h1>{toc}</section>')
         page.write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{TITLE}, {VOLUME}</title><style>{PDF_CSS}</style></head><body>{body}</body></html>', encoding="utf-8")
         run(exe, tmp, "--no-pdf-header-footer", "--generate-pdf-document-outline", f"--print-to-pdf={raw}", page.as_uri())
@@ -314,7 +314,7 @@ def epub(parts, out, exe, tmp):
             files[f"{k}_web.png"] = code(page_of(k))
             h = with_code(h, to_web(page_of(k), f"{k}_web.png"))
         files[own(k)] = wrap(title, h).encode()
-    toc = "".join(f'<li><a href="{own(k)}">{t}</a></li>' for k, t, *_ in parts)
+    toc = "".join(f'<li{" class='story'" if svg else ""}><a href="{own(k)}">{t}</a></li>' for k, t, svg, *_ in parts)
     files["nav.xhtml"] = wrap("Contents", f'<nav epub:type="toc" id="toc"><h1>Contents</h1><ol class="toc">{toc}</ol></nav>').encode()
     uid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, REPO + '/volume-1')}"
     files["toc.ncx"] = ('<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head>' f'<meta name="dtb:uid" content="{uid}"/></head><docTitle><text>{TITLE}</text></docTitle><navMap>'

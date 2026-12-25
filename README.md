@@ -10,6 +10,8 @@ Take what you like. The price is five minutes of reading. The hours are already 
 
 Each story shows the idea in pictures first. Below the comic is the full explanation: how it worked, why it did not, and what you can use in your own project.
 
+**Prefer a book?** The first ten stories are also a [PDF and an e-book](https://github.com/alex-gerek/garage-sale-of-failed-experiments/releases/tag/volume-1), free to download. The e-book also works on a black and white reader.
+
 <table>
 <tr>
 <td width="50%" valign="top">

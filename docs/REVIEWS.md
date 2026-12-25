@@ -11,7 +11,7 @@ Done by the consultant before publication, against the records, the stored resul
 - **Story 12, the test in real songs:** the table and the picture now say that the faults were added by us.
 - **Story 12, the second meter:** a step was missing in the recipe, the comparison with a running median over one octave. The consultant also wrote that the meter is off by default in the version we cite. The notes say so, but the code of that version switches it on in one sound profile and off in the other. The page now says that.
 - **The book:** 119 experiments are not 119 plain failures, and the roles are described as in AGENTS. The builder makes the files beside the old ones, tests them and only then replaces them. It stops if a story is missing. Lonely last lines in the PDF now move together with their chapter.
-- Numbers, closed parts of Snip, private data, licenses, links and the structure of the e-book: no fault found. Not done by anybody yet: a test with epubcheck.
+- Numbers, closed parts of Snip, private data, licenses, links and the structure of the e-book: no fault found. The e-book was opened on a PocketBook reader before release: cover, contents, a wide panel, tables and a square code. Not done by anybody yet: a test with epubcheck.
 - **Second look, the same day:** the remark on chance in story 12 was too strong for six peaks, two of them from versions of one song. It is narrowed. The foreword of the book now says what can be read without a connection.
 
 ## Review 6, 2026-12-25: stories 9 and 10

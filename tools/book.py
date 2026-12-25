@@ -48,7 +48,7 @@ Every story has two parts.
 - **The comic** shows the idea in seven pictures. You need no knowledge for it.
 - **The full explanation** is for people who want to use the result: the method, the numbers, the reasons, the limits, and a list for your own work. If you only want the comic, skip to the next story.
 
-You can start anywhere. Blue words are links. If your reader cannot open them, use the square at the end of each story: point the camera of your phone at it, and the page of the story opens with all its links. Short explanations of the terms are at the end, in the [glossary](GLOSSARY).
+You can start anywhere. Blue words are links. If your reader cannot open them, use the square at the end of each story: point the camera of your phone at it, and the page of the story opens with all its links. The stories, the glossary and the credits can be read without a connection. Only the original records are outside this book. Short explanations of the terms are at the end, in the [glossary](GLOSSARY).
 
 ## The four workshops
 

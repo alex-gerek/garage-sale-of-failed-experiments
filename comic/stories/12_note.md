@@ -41,7 +41,7 @@ Six songs, 60 seconds each:
 
 All six were above the target, so all six songs would have been "faulty". But four of the six peaks lie right on a note. A fault does not know the piano. When it hits a note so closely again and again, the note itself is a suspect.
 
-More than a suspicion this is not. By chance alone, a peak lands within 5 cents of some note about one time in ten. And these songs have no known answer.
+It is no more than a suspicion. If peaks were spread evenly between the notes, about one in ten would fall within 5 cents of a note. Six peaks cannot test this, and songs 1 and 5 are two versions of the same song. Above all, these songs have no known answer.
 
 ## 4. The test: songs with a known answer
 
@@ -108,10 +108,10 @@ These are our recommendations.
 
 ## 9. Limits
 
-- Six songs in the first run, five real songs in the test. The clean pieces are simple computer music.
+- Six songs in the first run, two of them versions of the same song, and five real songs in the test. The clean pieces are simple computer music.
 - The faults we put in come from the same simple filter each time. Real ones may look different.
 - The new meter was built with this problem in mind, and we made the test ourselves. An independent test is still missing.
-- We did not prove that the peaks in the six songs are notes. Their pitch makes it likely for four of them, and the clean songs show that this kind of meter does fall for notes. To be certain, one would have to look into the scores or the separate parts of the songs.
+- We did not prove that the peaks in the six songs are notes. Their pitch makes it plausible for four of them, and the clean songs show that this kind of meter does fall for notes. To be certain, one would have to look into the scores or the separate parts of the songs.
 
 ## 10. Where the numbers come from
 

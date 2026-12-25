@@ -48,7 +48,7 @@ Every story has two parts.
 - **The comic** shows the idea in seven pictures. You need no knowledge for it.
 - **The full explanation** is for people who want to use the result: the method, the numbers, the reasons, the limits, and a list for your own work. If you only want the comic, skip to the next story.
 
-You can start anywhere. Blue words are links. If your reader cannot open them, use the square at the end of each story: point the camera of your phone at it, and the page of the story opens with all its links. The stories, the glossary and the credits can be read without a connection. Only the original records are outside this book. Short explanations of the terms are at the end, in the [glossary](GLOSSARY).
+You can start anywhere. Underlined words are links. If your reader cannot open them, use the square at the end of each story: point the camera of your phone at it, and the page of the story opens with all its links. The stories, the glossary and the credits can be read without a connection. Only the original records are outside this book. Short explanations of the terms are at the end, in the [glossary](GLOSSARY).
 
 ## The four workshops
 
@@ -106,7 +106,9 @@ section{break-before:page}svg{display:block;width:100%;height:auto}.strip{break-
 """
 EPUB_CSS = CSS + """
 body{margin:0 .4em}figure{margin:0 0 .8em;text-align:center;break-inside:avoid;page-break-inside:avoid}
-figure img{max-width:100%;max-height:98vh}.web img{width:11em;max-width:60%}.cover{margin:0}ol.toc{list-style:none;padding:0}ol.toc li{margin:.5em 0}
+figure img{max-width:100%;max-height:98vh}.web img{width:11em;max-width:60%}.cover{margin:0}ol.toc{list-style:none;padding:0}ol.toc li{margin:.5em 0}ol.toc li.gap{margin-top:1.6em}
+/* links in the colour of the text: another colour is pale on a grey screen */
+a{color:inherit;text-decoration:underline}
 """
 
 
@@ -120,7 +122,7 @@ def cover():
          a.text(500, 418, SUB, 29, bold=True)]
     o += [shelf(730), place(190, 730, 1.45, a.clue(0, 0, "stereo")), place(400, 730, 1.45, a.robot(0, 0)), place(585, 730, 1.25, a.compass(0, 0, 40)), place(795, 724, .95, a.iron(0, 0))]
     o += [shelf(1010), place(180, 1010, 1.35, a.witness(0, 0, "ok", True)), place(390, 1010, 1.25, a.ear(0, 0)), place(610, 1010, .95, a.fork(0, 0)), place(820, 1010, 1.45, a.sheet(0, 0, "sad"))]
-    o += [a.shape("M40 1310H960", w=5), place(270, 1308, 1.5, a.sheep_in_box(0, 0)), place(600, 1308, 1.5, a.hunter(0, 0)), place(850, 1308, 1.1, a.brush(0, 0)), a.text(500, 1362, " & ".join(AUTHORS), 38, bold=True), a.text(500, 1394, f"Consultant: {CONSULTANT}", 22)]
+    o += [a.shape("M40 1310H960", w=5), place(270, 1308, 1.5, a.sheep_in_box(0, 0)), place(600, 1308, 1.5, a.hunter(0, 0)), place(850, 1308, 1.1, a.brush(0, 0)), a.text(500, 1356, " & ".join(AUTHORS), 38, bold=True), a.text(500, 1395, f"Consultant: {CONSULTANT}", 27, bold=True)]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-label="Cover: {TITLE}">' + "".join(o) + "</svg>")
 
 
@@ -314,7 +316,8 @@ def epub(parts, out, exe, tmp):
             files[f"{k}_web.png"] = code(page_of(k))
             h = with_code(h, to_web(page_of(k), f"{k}_web.png"))
         files[own(k)] = wrap(title, h).encode()
-    toc = "".join(f'<li{" class='story'" if svg else ""}><a href="{own(k)}">{t}</a></li>' for k, t, svg, *_ in parts)
+    kind = lambda i: " ".join(["story"] * bool(parts[i][2]) + ["gap"] * (i > 0 and bool(parts[i][2]) != bool(parts[i - 1][2])))
+    toc = "".join(f'<li class="{kind(i)}"><a href="{own(k)}">{t}</a></li>' for i, (k, t, *_) in enumerate(parts)).replace(' class=""', "")
     files["nav.xhtml"] = wrap("Contents", f'<nav epub:type="toc" id="toc"><h1>Contents</h1><ol class="toc">{toc}</ol></nav>').encode()
     uid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, REPO + '/volume-1')}"
     files["toc.ncx"] = ('<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head>' f'<meta name="dtb:uid" content="{uid}"/></head><docTitle><text>{TITLE}</text></docTitle><navMap>'

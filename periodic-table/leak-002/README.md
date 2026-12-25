@@ -22,6 +22,10 @@ It passed because the test leak was unrealistic: it looked where real leakage is
 
 A more realistic test leak, tried next.
 
+## In the comic
+
+[Story 10](../../comic/stories/10_witness.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

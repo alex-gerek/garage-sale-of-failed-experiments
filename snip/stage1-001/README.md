@@ -22,6 +22,10 @@ Being in the centre does not mean being the voice: bass, drums and synths sit th
 
 Only the centre cue is closed.
 
+## In the comic
+
+[Story 9](../../comic/stories/09_seat.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

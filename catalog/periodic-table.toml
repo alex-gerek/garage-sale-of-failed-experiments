@@ -122,6 +122,7 @@ evidence = ["2026-11-26_seam_protocol_v2"]
 
 [[experiment]]
 id = "leak-001"
+comic = 10
 title = "Use the vocal stem as a witness"
 theme = "Voice hidden in other stems"
 verdict = "no"
@@ -134,6 +135,7 @@ evidence = ["2026-11-26_stem_leakage"]
 
 [[experiment]]
 id = "leak-002"
+comic = 10
 title = "Full tracks and weighted frames"
 theme = "Voice hidden in other stems"
 verdict = "faded"
@@ -146,6 +148,7 @@ evidence = ["2026-11-26_stem_leakage_full"]
 
 [[experiment]]
 id = "leak-003"
+comic = 10
 title = "Leaks written where the target is loud"
 theme = "Voice hidden in other stems"
 verdict = "no"

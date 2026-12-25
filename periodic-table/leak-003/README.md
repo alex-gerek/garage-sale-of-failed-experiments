@@ -22,6 +22,10 @@ Only a realistic test exposed the size of the error.
 
 An estimator that is local in time and frequency.
 
+## In the comic
+
+[Story 10](../../comic/stories/10_witness.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

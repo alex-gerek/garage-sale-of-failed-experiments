@@ -22,6 +22,10 @@ The first check used white noise. Real drums raised the chance level by about 8 
 
 Longer excerpts, tried next.
 
+## In the comic
+
+[Story 10](../../comic/stories/10_witness.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

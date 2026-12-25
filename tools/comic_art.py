@@ -725,17 +725,164 @@ def story_08():
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 
+def bench(x, y, w, label="", fill="#c99f6a"):
+    """A seat. (x, y) is the middle of its top edge."""
+    out = shape(f"M{x - w / 2 + 14} {y + 18}V{y + 58}M{x + w / 2 - 14} {y + 18}V{y + 58}", w=7) + box(x - w / 2, y, w, 20, fill, 4)
+    return out + (text(x, y + 42, label, 13, bold=True) if label else "")
+
+
+def singer(x, y, mood="ok", r=30):
+    """The voice: red and round, with a microphone."""
+    c = y - 1.2 * r  # the middle of the body
+    return hint(x, y, r, RED, mood) + shape(f"M{x + r - 2} {c + r * .4:.1f}l{r * .4:.1f} {-r * .45:.1f}", w=max(3, r * .15)) + dot(x + round(r * 1.45), round(c - r * .2, 1), round(r * .27, 1), GREY, 2.5)
+
+
+# stage1-001: quality of the music (SI-SDR, dB), medians of 12 songs per set: untouched mix, after the rule, needed. Measured.
+SEAT = [("a live voice,", "exactly in the middle", .6, 1.9, 4.6), ("the songs' own", "voices", 1.9, 1.3, 4.2)]
+
+
+def story_09():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program takes the voice out of songs.", "First it must know: who is the singer?"]))
+    a(robot(96, 304, "oh") + bubble(180, 112, ["Which one is it?"], (112, 172)))
+    for k, c in enumerate((BLUE, RED, GOLD, "#9cb27f")):
+        a(hint(212 + k * 68, 304, 28, c, "ok") + text(212 + k * 68, 232, "?", 20, bold=True))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["There is an old hint: in many songs the", "singer is in the middle, between the ears."]))
+    a(bench(572, 246, 110, "LEFT") + bench(721, 246, 110, "MIDDLE") + bench(870, 246, 110, "RIGHT"))
+    a(hint(572, 246, 28, "#9cb27f", "ok") + singer(721, 246) + hint(870, 246, 28, "#a58bb0", "ok"))
+    a(shape("M600 126Q721 72 842 126", w=5) + box(588, 122, 24, 38, TEAL, 8) + box(830, 122, 24, 38, TEAL, 8) + text(721, 134, "stereo", 15))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["So we made a simple rule: whoever sits in", "the middle is the singer. Please come out!"]))
+    a(clue(96, 636, "stereo") + bubble(156, 446, ["Middle seat?", "Out, please!"], (112, 512)))
+    a(bench(330, 574, 230, "MIDDLE") + f'<rect x="222" y="482" width="216" height="90" rx="10" fill="{GREY}" fill-opacity=".45" stroke="{INK}" stroke-width="3" stroke-dasharray="8 6"/>' + text(330, 520, "whoever", 17, bold=True) + text(330, 544, "sits here", 17, bold=True))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["It looked like a triumph. In our easiest test", "almost no voice was left in the music."]))
+    a(text(612, 436, "voice in the music", 15) + box(520, 452, 84, 170, RED, 0) + text(562, 648, "before", 16) + box(652, 614.2, 84, 7.8, RED, 0) + text(694, 648, "after", 16) + shape("M508 622H750", w=4))
+    a(clue(850, 640, "stereo") + bubble(850, 454, ["All gone!"], (850, 516)))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["Then we measured the music. Part of it had gone out with the voice. In both tests the", "result stayed far below what we needed."]))
+    a(bench(230, 940, 330, "RESERVED FOR SINGER"))
+    a(singer(230, 940, "ok") + hint(122, 940, 30, BLUE, "sad") + hint(342, 940, 30, GOLD, "sad"))
+    a(text(122, 862, "bass", 16, bold=True) + text(342, 862, "drums", 16, bold=True) + text(230, 822, "They all sat in the middle.", 17, bold=True) + text(230, 1018, "(an example)", 14))
+    y0 = 962
+    a(text(694, 768, "quality of the music, in dB: more is better", 16, bold=True) + shape(f"M480 {y0}H930", w=4))
+    for i, (t, u, before, after, need) in enumerate(SEAT):
+        x = 590 + i * 226
+        a(box(x - 68, round(y0 - before * 32, 1), 60, round(before * 32, 1), GREY, 0) + box(x + 8, round(y0 - after * 32, 1), 60, round(after * 32, 1), BLUE, 0)
+          + shape(f"M{x - 84} {y0 - need * 32:.1f}H{x + 84}", w=6, color=GOLD) + text(x, round(y0 - need * 32 - 10, 1), f"needed {need}", 16, bold=True)
+          + text(x - 38, round(y0 - before * 32 - 8, 1), f"{before}", 16, bold=True) + text(x + 38, round(y0 - after * 32 - 8, 1), f"{after}", 16, bold=True)
+          + text(x - 38, y0 + 18, "before", 14) + text(x + 38, y0 + 18, "after", 14) + lines(x, y0 + 40, [t + " " + u], 15))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? A seat says where a sound is. It does not say whose sound it is.", "And a voice that is wide in stereo does not fit on one seat."]))
+    a(box(28, 1130, 280, 250, WHITE, 8) + text(168, 1160, "One seat, many guests", 17, bold=True) + bench(168, 1290, 220, "MIDDLE") + hint(96, 1290, 26, BLUE) + singer(162, 1290, r=26) + hint(240, 1290, 26, GOLD) + text(168, 1370, "The rule takes them all.", 15))
+    a(box(322, 1130, 316, 250, WHITE, 8) + text(480, 1160, "One guest, many seats", 17, bold=True))
+    a("".join(bench(390 + k * 90, 1290, 80) for k in range(3)) + f'<ellipse cx="480" cy="1254" rx="128" ry="34" fill="{RED}" stroke="{INK}" stroke-width="3"/>' + face(480, 1248, "oh") + text(480, 1370, "The rule leaves the edges behind.", 15))
+    a(box(652, 1130, 280, 250, WHITE, 8) + text(792, 1160, "Together with another clue", 17, bold=True) + clue(724, 1296, "slow", "sad") + clue(850, 1296, "stereo", "oh") + text(786, 1262, "+", 30, bold=True)
+      + lines(792, 1324, ["With the songs' own voices,", "more voice stayed than", "without it: 18 of 18 songs."], 15, 21))
+    a(closing(1412, 7))
+    return W, 1708, "The Middle Seat", (
+        "Seven panels. 1: a program that takes the voice out of songs asks who the singer is. 2: an old hint says that in many songs the singer is in the middle, between the ears. "
+        "3: a rule is made: whoever sits in the middle is the singer and has to go out. 4: in the easiest test almost no voice is left in the music, which looks like a triumph. "
+        "5: part of the music has gone out as well, for example bass and drums, which sat in the middle too. A chart with real measurements shows the quality of the music in dB. With a live voice exactly in the middle: 0.6 before, 1.9 after, 4.6 needed. With the songs' own voices: 1.9 before, 1.3 after, 4.2 needed. "
+        "6: a seat says where a sound is and not whose it is, and a voice that is wide in stereo does not fit on one seat. Together with another clue, more voice stayed than without the rule in 18 of 18 songs with their own voices. "
+        "7: the sheep carries a bag marked failed out of the laboratory."), o
+
+
+def witness(x, y, mood="ok", muffs=False, k=1.0):
+    """The voice stem, asked what it knows about the drums. With muffs it does not hear loud hits. (x, y) is the point between its feet."""
+    out = shape("M-18 -20V0h-9M18 -20V0h9") + shape("M-42 -20V-86Q-42 -118 0 -118Q42 -118 42 -86V-20Z", "#cf8a7c") + face(0, -86, mood)
+    out += shape("M0 -46l-17 -9v18ZM0 -46l17 -9v18Z", INK, 2)
+    if muffs:
+        out += shape("M-46 -86Q-46 -132 0 -132Q46 -132 46 -86", w=7, color=TEAL) + box(-58, -100, 20, 34, TEAL, 8) + box(38, -100, 20, 34, TEAL, 8)
+    else:
+        out += shape("M-34 -112H34M-22 -112V-134H22V-112", "#5b6168", 4)
+    return f'<g transform="translate({x} {y}) scale({k})">{out}</g>'
+
+
+def drum(x, y, k=1.0):
+    """(x, y) is the middle of its foot."""
+    return f'<g transform="translate({x} {y}) scale({k})">' + box(-40, -58, 80, 58, GOLD, 6) + shape("M-40 -44L-20 -12L0 -44L20 -12L40 -44", w=3) + f'<ellipse cx="0" cy="-58" rx="40" ry="11" fill="{WHITE}" stroke="{INK}" stroke-width="3"/>' + shape("M-22 -98L-6 -62M30 -100L10 -62", w=5) + "</g>"
+
+
+# leak-002, whole songs: voice in the drums of two real songs, dB below the drums: plain witness, witness with muffs. Measured.
+WITNESS = [("Song 1", 23.9, 92.5), ("Song 2", 25.0, 43.2)]
+HITS = (0, 3, 6, 9)
+
+
+def hits(x, y, even):
+    """Twelve moments: loud drum hits and quiet gaps, and where the voice (red) hides."""
+    out = shape(f"M{x} {y}H{x + 264}", w=3)
+    for i in range(12):
+        loud = i in HITS
+        h, r = (74 if loud else 16), (9 if even else (22 if loud else 0))
+        out += box(x + 3 + i * 22, y - h, 17, h, GOLD, 0, 2)
+        if r:
+            out += box(x + 3 + i * 22, y - r, 17, r, RED, 0, 2)
+    return out
+
+
+def story_10():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["A program has split a song into parts. But a", "little voice still hides in the drums."]))
+    a(box(40, 150, 160, 130, WHITE, 8) + text(120, 306, "voice", 17, bold=True) + wave(58, 215, 128, 40, RED, 1, 15))
+    a(box(270, 150, 160, 130, WHITE, 8) + text(350, 306, "drums", 17, bold=True) + drum(340, 266, 1.1) + singer(404, 268, "oh", 14) + text(406, 226, "Pst!", 15, bold=True, color=RED))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["How much? We ask a witness: the voice part", "of the same song. It knows its own sound."]))
+    a(witness(600, 304, "ok") + bubble(664, 116, ["I know my own voice."], (610, 160)) + drum(846, 300, 1.4) + text(846, 184, "?", 30, bold=True))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["Can we trust it? We made a test: a voice", "from another song, hidden at a known level."]))
+    a(drum(130, 618, 1.2) + singer(130, 488, "ok", 18) + shape("M130 498V534m-8 -9l8 9l8 -9", w=4, color=RED) + text(130, 646, "drums of song A", 15) + text(130, 432, "voice of song B", 15))
+    a(box(262, 446, 186, 176, WHITE, 6) + text(355, 474, "THE ANSWER KEY", 15, bold=True) + shape("M276 486H434", w=2.5) + lines(355, 516, ["We know how much", "we have hidden.", "So we can check", "every answer."], 16, 26))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["Loud drums confuse a witness. This one", "covers its ears then. It passed every test."]))
+    a(witness(594, 646, "ok", True, 1.15) + drum(706, 646, .8) + bubble(612, 448, ["I listen in the gaps."], (598, 490)))
+    a(box(766, 440, 172, 200, WHITE, 6) + text(852, 468, "REPORT", 17, bold=True) + shape("M780 480H924", w=2.5))
+    for i, t in enumerate(("no false alarm", "finds weak voice", "right level")):
+        a(shape(f"M780 {508 + i * 30}l6 8l10 -16", w=4, color=TEAL) + text(804, 514 + i * 30, t, 14, anchor="start"))
+    a(stamp(852, 610, "PASSED", TEAL, -6, 20))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["Then came real songs. Two witnesses, the same drums, and two very different answers."]))
+    a(shape("M330 770H930", w=5) + text(616, 794, "as loud as the drums", 14))
+    for i, (t, p, m) in enumerate(WITNESS):
+        x = 466 + i * 300
+        for dx, v, c, n in ((-52, p, "#cf8a7c", round(10 ** (p / 20))), (52, m, TEAL, round(10 ** (m / 20), -3 if m > 80 else 0 if m < 40 else -1))):
+            a(shape(f"M{x + dx} 772V{770 + v * 1.85:.1f}", w=14, color=c) + shape(f"M{x + dx - 26} {770 + v * 1.85:.1f}h52", w=6) + lines(x + dx, round(770 + v * 1.85 + 22, 1), [f"{int(n):,} times", "quieter"], 14, 18, bold=True))
+        a(text(x, 1018, t, 17, bold=True) + text(x - 52, 758, "plain", 14) + text(x + 52, 758, "covered", 14))
+    a(witness(96, 852, "ok", False, .62) + lines(150, 806, ["plain witness", "(it listens all the time)"], 15, 21, anchor="start") + witness(96, 962, "ok", True, .62) + lines(150, 916, ["witness with", "covered ears"], 15, 21, anchor="start"))
+    a(lines(36, 1000, ["Nobody knows the right answer here."], 15, anchor="start", bold=True))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? When a program splits a song, we expect the voice under the loud hits. Our", "test had spread it evenly. The witness covered its ears at the wrong moments."]))
+    for x, t, even, s in ((28, "Our test", True, "Easy to find in the gaps"), (330, "In real songs, we expect", False, "Nothing to find in the gaps")):
+        a(box(x, 1130, 288, 172, WHITE, 8) + text(x + 144, 1158, t, 17, bold=True) + hits(x + 12, 1262, even) + text(x + 144, 1288, s, 14))
+    a(box(40, 1310, 22, 22, GOLD, 0, 2) + text(72, 1327, "drums", 15, anchor="start") + box(146, 1310, 22, 22, RED, 0, 2) + text(178, 1327, "voice", 15, anchor="start") + text(260, 1327, "(a sketch)", 14, anchor="start"))
+    a(lines(40, 1358, ["Our own rule said: take this witness. We did not,", "and wrote down that we broke the rule."], 16, 23, anchor="start", bold=True))
+    a(box(636, 1130, 300, 250, WHITE, 8) + text(786, 1158, "A new test, under the hits", 17, bold=True) + text(786, 1192, "Hidden: 32 times quieter", 16) + text(786, 1218, "Its answer: 17,000 times", 16, bold=True, color=RED) + witness(716, 1370, "sad", True, .95) + stamp(852, 1310, "FAILED", size=22))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Witness", (
+        "Seven panels. 1: a program has split a song into its parts, but a little voice still hides in the drums. 2: to find out how much, the voice part of the same song is asked as a witness. "
+        "3: to test the witness, the voice of another song is hidden in the drums at a known level. 4: one witness covers its ears at the loud drum hits and listens in the gaps; it passes every test. "
+        "5: a chart with real measurements. Song 1: the plain witness says the voice is 16 times quieter than the drums, the one with covered ears says 42,000 times. Song 2: 18 times and 140 times. Nobody knows the right answer here. "
+        "6: a sketch of the reason: when a program splits a song, the voice is expected under the loud hits, and the test had spread it evenly. The rule fixed before said to take this witness; it was not taken, and the broken rule was written down. In a new test with the voice under the hits, 32 times quieter was hidden, and the answer was 17,000 times. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
+
 def next_story():
-    """To be continued: the thing for story 9, still half in the dark."""
+    """To be continued: the thing for story 11, still half in the dark."""
     x = 480
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
          shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    for k, (c, t) in enumerate(((BLUE, "bass"), (RED, ""), (GOLD, "drums"))):  # three on one seat
-        o.append(hint(x + (k - 1) * 74, 190 if k != 1 else 176, 38, c, ("ok", "oh", "ok")[k]))
-    o += [box(x - 130, 186, 260, 22, "#c99f6a", 4), shape(f"M{x - 106} 208V266M{x + 106} 208V266", w=8), text(x, 246, "RESERVED FOR SINGER", 13, bold=True)]
-    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 9", 20, color=WHITE),
-          lines(828, 70, ["The singer always sits", "in the middle.", "", "So does the bass."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Middle Seat", "Three round creatures on one narrow bench that is reserved for the singer. The singer always sits in the middle. So does the bass.", o
+    for dx, mood in ((-78, "ok"), (78, "sad")):  # two sieves side by side
+        o += [shape(f"M{x + dx - 58} 150H{x + dx + 58}L{x + dx + 44} 222H{x + dx - 44}Z", "#c99f6a"), shape("".join(f"M{x + dx - 40 + k * 16} 222v10" for k in range(6)), w=3), face(x + dx, 178, mood),
+              "".join(dot(x + dx - 34 + k * 17, 138 - (k % 2) * 9, 8, (RED, BLUE, GOLD)[k % 3], 2) for k in range(5)), "".join(dot(x + dx - 24 + k * 24, 250 + (k % 2) * 6, 5, (RED, BLUE, RED)[k], 2) for k in range(3))]
+    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 11", 20, color=WHITE),
+          lines(828, 70, ["Two sieves for sound.", "We gave one of them", "all the help we could.", "", "Then we looked", "underneath."], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Two Sieves", "Two sieves side by side, full of coloured grains. Red and blue grains fall through both.", o
 
 
 def hero():
@@ -754,9 +901,10 @@ def cut(story, y, h):
     return piece
 
 
-STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08,
+STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08, "09_seat": story_09, "10_witness": story_10,
            "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
-           "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708)}
+           "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708),
+           "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708)}
 
 
 def render(story):

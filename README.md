@@ -59,13 +59,25 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>A real gravitational wave ran through the Earth. We had the recording, and we knew the answer.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/09_seat.md">9. The Middle Seat</a></b></p>
+<a href="comic/stories/09_seat.md"><img src="comic/art/peek_09.svg" width="420" alt="Panels from story 9: whoever sits in the middle must go out, and bass and drums sat there too"></a>
+<p>The singer sits in the middle. We asked everybody in the middle to leave.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/10_witness.md">10. The Witness</a></b></p>
+<a href="comic/stories/10_witness.md"><img src="comic/art/peek_10.svg" width="420" alt="Panels from story 10: a witness with covered ears passes every test and disagrees with a plain witness on real songs"></a>
+<p>It passed every test. Then we asked it about a real song.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: three creatures on one narrow bench in a dark garage. The singer always sits in the middle. So does the bass.](comic/art/next.svg)
+![Next: two sieves side by side in a dark garage, full of coloured grains. Red and blue grains fall through both.](comic/art/next.svg)
 
-If you want to find the singer, look in the middle. Or not.
+A sieve is a simple thing. It only has to know which grains are the voice.
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

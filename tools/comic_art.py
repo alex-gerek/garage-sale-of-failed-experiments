@@ -265,7 +265,7 @@ def story_02():
         x, y = 704 + c * 62, 478 + r * 70
         bad = i < 5
         a(box(x - 24, y - 24, 48, 48, RED if bad else WHITE, 6) + shape(f"M{x - 6} {y + 9}V{y - 11}l15 -4V{y + 5}", w=3, color=WHITE if bad else INK) + dot(x - 10, y + 9, 5, WHITE if bad else INK) + dot(x + 5, y + 5, 5, WHITE if bad else INK))
-    a(text(797, 610, "red: too much voice left", 15))
+    a(text(797, 610, "dark: too much voice left", 15))
     # 5
     a(panel(4, 680, 952, 352, 5, ["How can that happen? The error adds up all mistakes. It does not say which kind."]))
     a(text(480, 762, "Invented, with mistakes of equal size. What happened in our own copies we did not find out.", 16, color="#756b5b"))
@@ -638,12 +638,15 @@ def story_07():
     X, Y = lambda i: 128 + i * 130, lambda v: 966 - v * 32
     a(shape(f"M96 {Y(0)}H556", w=4) + "".join(text(84, Y(v) + 6, str(v), 15, anchor="end") for v in (0, 2, 4, 6)) + text(28, 754, "music pulled into the voice, dB", 15, anchor="start"))
     a(f'<path d="M96 {Y(.3):.1f}H556" stroke="{TEAL}" stroke-width="4" stroke-dasharray="10 7" fill="none"/>')
+    # white squares and full circles, so that the two are also different without colour
+    spot = {GREY: lambda x, y: box(x - 6, round(y - 6, 1), 12, 12, WHITE, 0, 2.5), GOLD: lambda x, y: dot(x, round(y, 1), 6, GOLD, 2)}
     for rows, c in ((PULL_GUESS, GREY), (PULL_TRUE, GOLD)):
         for r, mark in zip(rows, "AB"):
-            a(shape("M" + "L".join(f"{X(i)} {Y(v):.1f}" for i, v in enumerate(r)), w=4, color=c) + "".join(dot(X(i), round(Y(v), 1), 6, c, 2) for i, v in enumerate(r)) + text(X(3) + 16, round(Y(r[3]) + 6, 1), mark, 16, anchor="start", bold=True))
+            a(shape("M" + "L".join(f"{X(i)} {Y(v):.1f}" for i, v in enumerate(r)), w=4, color=c) + "".join(spot[c](X(i), Y(v)) for i, v in enumerate(r)) + text(X(3) + 16, round(Y(r[3]) + 6, 1), mark, 16, anchor="start", bold=True))
     a("".join(text(X(i), 992, t, 15) for i, t in enumerate(("one eighth", "a quarter", "half", "full"))) + text(323, 1016, "how strongly we filled the steps", 14, color="#756b5b"))
     for i, (c, t) in enumerate(((GREY, ["our own guess of the note"]), (GOLD, ["the note from the clean voice"]), (TEAL, ["the limit: 0.3 dB"]))):
-        a(shape(f"M600 {762 + i * 28}h34", w=6, color=c) + text(646, 768 + i * 28, t[0], 16, anchor="start"))
+        line = f'<path d="M598 {762 + i * 28}h37" stroke="{c}" stroke-width="4" stroke-dasharray="10 7" fill="none"/>' if c == TEAL else shape(f"M600 {762 + i * 28}h34", w=4, color=c) + spot[c](617, 762 + i * 28)
+        a(line + text(646, 768 + i * 28, t[0], 16, anchor="start"))
     a(box(600, 846, 336, 162, WHITE, 8) + lines(768, 876, ["The fork did much better.", "But only one of its points is", "inside the limit: one eighth", "in songs A. In songs B the same", "point is outside."], 16, 27))
     # 6
     a(panel(4, 1044, 952, 356, 6, ["The right note says where to look. It does not say how much there is voice.", "Our reading: singer and piano often stand on the same step."]))

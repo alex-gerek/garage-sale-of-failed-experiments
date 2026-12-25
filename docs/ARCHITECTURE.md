@@ -46,4 +46,4 @@ Naming another experiment by its id in any text links the two pages automaticall
 - **Files over 1 MB are listed, not copied** (0.3 MB for Blind Signal Discovery, which is public at the fixed commit).
 - **The book is not stored here.** `book.py` makes a PDF and an EPUB of the first ten stories from the same files. The finished books belong to a release.
 - **Verdict and status are separate.** The status belongs to the source project. The verdict is ours, so that four projects can be compared.
-- **No outside software for the archive.** The tools need only Python 3.11 or later and git. Only `book.py` needs more: Edge or Chrome, Pillow and pypdf. `catalogue.html` is one file and works without a connection.
+- **No outside software for the archive.** The tools need only Python 3.11 or later and git. Only `book.py` needs more: Edge or Chrome, Pillow, pypdf and OpenCV. `catalogue.html` is one file and works without a connection.

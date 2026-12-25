@@ -4,9 +4,12 @@
 
 Everything comes from comic/stories and docs, so a correction there also reaches the book.
 The PDF keeps the drawings as drawings. For the e-book each strip is cut into its panels, because the screens are small.
-Needs Edge or Chrome, Pillow and pypdf. The finished files belong to a release and not into the repository.
+Most e-readers cannot open a web page. So each story ends with a square code for the camera of a phone, and addresses are printed.
+Needs Edge or Chrome, Pillow, pypdf and OpenCV (for the square codes). The finished files belong to a release and not into the repository.
 """
+import base64
 import io
+import math
 import os
 import posixpath
 import re
@@ -26,7 +29,7 @@ import story_pages  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 STORIES = 10
 TITLE, VOLUME, SUB = "Garage Sale of Failed Experiments", "Volume One", "Ten ideas that did not work, and what they taught us"
-AUTHOR, DATE, DATE_TEXT = "Lex Gerek", "2026-12-25", "25 December 2026"
+AUTHORS, CONSULTANT, DATE, DATE_TEXT = ("Alex Gerek", "Claude"), "Codex", "2026-12-25", "25 December 2026"
 NAME = "garage-sale-of-failed-experiments_volume-1"
 REPO = "https://github.com/alex-gerek/garage-sale-of-failed-experiments"
 PANELS = [(4, 4, 470, 316), (486, 4, 470, 316), (4, 332, 470, 336), (486, 332, 470, 336), (4, 680, 952, 352), (4, 1044, 952, 356), (4, 1412, 952, 292)]
@@ -45,7 +48,7 @@ Every story has two parts.
 - **The comic** shows the idea in seven pictures. You need no knowledge for it.
 - **The full explanation** is for people who want to use the result: the method, the numbers, the reasons, the limits, and a list for your own work. If you only want the comic, skip to the next story.
 
-You can start anywhere. Short explanations of the terms are at the end, in the [glossary](GLOSSARY).
+You can start anywhere. Blue words are links. If your reader cannot open them, use the square at the end of each story: point the camera of your phone at it, and the page of the story opens with all its links. Short explanations of the terms are at the end, in the [glossary](GLOSSARY).
 
 ## The four workshops
 
@@ -65,13 +68,24 @@ COLOPHON = f"""# About this book
 
 **{TITLE}, {VOLUME}.** First edition, {DATE_TEXT}.
 
-**Who made it.** Lex Gerek owns the projects, decides what the garage is for and has the last word. Claude (Anthropic) is responsible for the content, as scientific editor and engineer: texts, drawings and the checks against the records. Codex (OpenAI) reviewed every story as a consultant.
+**Who made it.** The garage sale was the idea of Alex Gerek, also known as Lex, who owns the projects and has the last word. Alex and Claude (Anthropic) are the authors. Claude wrote the texts, made the drawings and checked them against the records. Codex (OpenAI) read every story as a consultant.
 
 **Where it comes from.** The stories, all 119 experiments, and the records of the open projects are at [github.com/alex-gerek/garage-sale-of-failed-experiments]({REPO}). Corrections appear there first. If a number in this book differs from the page there, the page is right.
 
-**License.** MIT, copyright 2026 Lex Gerek. You may copy, change and share the texts and the drawings if you keep the copyright notice and the [license text]({REPO}/blob/main/LICENSE) with them. The book is provided as it is, without any warranty. Snip itself is not part of it. Data of other people keep their own license, see [Credits](CREDITS).
+**License.** MIT, copyright 2026 Lex Gerek. You may copy, change and share the texts and the drawings if you keep the copyright notice and the license text below with them. Snip itself is not part of it. Data of other people keep their own license, see [Credits](CREDITS).
 
 **The characters** are invented. No singer, musician or song is named.
+
+## The license
+
+""" + (ROOT / "LICENSE").read_text(encoding="utf-8")
+
+CAST = """# Who is who
+
+- **Alex, the captain.** Had the idea. Knows where the key is, and says "open it" when everybody else would like to think about it a little longer.
+- **Claude, the worried robot.** Writes, draws, and counts everything twice. Would like to mention that most of these ideas had poor odds.
+- **Codex, the big furry one.** The consultant. Reads everything and growls at wrong numbers. It is usually right.
+- **The sheep.** Nobody knows. Do not ask.
 """
 
 CSS = """
@@ -81,18 +95,18 @@ h1,h2,h3{break-after:avoid;page-break-after:avoid}p{margin:.6em 0}li{margin:.3em
 a{color:#23606b}code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.9em}
 blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid #b8ad99}
 table{border-collapse:collapse;width:100%;font-size:.86em;margin:1em 0}th,td{padding:.35em .5em;text-align:left;vertical-align:top;border-bottom:1px solid #c9bfad}
-th{font-weight:600}.r{text-align:right}tr{break-inside:avoid;page-break-inside:avoid}
+th{font-weight:600}.r{text-align:right}.address{word-break:break-all}.web{margin:1.6em 0 0;padding:.8em 0 0;border-top:1px solid #c9bfad;break-inside:avoid;page-break-inside:avoid}tr{break-inside:avoid;page-break-inside:avoid}
 """
 PDF_CSS = CSS + """
 @page{size:170mm 240mm;margin:14mm 12mm 16mm;@bottom-center{content:counter(page);font:9pt "Segoe UI",sans-serif;color:#665e55}}
 @page cover{margin:0;@bottom-center{content:none}}
 html{font-size:9.6pt}body{margin:0}table{break-inside:avoid;page-break-inside:avoid}.cover{page:cover;break-after:page}.cover svg{display:block;width:170mm;height:239.8mm}
 section{break-before:page}svg{display:block;width:100%;height:auto}.strip{break-inside:avoid;margin:0 0 3mm}
-.toc p{margin:.45em 0;font-size:1.08em}.toc a{color:inherit;text-decoration:none;display:flex;justify-content:space-between}
+.web{overflow:hidden}.web img{float:left;width:32mm;margin:0 4mm 0 0}.toc p{margin:.45em 0;font-size:1.08em}.toc a{color:inherit;text-decoration:none;display:flex;justify-content:space-between}
 """
 EPUB_CSS = CSS + """
 body{margin:0 .4em}figure{margin:0 0 .8em;text-align:center;break-inside:avoid;page-break-inside:avoid}
-figure img{max-width:100%;max-height:98vh}.cover{margin:0}ol.toc{list-style:none;padding:0}
+figure img{max-width:100%;max-height:98vh}.web img{width:11em;max-width:60%}.cover{margin:0}ol.toc{list-style:none;padding:0}
 """
 
 
@@ -106,8 +120,58 @@ def cover():
          a.text(500, 418, SUB, 29, bold=True)]
     o += [shelf(730), place(190, 730, 1.45, a.clue(0, 0, "stereo")), place(400, 730, 1.45, a.robot(0, 0)), place(585, 730, 1.25, a.compass(0, 0, 40)), place(795, 724, .95, a.iron(0, 0))]
     o += [shelf(1010), place(180, 1010, 1.35, a.witness(0, 0, "ok", True)), place(390, 1010, 1.25, a.ear(0, 0)), place(610, 1010, .95, a.fork(0, 0)), place(820, 1010, 1.45, a.sheet(0, 0, "sad"))]
-    o += [a.shape("M40 1310H960", w=5), place(270, 1308, 1.5, a.sheep_in_box(0, 0)), place(600, 1308, 1.5, a.hunter(0, 0)), place(850, 1308, 1.1, a.brush(0, 0)), a.text(500, 1378, AUTHOR, 36, bold=True)]
+    o += [a.shape("M40 1310H960", w=5), place(270, 1308, 1.5, a.sheep_in_box(0, 0)), place(600, 1308, 1.5, a.hunter(0, 0)), place(850, 1308, 1.1, a.brush(0, 0)), a.text(500, 1362, " & ".join(AUTHORS), 38, bold=True), a.text(500, 1394, f"Consultant: {CONSULTANT}", 22)]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-label="Cover: {TITLE}">' + "".join(o) + "</svg>")
+
+
+def cast():
+    """The three who run the garage. 960 x 400."""
+    a = art
+    o = [a.box(4, 4, 952, 392, a.PAPER, 0, 4), a.shape("M30 350H930", w=4)]
+    # the captain: a waistcoat and the key of the garage
+    cap = a.shape("M-20 -22V0h-10M20 -22V0h10", w=4) + a.shape("M-46 -22V-92Q-46 -138 0 -138Q46 -138 46 -92V-22Z", "#e9c9a4", 4)
+    cap += a.shape("M-46 -72L-14 -72L-20 -22H-46ZM46 -72L14 -72L20 -22H46Z", a.INK, 3) + a.shape("M-46 -100Q-48 -146 -6 -146Q34 -150 47 -104Q30 -122 8 -118Q-16 -112 -46 -100Z", "#7a5638", 4) + a.face(0, -94)
+    cap += a.shape("M46 -56Q64 -60 76 -78", w=5) + a.dot(82, -90, 13, a.GOLD, 4) + a.dot(82, -90, 4, a.PAPER, 2) + a.shape("M82 -77V-34M82 -46h12M82 -36h9", w=5, color=a.GOLD)
+    # the consultant: a lot of fur and a magnifying glass
+    n, pts = 40, []
+    for i in range(n + 1):
+        t = math.pi * (1 + i / n)
+        k = 1.0 if i % 2 else 1.13
+        pts.append(f"{74 * k * math.cos(t):.1f} {-120 + 84 * k * math.sin(t):.1f}")
+    side = [f"{74 if i % 2 else 85} {-120 + 12 * i}" for i in range(1, 9)]
+    low = [f"{74 - 148 * i / 14:.1f} {-20 if i % 2 else -6}" for i in range(15)]
+    fur = a.shape("M" + "L".join(pts + side + low + [f"{-74 if i % 2 else -85} {-120 + 12 * i}" for i in range(8, 0, -1)]) + "Z", "#a9794c", 4)
+    fur += a.shape("M-34 -8V0h-14M34 -8V0h14", w=5) + a.box(-34, -158, 68, 56, "#d9b48a", 22, 3) + a.face(0, -136, "oh", 15)
+    fur += a.shape("M-80 -92L-122 -116", w=8) + a.dot(-140, -128, 24, a.WHITE, 6)
+    put = lambda x, k, s: f'<g transform="translate({x} 348) scale({k})">{s}</g>'
+    o += [put(150, 1.1, cap), put(455, 1.25, a.robot(0, 0, "oh")), put(790, 1.05, fur)]
+    o += [a.bubble(150, 110, ["Open it."], (150, 176)), a.bubble(430, 100, ["119 experiments.", "I counted twice."], (452, 178)), a.bubble(790, 62, ["GRRR. Page 7."], (790, 112))]
+    o += [a.text(x, 382, t, 20, bold=True) for x, t in ((150, "ALEX"), (455, "CLAUDE"), (790, "CODEX"))]
+    return ('<svg class="strip" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-label="' + CAST_ALT + '">' + "".join(o) + "</svg>")
+
+
+CAST_ALT = "A captain with a big key says: open it. A worried robot says: 119 experiments, I counted twice. A big furry creature with a magnifying glass growls: page 7."
+
+
+def code(url):
+    """A square code for the camera of a phone, as PNG. It is read back before it is used."""
+    import cv2
+    import numpy as np
+    m = cv2.QRCodeEncoder.create().encode(url)
+    im = cv2.resize(np.pad(m, 4, constant_values=255), None, fx=10, fy=10, interpolation=cv2.INTER_NEAREST)
+    assert cv2.QRCodeDetector().detectAndDecode(im)[0] == url, f"the square code does not lead to {url}"
+    return cv2.imencode(".png", im)[1].tobytes()
+
+
+def to_web(url, src):
+    return (f'<div class="web"><img src="{src}" alt="Square code that leads to {url}"/><p><strong>{"The whole garage" if url == REPO else "This story"} on the web, with all links.</strong> Point the camera of your phone at the square, or type:<br/>'
+            f'<span class="address">{url.removeprefix("https://")}</span></p></div>')
+
+
+def with_code(html, block):
+    """The square stands at the end, or before the text of the license."""
+    head, mark, tail = html.partition("<h2>The license</h2>")
+    return head + block + mark + tail
 
 
 def browser():
@@ -141,7 +205,7 @@ def small(im):
 
 def load():
     """[(key, title, comic svg or None, panel texts, markdown, folder of the source)]"""
-    parts = [("foreword", "Before you come in", None, None, FOREWORD, "docs")]
+    parts = [("foreword", "Before you come in", None, None, FOREWORD, "docs"), ("cast", "Who is who", None, None, CAST, "docs")]
     for p in sorted((ROOT / "comic" / "stories").glob("*.md"))[:STORIES]:
         md, svg = p.read_text(encoding="utf-8"), p.with_suffix(".svg").read_text(encoding="utf-8")
         title = re.match(r"# (.+)", md)[1]
@@ -180,7 +244,15 @@ def html_of(md, folder, own, story):
     html = story_pages.body(md, ROOT / folder)
     if story:  # the title of the story is the h1
         html = "<h2>The full explanation</h2>\n" + re.sub(r"(</?h)2>", r"\g<1>3>", html)
-    return links(html, folder, own)
+    # an address outside the garage is also printed, for readers that cannot open it
+    shown = lambda m: m[0] if m[1].startswith(REPO) or m[2].startswith("github.com") else f'{m[0]} (<span class="address">{m[1].removeprefix("https://").rstrip("/")}</span>)'
+    return re.sub(r'<a href="(https://[^"]+)">(.*?)</a>', shown, links(html, folder, own))
+
+
+def page_of(key):
+    """The page of a story, or the front page."""
+    p = next(iter((ROOT / "comic" / "stories").glob(f"{key[1:]}_*.md")), None) if re.fullmatch(r"s\d\d", key) else None
+    return f"{REPO}/blob/main/{p.relative_to(ROOT).as_posix()}" if p else REPO
 
 
 def pdf(parts, out, exe, tmp):
@@ -193,6 +265,10 @@ def pdf(parts, out, exe, tmp):
             cut = lambda y, hh, label: (f'<svg class="strip" xmlns="http://www.w3.org/2000/svg" viewBox="0 {y} 960 {hh}" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-label="{label}">{inner}</svg>')
             esc = lambda t: t.replace('"', "&quot;")
             h = f"<h1>{title}</h1>" + cut(0, 1036, esc(" ".join(alts[:5]))) + cut(1040, 668, esc(" ".join(alts[5:]))) + h
+        if k == "cast":
+            h = h.replace("</h1>", "</h1>" + cast())
+        if svg or k == "about":
+            h = with_code(h, to_web(page_of(k), "data:image/png;base64," + base64.b64encode(code(page_of(k))).decode()))
         doc.append(f'<section id="{k}">{h}</section>')
     from pypdf import PdfReader, PdfWriter
     page, raw, at = tmp / "book.html", tmp / "raw.pdf", {}
@@ -206,7 +282,7 @@ def pdf(parts, out, exe, tmp):
         assert all(k in at for k, *_ in parts), f"a part is missing: {at}"
     assert old == at, "page numbers moved between the two rounds"
     w = PdfWriter(clone_from=raw)
-    w.add_metadata({"/Title": f"{TITLE}, {VOLUME}", "/Author": AUTHOR, "/Subject": SUB, "/Creator": "tools/book.py"})
+    w.add_metadata({"/Title": f"{TITLE}, {VOLUME}", "/Author": ", ".join(AUTHORS), "/Subject": SUB, "/Creator": "tools/book.py"})
     w.write(out)
 
 
@@ -225,6 +301,12 @@ def epub(parts, out, exe, tmp):
                 alt = alt.replace('"', "&quot;")
                 figs += f'<figure><img src="{k}_{i}.png" alt="Panel {i}: {alt}"/></figure>\n'
             h = f"<h1>{title}</h1>\n" + figs + h
+        if k == "cast":
+            files["cast.png"] = small(picture(exe, tmp, k, cast(), 960, 400, SCALE))
+            h = h.replace("</h1>", f'</h1><figure><img src="cast.png" alt="{CAST_ALT}"/></figure>')
+        if svg or k == "about":
+            files[f"{k}_web.png"] = code(page_of(k))
+            h = with_code(h, to_web(page_of(k), f"{k}_web.png"))
         files[own(k)] = wrap(title, h).encode()
     toc = "".join(f'<li><a href="{own(k)}">{t}</a></li>' for k, t, *_ in parts)
     files["nav.xhtml"] = wrap("Contents", f'<nav epub:type="toc" id="toc"><h1>Contents</h1><ol class="toc">{toc}</ol></nav>').encode()
@@ -235,9 +317,10 @@ def epub(parts, out, exe, tmp):
     ident = lambda n: "i_" + n.replace(".", "_")
     prop = {"cover.png": ' properties="cover-image"', "nav.xhtml": ' properties="nav"'}
     spine = ["cover.xhtml", "nav.xhtml"] + [own(k) for k, *_ in parts]
+    creators = "".join(f"<dc:creator>{x}</dc:creator>" for x in AUTHORS) + f"<dc:contributor>{CONSULTANT}</dc:contributor>"
     opf = (f'<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
-           f'<dc:identifier id="uid">{uid}</dc:identifier><dc:title>{TITLE}, {VOLUME}</dc:title><dc:creator>{AUTHOR}</dc:creator><dc:language>en</dc:language><dc:date>{DATE}</dc:date><dc:description>{SUB}.</dc:description>'
-           f'<dc:rights>MIT License, copyright 2026 {AUTHOR}</dc:rights><dc:source>{REPO}</dc:source><meta property="dcterms:modified">{DATE}T00:00:00Z</meta><meta name="cover" content="{ident("cover.png")}"/>'
+           f'<dc:identifier id="uid">{uid}</dc:identifier><dc:title>{TITLE}, {VOLUME}</dc:title>{creators}<dc:language>en</dc:language><dc:date>{DATE}</dc:date><dc:description>{SUB}.</dc:description>'
+           f'<dc:rights>MIT License, copyright 2026 Lex Gerek</dc:rights><dc:source>{REPO}</dc:source><meta property="dcterms:modified">{DATE}T00:00:00Z</meta><meta name="cover" content="{ident("cover.png")}"/>'
            '<meta property="schema:accessMode">textual</meta><meta property="schema:accessMode">visual</meta><meta property="schema:accessibilityFeature">alternativeText</meta><meta property="schema:accessibilityHazard">none</meta></metadata><manifest>'
            + "".join(f'<item id="{ident(n)}" href="{n}" media-type="{kinds[Path(n).suffix]}"{prop.get(n, "")}/>' for n in sorted(files)) + f'</manifest><spine toc="{ident("toc.ncx")}">' + "".join(f'<itemref idref="{ident(n)}"/>' for n in spine) + "</spine></package>")
     box = '<?xml version="1.0" encoding="utf-8"?>\n<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>'

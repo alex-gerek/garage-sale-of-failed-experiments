@@ -1038,17 +1038,17 @@ def story_13():
     a(text(246, y0 + 46, "a live voice", 16, bold=True) + text(520, y0 + 46, "the songs' own voices", 16, bold=True))
     a(meter(800, 1006, "sad", 1.3, True) + bubble(800, 804, ["It leans the right way.", "But it is only a little", "better than a coin."], (800, 874)))
     # 6
-    a(panel(4, 1044, 952, 356, 6, ["Why? The music was not as exact as we had hoped. With the songs' own voices, in 37", "of 100 pairs the music varied more than the voice."]))
+    a(panel(4, 1044, 952, 356, 6, ["Why? Voice and music overlap too much. With the songs' own voices, the music varied more", "than the voice in about 37 of 100 comparisons (loud sounds count more)."]))
     a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "What we had hoped", 17, bold=True) + hill(106, 1310, 130, 110, BLUE) + hill(242, 1310, 130, 110, RED, "9 6") + shape("M44 1310H302", w=3) + text(106, 1336, "music", 15) + text(242, 1336, "voice", 15) + text(173, 1366, "difference between repeats", 14))
     a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "What we got", 17, bold=True) + hill(473, 1310, 190, 100, BLUE) + hill(485, 1310, 190, 100, RED, "9 6") + shape("M350 1310H608", w=3) + text(479, 1336, "music and voice", 15) + text(479, 1366, "(both are sketches)", 14))
     a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "One song: 36 of 100", 17, bold=True) + "".join(singer(706 + i * 76, 1262, "ok", 24) for i in range(3))
-      + lines(786, 1292, ["Worse than a coin. Here the voice", "varied less than the music.", "Was its chorus almost a copy?", "We suspect it. We did not check."], 14, 23))
+      + lines(786, 1292, ["Worse than a coin. Here the voice", "tended to vary less than the music.", "Was its chorus almost a copy?", "We suspect it. We did not check."], 14, 23))
     a(closing(1412, 7))
     return W, 1708, "The Chorus That Came Back", (
         "Seven panels. 1: a program that takes the voice out of songs uses an old hint: music repeats itself. 2: but the singer comes back in every chorus with the same words and the same tune, and is taken for music. "
         "3: a sketch of the idea: a machine repeats exactly, while a singer never sings a line twice in quite the same way. 4: a meter for the difference works on a small loop made by us: 0.0 for exact repeats, 2.7 for a tone that moves each time. "
         "5: a chart with real measurements. How often does the meter tell a bit of voice from a bit of music, in 100 pairs? A coin gets 50, needed were 75. With a live voice 67 and 70, with the songs' own voices 63 and 61. "
-        "6: the music was not as exact as we had hoped: with the songs' own voices the music varied more than the voice in 37 of 100 pairs. Two sketches show two hills far apart, as hoped, and two hills that lie almost on top of each other, as we got them. In one song the meter was right in only 36 of 100 pairs, worse than a coin, because the voice varied less than the music; perhaps its chorus was almost a copy, but this was not checked. "
+        "6: voice and music overlap too much: with the songs' own voices the music varied more than the voice in about 37 of 100 comparisons, in which loud sounds count more. Two sketches show two hills far apart, as hoped, and two hills that lie almost on top of each other, as we got them. In one song the meter was right in only 36 of 100 pairs, worse than a coin, because the voice tended to vary less than the music; perhaps its chorus was almost a copy, but this was not checked. "
         "7: the sheep carries a bag marked failed out of the laboratory."), o
 
 
@@ -1090,18 +1090,18 @@ def story_14():
         a(text(x, y0 + 38, t, 14, bold=True) + text(x, y0 + 56, u, 13))
     a(ear(792, 1014, "oh", 1.0, horns=3) + bubble(792, 798, ["Alarm! Alarm!", "Alarm! Alarm!"], (792, 842), 17))
     # 6
-    a(panel(4, 1044, 952, 356, 6, ["Why? The bar for an alarm was learned from earlier noise. Then the noise changed. What", "changed it, we do not know. And one more wave of four is only one wave."]))
-    a(box(28, 1130, 300, 250, WHITE, 8) + text(178, 1160, "The old bar, a new noise", 17, bold=True) + wave(46, 1262, 130, 26, GREY, 5, 18) + wave(182, 1262, 130, 66, GREY, 2, 18))
+    a(panel(4, 1044, 952, 356, 6, ["Why? The bar for an alarm was learned from earlier noise. In Hanford it no longer fitted.", "Perhaps the noise had changed. Our test did not prove it."]))
+    a(box(28, 1130, 300, 250, WHITE, 8) + text(178, 1160, "What we suspect", 17, bold=True) + wave(46, 1262, 130, 26, GREY, 5, 18) + wave(182, 1262, 130, 66, GREY, 2, 18))
     a(shape("M44 1226H314", w=6, color=TEAL) + f'<path d="M178 1186V1330" stroke="{INK}" stroke-width="3" stroke-dasharray="7 6"/>' + text(108, 1216, "the bar", 14, bold=True) + text(108, 1348, "learned here", 14) + text(246, 1348, "used here", 14) + text(178, 1370, "(a sketch)", 13))
     a(box(344, 1130, 280, 250, WHITE, 8) + text(484, 1160, "Loud is not watchful", 17, bold=True) + ear(422, 1366, "oh", .8, horns=3) + lines(556, 1208, ["In that half", "hour: 65", "alarms. But", "the wave of", "that hour it", "did not find", "there."], 15, 23))
-    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "Our rule from before", 17, bold=True) + lines(786, 1192, ["At most 1.5 alarms", "in 100 pieces of noise"], 15, 21) + text(660, 1252, "new", 16, anchor="start", bold=True) + text(912, 1252, "2.6", 18, anchor="end", bold=True)
-      + text(660, 1280, "old", 16, anchor="start", bold=True) + text(912, 1280, "1.6", 18, anchor="end", bold=True) + shape("M660 1260H912M660 1288H912", w=1.5, color=GREY) + stamp(786, 1324, "NOT PASSED", size=18, angle=-4) + text(786, 1368, "It did not replace the old one.", 14))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "A rule from before", 17, bold=True) + lines(786, 1188, ["Test signals of our own,", "with a rising pitch"], 15, 21) + text(660, 1248, "it may lose", 15, anchor="start") + text(912, 1248, "2 in 100", 17, anchor="end", bold=True)
+      + text(660, 1278, "it lost", 15, anchor="start") + text(912, 1278, "3.5 in 100", 17, anchor="end", bold=True) + shape("M660 1257H912M660 1287H912", w=1.5, color=GREY) + stamp(786, 1324, "NOT PASSED", size=18, angle=-4) + text(786, 1368, "It did not replace the old one.", 14))
     a(closing(1412, 7, is_open=True))
     return W, 1708, "Two of Four", (
         "Seven panels. 1: a small listener with a horn listens for unusual signals; its new version has three horns and listens in three ways. 2: four real waves from space have waited in a closed box that may be opened only once. "
         "3: on known recordings without a known wave both are equally calm: 36 and 37 alarms in 6,412 pieces. 4: then the box is opened. The old one finds one wave of four, the new one two. "
         "5: a chart with real measurements: pieces with an alarm where no known wave was. All recordings: old 69, new 110 of 4,277. The Hanford detector in one half hour: 26 and 65 of 422. The ten other recordings: 43 and 45 of 3,855. "
-        "6: the bar for an alarm was learned from earlier noise, and then the noise changed; what changed it is not known. In that half hour the new version raised 65 alarms and did not find the wave of that hour there. A rule from before allowed 1.5 alarms in 100 pieces of noise; the new one had 2.6, the old one 1.6. The new version did not replace the old one. "
+        "6: the bar for an alarm was learned from earlier noise and no longer fitted; a sketch shows our suspicion that the noise had changed, which the test did not prove. In that half hour the new version raised 65 alarms and did not find the wave of that hour there. A rule from before allowed a loss of 2 in 100 on our own test signals with a rising pitch; the new version lost 3.5. It did not replace the old one. "
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 

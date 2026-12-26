@@ -16,7 +16,7 @@ Weighted AUC 0.627 on the deciding set; the gate was 0.75.
 
 ## What it taught us
 
-Voice and music differ in this respect, but far too little to separate them. In one song the voice repeated more exactly than the music.
+Voice and music differ in this respect, but far too little to separate them. In one song the ranking was even reversed.
 
 ## What stays open
 

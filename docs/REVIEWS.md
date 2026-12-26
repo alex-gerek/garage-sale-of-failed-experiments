@@ -2,6 +2,17 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 8, 2026-12-26: stories 13 and 14
+
+Done by the consultant before publication, against the records, the stored results and the source project. All six remarks were accepted.
+
+- **Story 13 read a weighted number as 100 real trials.** The page now explains what "63 of 100" stands for. In the song where the ranking was reversed, the voice *tended* to vary less than the music. The lesson in the catalogue is corrected as well.
+- **Story 13, the cause:** copied choruses cannot explain the weak result with the live voice. The other reasons were not separated, and the page says so.
+- **Story 14 said that the noise had changed.** The alarms show only that the bar no longer fitted. A change is likely, alarms in clusters are possible too. The page and the picture now call it a suspicion.
+- **Story 14, the rules:** the rule on alarms was made for the known recordings and had a second half that the report had passed over. The box did not break it. The reason against the new version is another rule, on signals with a rising pitch.
+- **Story 14, the audit:** what it changed is described correctly, and the program of the comparison is linked.
+- Numbers, the split by recording, closed parts of Snip and reading without colour: no fault found.
+
 ## Review 7, 2026-12-25: stories 11 and 12, and the book
 
 Done by the consultant before publication, against the records, the stored results and the finished files. All nine remarks were accepted, one of them in part.

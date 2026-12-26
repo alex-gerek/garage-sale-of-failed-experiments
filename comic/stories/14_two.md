@@ -80,15 +80,19 @@ Two things should keep us from calling this "just one bad place":
 
 ## 6. Why did it happen?
 
-**The bar belonged to earlier noise.** It is learned from the first part of a recording and then used for the rest. This works only as long as the later noise behaves like the earlier noise. At 15 % instead of 1 %, chance is no longer an explanation: in Hanford the noise had changed. The old version felt this too, with 6 %.
+**The bar belonged to earlier noise.** It is learned from the first part of a recording and then used for the rest. This works only as long as the later noise behaves like the earlier noise. In Hanford it did not work: 15 % instead of 1 % for the new version, 6 % for the old one.
 
-**Why was the new version hit harder?** We suspected its slow map, because it reacts most to slow changes. This run did not test that, so it is a guess. What changed in the detector itself, we do not know.
+**Had the noise changed?** That is the nearest explanation, and the report of that time names it. But this test did not prove it. What we can say: if all pieces were alike and independent of each other, a bar learned from 350 pieces would practically never let 65 of 422 through. So at least one of the two assumptions was wrong. Either the later noise was different, or the alarms came in clusters, because neighbouring pieces share the same disturbance. Or both. We did not take them apart.
 
-**Why did nobody see it coming?** The known recordings had mostly been calm. A test on calm days cannot say what happens on a restless one.
+**Why was the new version hit harder?** We suspected its slow map, because it reacts most to slow changes. This run did not test that, so it is a guess. We also do not know what happened in the detector itself.
+
+**Why did nobody see it coming?** On the known recordings there were few alarms. A test on calm data cannot say what happens on restless data.
 
 ## 7. What we decided
 
-The rules had been written before: no more than 1.5 % alarms on real noise, and no loss of more than 2 points on signals with a rising pitch. The first rule was made for the known recordings, and there the new version had passed it. With the recordings from the box it did not. (The old one, with 1.6 %, would not have passed either.) The second rule it had already missed with our own signals. So version 0.2 did not replace 0.1. It stayed what it was, an experiment.
+The rules had been written before. One of them said: on our own test signals, the new version may lose no more than 2 points where the pitch rises. It lost 3.5. That alone was enough: version 0.2 did not replace 0.1. It stayed what it was, an experiment.
+
+Another rule was about alarms, and it was made for the known recordings: at most 1.5 %, and an interval that includes the target of 1 %. There the new version had 0.58 %, with an interval from 0.41 to 0.79 %. The report called this passed. Strictly speaking the second half was not met, because the program was *calmer* than its target. For the box there was no such rule of its own. So its 2.6 % is no broken rule. It shows that the calm of the known recordings did not carry over.
 
 Is one more wave worth 41 more alarms? Nobody can say that from four waves. If one of the four had gone the other way, the score would have been even.
 
@@ -112,14 +116,14 @@ These are our recommendations.
 - Four waves and 11 recordings. This is a check and not a measurement of how many waves either version finds in general.
 - Neighbouring pieces of a recording are not independent, above all in a restless half hour. The intervals in section 4 are therefore too narrow.
 - We do not know for certain that the pieces without a known wave contain only noise. So we speak of alarms and not of false alarms.
-- All numbers come from the code of that time. A later audit of the project found faults in other parts of the evaluation, such as the significance of finds in two detectors, and we do not use those numbers here. Nobody has computed this comparison again with the corrected code.
+- All numbers come from the code of that time. A later audit changed how alarms of two detectors are matched and how their chance is counted. This story uses neither. Still, the comparison is a historical result of the original code, and nobody has run it again with the corrected one.
 
 ## 10. Where the numbers come from
 
 The project is open, so you can check them:
 
 - [Page](../../blind-signal-discovery/v02-holdout/README.md), [original record](../../blind-signal-discovery/v02-holdout/record.md) with the later audit, and [files](../../blind-signal-discovery/v02-holdout/files/). The split in section 5 was computed for this page from the table `holdout_comparison.csv` in these files.
-- In the project itself, fixed at the version we used: [the plan with the rules](https://github.com/alex-gerek/blind-signal-discovery/blob/eecee02/docs/v02_architecture_and_validation_plan.md), [the test with our own signals](https://github.com/alex-gerek/blind-signal-discovery/blob/eecee02/results/v02_phase1/report.md) and [the known recordings](https://github.com/alex-gerek/blind-signal-discovery/blob/eecee02/results/v02_phase2/report.md)
+- In the project itself, fixed at the version we used: [the program of this comparison](https://github.com/alex-gerek/blind-signal-discovery/blob/eecee02/experiments/run_v02_holdout_evaluation.py), [the plan with the rules](https://github.com/alex-gerek/blind-signal-discovery/blob/eecee02/docs/v02_architecture_and_validation_plan.md), [the test with our own signals](https://github.com/alex-gerek/blind-signal-discovery/blob/eecee02/results/v02_phase1/report.md) and [the known recordings](https://github.com/alex-gerek/blind-signal-discovery/blob/eecee02/results/v02_phase2/report.md)
 
 **Data credit.** The recordings are open data from the [Gravitational Wave Open Science Center](https://gwosc.org/), a service of the LIGO Scientific Collaboration, the Virgo Collaboration and KAGRA, under the license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We scaled, filtered, resampled and analysed them. The full citation and acknowledgment are on the page [Credits](../../docs/CREDITS.md). The signal-to-noise ratios come from the catalogue [GWTC-1](https://arxiv.org/abs/1811.12907). The judgement of our programs is ours alone.
 

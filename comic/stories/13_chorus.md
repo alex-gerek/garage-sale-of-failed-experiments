@@ -6,7 +6,7 @@
 
 # The full explanation
 
-**In short.** Music repeats itself, and this helps to tell it from a voice. But a voice can repeat too, in every chorus. We hoped that the two repeat in different ways: the synthesizer exactly, the singer with small differences. So we measured how much a sound varies from repeat to repeat. On a small test loop this worked. On songs it pointed in the right direction in 34 of 35 mixes, but so weakly that it was far below what we needed. In one song the voice came back more exactly than the music.
+**In short.** Music repeats itself, and this helps to tell it from a voice. But a voice can repeat too, in every chorus. We hoped that the two repeat in different ways: the synthesizer exactly, the singer with small differences. So we measured how much a sound varies from repeat to repeat. On a small test loop this worked. On songs it pointed in the right direction in 34 of 35 mixes, but so weakly that it was far below what we needed. In one song the ranking was even reversed: there the voice tended to vary less than the music.
 
 **What you can reuse:** a simple measure for "how exact is this repeat", a way to test a clue before building anything with it, and a test loop that fooled us first.
 
@@ -53,7 +53,7 @@ We built 35 mixes from separate parts, so we knew the true voice and the true mu
 
 We asked only in the hard places: cells in the middle pitch range where most of the sound already looked like repeating music. That is where the new clue was needed.
 
-**The question** was a kind of quiz. Take one cell in which the voice is stronger and one in which the music is stronger. Does the voice cell have the larger spread? A coin is right in 50 of 100 cases. This number is known as AUC, the area under the ROC curve. Loud cells counted more than quiet ones.
+**The question** was a kind of quiz. Take one cell in which the voice is stronger and one in which the music is stronger. Does the voice cell have the larger spread? A coin is right in 50 of 100 cases. This number is known as AUC, the area under the ROC curve. Every possible pair counts, loud cells weigh more than quiet ones, and a tie counts as half. So "63 of 100" below is short for an energy-weighted AUC of 0.63. We did not draw 100 pairs.
 
 We fixed in advance what we needed: at least **75 of 100** on the 12 songs with their own voices that we used for development. Below that, nothing more would be built.
 
@@ -74,13 +74,13 @@ So the test was closed. We had prepared two ways to use the spread in the separa
 
 ## 6. Why did it not work?
 
-**What the numbers say.** 63 right answers of 100 mean 37 wrong ones. In these pairs the *music* varied more from repeat to repeat than the voice did. The picture "exact machine, free singer" does not hold in these mixes. The two groups lie almost on top of each other.
+**What the numbers say.** An AUC of 0.63 means: in about 63 % of the weighted comparisons the voice cell had the larger spread. In the other 37 % or so it was the *music* cell. So the two groups overlap widely, and "exact machine, free singer" is too simple for these mixes.
 
-**The clearest example** is one song with its own voice. There the quiz gave only 36 of 100, clearly worse than a coin. The voice varied *less* than the music around it.
+**The clearest example** is one song with its own voice. There the AUC was 0.36, clearly worse than a coin. The ranking was reversed: by our measure, the voice tended to vary *less* than the music around it.
 
 **What we suspect.** The voices of these songs were made by a generator. Perhaps it brings a chorus back almost as a copy. The one song fits this well. But we did not measure how alike the choruses are, so it stays a guess.
 
-**What this does not explain.** The live voice did not repeat with the music at all, and even there the clue reached no more than 70. So exact choruses are not the whole story. The music must have had plenty of spread of its own. We did not measure where it came from. Possible sources are other instruments in the same cell, effects that move slowly, or "repeats" that only sound alike and are not true repeats.
+**What this does not explain.** The live voice did not repeat with the music at all, and even there the clue reached no more than 70. So copied choruses cannot explain the whole result. We did not separate the other reasons. Possible ones are other instruments in the same cell, effects that move slowly, or "repeats" that only sound alike and are not true repeats.
 
 ## 7. What we changed
 

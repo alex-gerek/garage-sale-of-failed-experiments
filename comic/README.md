@@ -22,7 +22,7 @@ Each story is one page: first the comic, then the full explanation.
 | 10 | [The Witness](stories/10_witness.md) | It passed our test, and our test asked an easier question |
 | 11 | [The Two Sieves](stories/11_sieves.md) | The few patterns were many, and the answer did not help |
 | 12 | [Fault or C7?](stories/12_note.md) | The meter could not tell a note from a fault |
-| 13 | [The Chorus That Came Back](stories/13_chorus.md) | The voice repeated as well, and the music was not exact |
+| 13 | [The Chorus That Came Back](stories/13_chorus.md) | Voice and music differed too little in how they repeat |
 | 14 | [Two of Four](stories/14_two.md) | More finds, and many more alarms |
 | 15 | The Noise Costume | *To be continued* |
 

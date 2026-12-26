@@ -1,12 +1,12 @@
 # 16. The Better Beat
 
-![Comic in seven panels: a program taps along to music and sometimes picks the wrong beat. Listening to low, middle and high drums apart seems to help, until we take two habits out of our own test drummer. Then the gain is gone.](16_beat.svg)
+![Comic in seven panels: a program taps along to music and sometimes picks the wrong beat. Listening to low, middle and high drums apart seems to help, until we take two habits out of our own test drummer. Then the best scores are almost equal.](16_beat.svg)
 
 ---
 
 # The full explanation
 
-**In short.** Our program for finding the beat sometimes tapped twice too slowly or twice too fast. We hoped that it would do better if it heard low, middle and high drums apart. On 1,920 test pieces from our own generator it did: 98.1 % right instead of 93.4 %. Then we saw that our generator had two habits in how it played the hi-hat, and both gave the answer away. Without them it was 95.7 against 95.5 %. On the same day, another improvement met the same fate: five more hits on sounds we knew, none on new ones.
+**In short.** Our program for finding the beat sometimes tapped twice too slowly or twice too fast. We hoped that it would do better if it heard low, middle and high drums apart. On 1,920 test pieces from our own generator it did: 98.1 % right instead of 93.4 %. Then we saw that our generator had two habits in how it played the hi-hat, and both gave the answer away. Without them the best scores were almost equal: 95.7 against 95.5 %. Only the weaker of our two methods still gained something, and it merely caught up with the stronger one. On the same day, another improvement met the same fate: five more hits on sounds we knew, none on new ones.
 
 **What you can reuse:** a way to take the habits out of a test one by one, a second generator as a judge, and the reason why a large and "significant" gain can still be worth nothing.
 
@@ -23,7 +23,7 @@ A drum kit is spread over the pitch range: the kick is low, the snare is in the 
 - **One curve:** the whole sound.
 - **Three curves:** low (30 to 150 hertz), middle (150 to 2,500) and high (4,000 to 11,000), together with how they fit each other. The one curve was kept as well.
 
-From each curve we took the same simple numbers: how alike the sound is after a quarter, a half, one and two steps, and how uneven the hits are. Two simple methods learned from these numbers: logistic regression, and a vote of the seven most similar examples. Each was tested on drum sounds it had not learned from.
+From each curve we took the same simple numbers: how alike the sound is after a quarter, a half, one and two steps, and how uneven the hits are. Two simple methods learned from these numbers: logistic regression, and a vote of the seven most similar examples. We tested in five rounds, split by the set of drum sounds. So the drum sounds and the noise of a test piece had never been heard in training.
 
 ## 3. The test pieces
 
@@ -39,7 +39,7 @@ Nothing in the question said that the kick marks the beat. That was a point we h
 |---|---:|---:|
 | Right answers | 93.4 % | **98.1 %** |
 
-For each side this is the better of the two methods. The three curves corrected 109 pieces and spoiled 18. A usual test for such a difference (McNemar) calls it far beyond chance.
+For each side this is the better of the two methods. The three curves corrected 109 pieces and spoiled 18. A usual test for such pairs (McNemar) gave a large value, 63.8. It is too optimistic here, because many pieces are relatives of each other, but the direction was clear.
 
 It would have been a good moment to stop.
 
@@ -59,7 +59,16 @@ We took the habits out, one after the other:
 | All hi-hats equally loud | 95.1 % | 97.8 % | 67 / 17 |
 | **And with the same distances for both beats** | **95.5 %** | **95.7 %** | **61 / 56** |
 
-In the last row the gain is gone. 61 against 56 is what chance does.
+The rows have 1,920, 1,840 and 1,760 scored pieces. Without the habits, some pieces sound the same with both beats, and nobody could tell which one was meant. They were left out.
+
+In the last row the best scores nearly match, and 61 against 56 is about what chance does. But the best score is not the whole story. Here are both methods in the last row:
+
+| Without the two habits | One curve | Three curves added |
+|---|---:|---:|
+| Vote of the seven most similar | 95.5 % | 95.5 % |
+| Logistic regression | 90.7 % | 95.7 % |
+
+The three curves still helped the weaker method. It caught up with the stronger one and did not get past it. For the stronger method they brought nothing. There are also single patterns where they helped or did harm (section 9).
 
 ## 6. The same day, the same lesson again
 
@@ -81,7 +90,7 @@ There is good news in this table as well: the large step from the old rule to ve
 
 - The three curves were not built into the program. It stayed simpler.
 - Version 2 brought nothing we could measure.
-- Our first sentence in the journal was "the bands carry no information about the beat". That was too much. We corrected it: these features, these two methods and this generator showed no gain.
+- Our first sentence in the journal was "the bands carry no information about the beat". That was too much. We corrected it: with these features, these two methods and this generator, the best score did not gain.
 
 ## 8. Use it in your own work
 
@@ -90,7 +99,7 @@ These are our recommendations.
 1. **Your test generator has habits, because you have.** List them before you trust a gain: what is always louder, always faster, always first?
 2. **Ask where a gain comes from.** If it all comes through one channel, look at how you made this channel.
 3. **Take the habits out one by one** and measure again each time. The table shows which one did what.
-4. **"Significant" only means: not chance.** Our gain was certainly not chance. It was a mistake that works every time.
+4. **A test for chance does not find a habit.** Our gain followed something in the generator that repeats in every piece. Such a gain can look very safe, and still go when the habit goes.
 5. **Use a second generator, written differently,** and freeze it before you look. New random numbers in the old generator keep the old habits.
 6. **Keep what survives.** Version 1 did.
 
@@ -98,8 +107,8 @@ These are our recommendations.
 
 - A hi-hat that marks the beat is not wrong. Real drummers often do it, and then it is a real clue. Whether it helps in real music must be tested with real music. We did not do that here.
 - One generator, four beats in each bar, two simple methods, twenty sets of drum sounds. The 1,920 pieces are relatives of each other, so the test for chance is too optimistic in all rows.
-- The rows do not contain exactly the same pieces. Without the habits, some pieces sound the same in both versions, and no one could tell the beat. They were left out: 80 in the second row and 160 in the third. This may be one reason why the one curve gets better from row to row.
-- The table compares the better method on each side. With logistic regression alone, a gain remained in the last row as well: 90.7 against 95.7 %. With the vote of seven it was 95.5 against 95.5 %. So the three curves helped the weaker method to catch up, and gave the better one nothing.
+- The rows do not contain exactly the same pieces (section 5). This may be one reason why the one curve gets better from row to row.
+- The large table compares the better method on each side, and that is not always the same one.
 - Equal in total does not mean equal everywhere. In the last row, the three curves solved some patterns that the one curve got wrong, and failed at others that it got right. The original report says the bands did not help where the one curve failed. For single patterns its own table shows otherwise.
 
 ## 10. Where the numbers come from

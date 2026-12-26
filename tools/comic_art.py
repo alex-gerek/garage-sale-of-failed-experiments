@@ -1154,7 +1154,7 @@ def story_15():
     a(f'<rect x="46" y="914" width="512" height="76" fill="{GREY}" fill-opacity=".45"/>' + shape("M46 914" + "".join(f"L{46 + i * 16} {914 + (6 if i % 2 else -5)}" for i in range(1, 33)), w=3) + text(420, 962, "quiet noise", 17, bold=True))
     a(f'<path d="M60 782L256 988" stroke="{BLUE}" stroke-width="7" stroke-dasharray="14 9" fill="none"/>' + text(56, 890, "the tone", 15, anchor="start", bold=True))
     a(shape("M60 836L556 904", w=5, color=RED) + text(558, 838, "the line that the meter draws", 15, anchor="end", bold=True))
-    a(box(588, 760, 344, 254, WHITE, 8) + text(760, 790, "And in songs? Voice or synth?", 17, bold=True) + shape("M612 960H908", w=4))
+    a(box(588, 760, 344, 254, WHITE, 8) + text(760, 790, "Songs: voice or instrument?", 17, bold=True) + shape("M612 960H908", w=4))
     for x, v, t, c in ((676, 50, "a coin", GREY), (806, 47, "our meter", TEAL)):
         a(box(x - 42, 960 - v * 2.4, 84, v * 2.4, c, 0) + text(x, round(960 - v * 2.4 - 9, 1), str(v), 19, bold=True) + text(x, 982, t, 15))
     a(text(760, 1004, "right answers in 100", 14))
@@ -1165,18 +1165,18 @@ def story_15():
     for x, v, t, c in ((382, 50, "a coin", GREY), (464, 70, "our clues", TEAL), (546, 80, "needed", WHITE)):
         a(box(x - 32, 1338 - v * 1.7, 64, v * 1.7, c, 0) + text(x, round(1338 - v * 1.7 - 8, 1), str(v), 18, bold=True) + text(x, 1360, t, 14))
     a(box(630, 1130, 302, 250, WHITE, 8) + text(781, 1160, "... and still worse scissors", 17, bold=True) + scissors(690, 1236, 24).replace("translate(690 1236)", "translate(690 1236) scale(1.5)")
-      + lines(836, 1206, ["In the high range,", "almost twice as", "much voice stayed", "in the music."], 15, 22) + lines(781, 1318, ["Our clues learned from every tiny", "piece alike. But in the end, a few", "loud ones decide. (Our reading.)"], 14, 22))
+      + lines(836, 1206, ["In the high range,", "the voice left in", "the music got", "worse by 2.9 dB."], 15, 22) + lines(781, 1318, ["In the end, loud pieces count", "more. Did we fail on those?", "We suspect it. We did not test it."], 14, 22))
     a(closing(1412, 7))
     return W, 1708, "The Noise Costume", (
         "Seven panels. 1: a program that takes the voice out of songs cannot tell a singer from a synthesizer, because they share the same notes. 2: a sketch of the idea: towards higher sounds the voice gets quieter slowly, because it hisses and breathes, and the synthesizer quickly. "
         "3: a table with real measurements on four tones made by us. Like a voice: true loss 4 dB per octave, measured 4.0, with quiet noise also 4.0. Like a synthesizer: true loss 13, measured 12.8, but with quiet noise 3.9. Not passed. 4: the synthesizer wears a white sheet, holds a microphone and hisses; the meter greets it as a singer. "
-        "5: a sketch shows why: the dark tone soon sinks below the quiet noise, and from there on the meter measures the noise. Beside it a chart with real measurements: in songs the meter is right in 47 of 100, a coin in 50. "
-        "6: a second try with consonants against drums, because both are noise. Seven clues together are right in 70 of 100, a coin in 50, needed were 80. Used for the separation they left almost twice as much voice in the high range of the music. Our reading: the clues learned from every tiny piece alike, but a few loud ones decide in the end. "
+        "5: a sketch shows why: the dark tone soon sinks below the quiet noise, and from there on the meter measures the noise. Beside it a chart with real measurements: voice or instrument? In songs the meter is right in 47 of 100, a coin in 50. "
+        "6: a second try with consonants against drums, because both are noise. Seven clues together are right in 70 of 100, a coin in 50, needed were 80. Used for the separation they made the voice left in the high range of the music worse by 2.9 dB. Loud pieces count more in the end; we suspect that the clues failed on those, but did not test it. "
         "7: the sheep carries a bag marked failed out of the laboratory."), o
 
 
 # bands-001: wrong answers in 100, one curve and three curves added; the better of two methods each. Measured.
-HABITS = [("as first written", "", 6.6, 1.9), ("habit 1", "taken out", 4.9, 2.2), ("habits 1 and 2", "taken out", 4.5, 4.3)]
+HABITS = [("as first written", "", 6.6, 1.9, "1,920"), ("habit 1", "taken out", 4.9, 2.2, "1,840"), ("habits 1 and 2", "taken out", 4.5, 4.3, "1,760")]
 
 
 def ticks(x, y, w, n, first=1):
@@ -1202,17 +1202,18 @@ def story_16():
     a(panel(486, 332, 470, 336, 4, ["It worked! Wrong answers fell from about", "7 in 100 to about 2."]))
     a(ear(596, 646, "ok", 1.05, horns=3) + bubble(812, 452, ["Low, middle, high:", "now I hear the beat!"], (694, 530)) + box(782, 540, 148, 92, WHITE, 6) + text(856, 570, "right answers", 15) + text(856, 610, "98 in 100", 20, bold=True))
     # 5
-    a(panel(4, 680, 952, 352, 5, ["But who had taught our drummer? We had. And it had two habits. We took them out, one", "after the other. Then the gain was gone."]))
-    y0, k = 966, 24
-    a(text(40, 776, "wrong answers in 100 (fewer is better)", 15, anchor="start", bold=True) + shape(f"M40 {y0}H660", w=5))
-    for i, (t, u, p, q) in enumerate(HABITS):
+    a(panel(4, 680, 952, 352, 5, ["But we had built the drummer, and it had two habits. We took them out. Then the better of", "our two methods gained nothing. The weaker one still did, but it only caught up."]))
+    y0, k = 932, 18
+    a(text(40, 776, "wrong answers in 100, best score (fewer is better)", 15, anchor="start", bold=True) + shape(f"M40 {y0}H660", w=5))
+    for i, (t, u, p, q, n) in enumerate(HABITS):
         x = 138 + i * 208
         for dx, v, c in ((-36, p, GREY), (36, q, TEAL)):
             a(box(x + dx - 32, round(y0 - v * k, 1), 64, round(v * k, 1), c, 0) + text(x + dx, round(y0 - v * k - 8, 1), f"{v}", 17, bold=True) + text(x + dx, y0 + 18, "whole" if dx < 0 else "apart", 13))
-        a(text(x, y0 + 38, t, 14, bold=True) + text(x, y0 + 55, u, 14, bold=True))
+        a(text(x, y0 + 36, t, 14, bold=True) + text(x, y0 + 52, u, 14, bold=True) + text(x, y0 + 70, f"{n} pieces", 13))
+    a(text(40, 1023, "Pieces that sound the same with both beats were left out.", 13, anchor="start"))
     a(ear(744, 1010, "sad", .84, horns=3) + robot(882, 1010, "oh") + bubble(822, 800, ["Did I say too much?"], (882, 878)))
     # 6
-    a(panel(4, 1044, 952, 356, 6, ["The high drum had given the answer away, twice. And a second improvement of that day", "met the same fate."]))
+    a(panel(4, 1044, 952, 356, 6, ["The high drum had given the answer away, twice. And a second improvement of that day", "did not hold up on new sounds."]))
     a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "Habit 1", 17, bold=True) + ticks(66, 1238, 228, 12, 4) + "".join(text(71 + i * 76, 1260, "beat", 14, bold=True) for i in range(3)) + lines(173, 1302, ["On every beat, the high", "drum was a bit louder."], 15, 23))
     a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "Habit 2", 17, bold=True) + ticks(394, 1206, 208, 4) + ticks(394, 1262, 208, 16) + text(346, 1202, "slow", 14, anchor="start") + text(346, 1258, "fast", 14, anchor="start")
       + lines(479, 1294, ["The widest gaps came only with", "the slow beat, the narrowest only", "with the fast one. No need", "to look for the beat."], 14, 22))
@@ -1222,7 +1223,7 @@ def story_16():
     return W, 1708, "The Better Beat", (
         "Seven panels. 1: a small listener taps along to a drum, but only on every second beat. 2: the idea: listen to the low, middle and high drums apart. 3: a robot drummer, built by us so that the right answer is known, plays 1,920 little pieces. "
         "4: it works: wrong answers fall from about 7 in 100 to about 2, and the listener with three horns is proud. "
-        "5: a chart with real measurements, wrong answers in 100, listening to the whole and to the drums apart. As first written: 6.6 and 1.9. With habit 1 of our drummer taken out: 4.9 and 2.2. With both habits taken out: 4.5 and 4.3. The gain is gone. "
+        "5: a chart with real measurements, wrong answers in 100, listening to the whole and to the drums apart. As first written: 6.6 and 1.9. With habit 1 of our drummer taken out: 4.9 and 2.2. With both habits taken out: 4.5 and 4.3. The scored pieces are 1,920, 1,840 and 1,760, because pieces that sound the same with both beats were left out. The better of two methods gained nothing any more; the weaker one still did, but only caught up. "
         "6: the habits: the high drum was louder on every beat, and its widest gaps came only with the slow beat, its narrowest only with the fast one. Another improvement of that day gave 510 instead of 505 right answers on 520 sounds that we knew, and 188 against 188 on 200 new ones. "
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 

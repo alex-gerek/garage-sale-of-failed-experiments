@@ -16,7 +16,7 @@ The gain shrank from 98.1 against 93.4 % to 95.7 against 95.5 % once the generat
 
 ## What it taught us
 
-The method had learned the habits of the test generator, not the beat.
+The gain of the best score came from the habits of the test generator. Only the weaker of two classifiers still improved without them.
 
 ## What stays open
 

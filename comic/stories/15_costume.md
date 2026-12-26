@@ -6,7 +6,7 @@
 
 # The full explanation
 
-**In short.** In the high notes a voice stays bright, because it breathes and hisses. The synthesizers we had looked at were much darker there. So brightness should tell the two apart. Before we tried it on songs, we tested it on four sounds of our own, and it failed: a dark tone with noise 30 dB quieter gave the same reading as a voice. A look at songs agreed with this: 47 of 100, and a coin gets 50. A second test, with consonants against drums, reached 70 of 100. We had asked for 80. Used in the separation, it left *more* voice in the high part of the music.
+**In short.** In the high notes a voice stays bright, because it breathes and hisses. The synthesizers we had looked at were much darker there. So brightness should tell the two apart. Before we tried it on songs, we tested it on four sounds of our own, and it failed: a dark tone with noise 30 dB quieter gave the same reading as a voice. A look at songs agreed with this: 47 of 100, and a coin gets 50. A second test, with consonants against drums, reached 70 of 100. We had asked for 80. Used in the separation, it made the high part worse: more voice stayed in the music.
 
 **What you can reuse:** a test with four sounds that can stop a bad idea in minutes, the reason why slopes and noise do not go together, and a warning about scores that count every small piece equally.
 
@@ -84,9 +84,9 @@ This time we did not trust one clue. For each small piece of the high range we m
 
 So there is information in these clues. But it was less than we had asked for.
 
-We had planned to report what happens if this formula decides in the high range, even if the quiz failed. It made things worse: about 2.9 dB **more** voice stayed in the music there. That is almost twice the energy. Over the whole range the change was small.
+We had planned to report what happens if this formula decides in the high range, even if the quiz failed. It made things worse: the middle value of 12 mixes for the voice left in the music got **worse** by 2.9 dB there. For this score, that is roughly a doubling of the energy ratio. It does not mean that every song had twice as much. Over the whole range the change was small.
 
-**How can a clue be better and the result worse?** The quiz counts every piece the same, and most pieces are quiet. The separation is judged by energy, so a few loud pieces decide. The formula learned from quiet and loud pieces alike. We think it was poor just where the sound was loud. This is our reading: we did not repeat the test with weights.
+**How can a clue be better and the result worse?** The quiz counts every piece the same. The separation is judged by energy, so loud pieces count more in the final score. We suspect that the formula failed above all on the loud ones, because it had learned from quiet and loud pieces alike. We did not test this explanation.
 
 ## 7. What we changed
 
@@ -115,7 +115,7 @@ These are our recommendations.
 
 ## 10. Where the numbers come from
 
-They come from the journal of Snip and the results of the runs, and were checked against them. The journal and the code are closed, so a reader cannot check them here. But the test in section 3 needs no song and no code of ours. You can build it yourself.
+They come from the journal of Snip and the results of the runs, and were checked against them. The journal and the code are closed, so a reader cannot check them here. But you can build a test like the one in section 3 yourself. It needs no song and no code of ours. Your readings will differ a little, because we do not give every setting.
 
 The readings in panel 3 and the bars in panels 5 and 6 are measured. The curves in panels 2 and 5 are sketches.
 

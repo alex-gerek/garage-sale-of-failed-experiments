@@ -105,7 +105,7 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 </td>
 <td width="50%" valign="top">
 <p align="center"><b><a href="comic/stories/16_beat.md">16. The Better Beat</a></b></p>
-<a href="comic/stories/16_beat.md"><img src="comic/art/peek_16.svg" width="420" alt="Panels from story 16: the gain of a new beat finder disappears when two habits of our own test drummer are taken out"></a>
+<a href="comic/stories/16_beat.md"><img src="comic/art/peek_16.svg" width="420" alt="Panels from story 16: the best score of a new beat finder gains almost nothing once two habits of our own test drummer are taken out"></a>
 <p>Our program understood the drummer perfectly. We had built the drummer.</p>
 </td>
 </tr>

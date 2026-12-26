@@ -22,7 +22,7 @@ verdict = "faded"
 status = "rejected"
 tried = "Split events into low, middle and high bands to tell the beat from its half."
 result = "The gain shrank from 98.1 against 93.4 % to 95.7 against 95.5 % once the generator's own drum convention was removed."
-lesson = "The method had learned the habits of the test generator, not the beat."
+lesson = "The gain of the best score came from the habits of the test generator. Only the weaker of two classifiers still improved without them."
 open = "Narrowed to these features, two classifiers and one generator."
 evidence = ["2026-11-12_band_split"]
 

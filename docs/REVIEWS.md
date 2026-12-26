@@ -2,6 +2,17 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 9, 2026-12-26: stories 15 and 16
+
+Done by the consultant before publication, against the records, the run summaries and the code of the generator. All seven remarks were accepted.
+
+- **Story 16 said that the gain was gone.** That is true for the best scores. The weaker of the two methods still improved, from 90.7 to 95.7 %. This stood only among the limits. Now it is in the short version, next to the table and in the picture.
+- **Story 16, the pieces:** the three rows do not score the same number of pieces. The text and the picture now give the numbers.
+- **Story 16, chance:** "far beyond chance" was too strong for pieces that are relatives of each other. How the test pieces were kept apart from the training is explained better.
+- **Story 15 made a doubled amount of voice out of 2.9 dB.** It is a difference between two middle values, and the page now says so.
+- **Story 15, the reason:** that loud pieces spoiled the result is a suspicion which was not tested. The song test was about voice and instruments, not only synthesizers.
+- Numbers, the cause in the test tone, closed parts of Snip and reading without colour: no fault found.
+
 ## Review 8, 2026-12-26: stories 13 and 14
 
 Done by the consultant before publication, against the records, the stored results and the source project. All six remarks were accepted.

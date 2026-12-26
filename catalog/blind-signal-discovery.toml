@@ -2,6 +2,7 @@
 
 [[experiment]]
 id = "v02-holdout"
+comic = 14
 title = "Version 0.2 on four untouched events"
 theme = "Early versions"
 verdict = "mixed"

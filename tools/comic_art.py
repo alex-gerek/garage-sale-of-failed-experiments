@@ -665,9 +665,11 @@ def story_07():
         "7: the sheep carries a bag marked failed out of the closed laboratory."), o
 
 
-def ear(x, y, mood="ok", k=1.0, color=TEAL):
-    """A listener with a big horn on its head. (x, y) is the point between its feet."""
-    return (f'<g transform="translate({x} {y}) scale({k})">' + shape("M-14 -20V0h-8M14 -20V0h8", w=4) + shape("M6 -84Q10 -112 34 -128L22 -164Q74 -150 84 -96L50 -110Q28 -104 22 -80Z", GOLD, 3.5)
+def ear(x, y, mood="ok", k=1.0, color=TEAL, horns=1):
+    """A listener with a big horn on its head, or with three. (x, y) is the point between its feet."""
+    horn = shape("M6 -84Q10 -112 34 -128L22 -164Q74 -150 84 -96L50 -110Q28 -104 22 -80Z", GOLD, 3.5)
+    more = f'<g transform="scale(-1 1)">{horn}</g><g transform="rotate(-48 0 -76)">{horn}</g>' if horns == 3 else ""
+    return (f'<g transform="translate({x} {y}) scale({k})">' + shape("M-14 -20V0h-8M14 -20V0h8", w=4) + more + horn
             + shape("M-34 -20V-58Q-34 -88 0 -88Q34 -88 34 -58V-20Z", color, 3.5) + "".join(dot(s * 13, -58, 8, WHITE) + dot(s * 13, -57, 3.5) for s in (-1, 1))
             + shape({"ok": "M-9 -38Q0 -31 9 -38", "sad": "M-9 -33Q0 -41 9 -33", "oh": "M-4 -36a4 5 0 1 0 8 0a4 5 0 1 0 -8 0"}[mood], w=3, color=WHITE) + "</g>")
 
@@ -986,15 +988,132 @@ def story_12():
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 
+def hum(x, y, w, seed, dash="", color=RED, sw=5):
+    """A sung line. Another seed gives a slightly different one."""
+    pts = [f"{x + i * w / 60:.1f} {y - 22 * math.sin(i * .21) - 9 * math.sin(i * .47 + seed) - 7 * math.sin(seed * 3 + i * .1):.1f}" for i in range(61)]
+    return f'<path d="M{"L".join(pts)}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round"' + (f' stroke-dasharray="{dash}"' if dash else "") + "/>"
+
+
+def hill(x, y, w, h, color, dash=""):
+    """A bell curve on the ground line. (x, y) is the middle of its foot."""
+    pts = [f"{x + (i - 20) * w / 40:.1f} {y - h * math.exp(-((i - 20) / 8) ** 2):.1f}" for i in range(41)]
+    return f'<path d="M{"L".join(pts)}Z" fill="{color}" fill-opacity=".45" stroke="{INK}" stroke-width="3"' + (f' stroke-dasharray="{dash}"' if dash else "") + "/>"
+
+
+# stage1-012: energy-weighted AUC of the spread between repeats, times 100. Measured.
+CHORUS = [("12 songs", 66.7), ("6 later songs", 70.0), ("12 songs", 62.7), ("5 later songs", 60.6)]
+
+
+def story_13():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program takes the voice out of songs.", "One old hint: music repeats itself."]))
+    a(robot(100, 304, "ok") + bubble(150, 122, ["Again? Music!"], (112, 172)))
+    for i in range(6):
+        a(box(196 + i * 43, 214, 36, 36, (BLUE, GOLD)[i % 2], 4) + text(214 + i * 43, 239, "AB"[i % 2], 18, bold=True))
+    a(text(322, 280, "the same again and again", 15))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["But the singer comes back as well. In every", "chorus: the same words, the same tune."]))
+    for i in range(3):
+        a(singer(672 + i * 104, 274, "ok", 30) + text(672 + i * 104, 304, f"chorus {i + 1}", 14) + text(672 + i * 104, 194, "la la la", 15, bold=True))
+    a(robot(556, 304, "oh") + bubble(618, 122, ["Again? Music!"], (570, 172)))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["Our idea: a machine repeats exactly. But", "nobody sings a line twice in the same way."]))
+    a(text(28, 440, "a machine, three times", 15, anchor="start", bold=True) + shape("M40 510h50v-34h50v52h50v-34h50v34h50v-52h50v34h50v16h42", w=7, color=BLUE))
+    a(text(28, 564, "a singer, three times", 15, anchor="start", bold=True) + hum(40, 612, 392, 0) + hum(40, 612, 392, 1.6, "14 9", GOLD) + hum(40, 612, 392, 3.4, "3 9", INK, 4) + text(436, 440, "(a sketch)", 13, anchor="end"))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["So we built a meter for the difference. On a", "small loop of our own, it worked."]))
+    a(meter(590, 640, "ok", 1.3, True) + bubble(610, 448, ["I can see it!"], (592, 508)))
+    a(box(706, 440, 228, 88, WHITE, 6) + text(820, 470, "repeats exactly", 16) + text(820, 506, "difference 0.0", 18, bold=True))
+    a(box(706, 544, 228, 88, WHITE, 6) + text(820, 574, "moves a little each time", 16) + text(820, 610, "difference 2.7", 18, bold=True))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["Then came songs, and a quiz: one bit of voice, one bit of music. Which is the voice?", "A coin is right 50 times in 100. We needed 75."]))
+    y0, k = 962, 6.4
+    a(shape(f"M40 {y0}H660", w=5) + text(46, y0 - 10, "coin: 50", 15, anchor="start", bold=True))
+    a(f'<path d="M40 {y0 - 25 * k:.1f}H660" stroke="{INK}" stroke-width="4" stroke-dasharray="12 8" fill="none"/>' + text(46, y0 - 25 * k - 10, "needed: 75", 15, anchor="start", bold=True))
+    for i, (t, v) in enumerate(CHORUS):
+        x = 190 + i * 112 + (i // 2) * 50
+        a(box(x - 38, round(y0 - (v - 50) * k, 1), 76, round((v - 50) * k, 1), BLUE if i < 2 else GOLD, 0) + text(x, round(y0 - (v - 50) * k - 9, 1), f"{v:.0f}", 18, bold=True) + text(x, y0 + 20, t, 13))
+    a(text(246, y0 + 46, "a live voice", 16, bold=True) + text(520, y0 + 46, "the songs' own voices", 16, bold=True))
+    a(meter(800, 1006, "sad", 1.3, True) + bubble(800, 804, ["It leans the right way.", "But it is only a little", "better than a coin."], (800, 874)))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? The music was not as exact as we had hoped. With the songs' own voices, in 37", "of 100 pairs the music varied more than the voice."]))
+    a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "What we had hoped", 17, bold=True) + hill(106, 1310, 130, 110, BLUE) + hill(242, 1310, 130, 110, RED, "9 6") + shape("M44 1310H302", w=3) + text(106, 1336, "music", 15) + text(242, 1336, "voice", 15) + text(173, 1366, "difference between repeats", 14))
+    a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "What we got", 17, bold=True) + hill(473, 1310, 190, 100, BLUE) + hill(485, 1310, 190, 100, RED, "9 6") + shape("M350 1310H608", w=3) + text(479, 1336, "music and voice", 15) + text(479, 1366, "(both are sketches)", 14))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "One song: 36 of 100", 17, bold=True) + "".join(singer(706 + i * 76, 1262, "ok", 24) for i in range(3))
+      + lines(786, 1292, ["Worse than a coin. Here the voice", "varied less than the music.", "Was its chorus almost a copy?", "We suspect it. We did not check."], 14, 23))
+    a(closing(1412, 7))
+    return W, 1708, "The Chorus That Came Back", (
+        "Seven panels. 1: a program that takes the voice out of songs uses an old hint: music repeats itself. 2: but the singer comes back in every chorus with the same words and the same tune, and is taken for music. "
+        "3: a sketch of the idea: a machine repeats exactly, while a singer never sings a line twice in quite the same way. 4: a meter for the difference works on a small loop made by us: 0.0 for exact repeats, 2.7 for a tone that moves each time. "
+        "5: a chart with real measurements. How often does the meter tell a bit of voice from a bit of music, in 100 pairs? A coin gets 50, needed were 75. With a live voice 67 and 70, with the songs' own voices 63 and 61. "
+        "6: the music was not as exact as we had hoped: with the songs' own voices the music varied more than the voice in 37 of 100 pairs. Two sketches show two hills far apart, as hoped, and two hills that lie almost on top of each other, as we got them. In one song the meter was right in only 36 of 100 pairs, worse than a coin, because the voice varied less than the music; perhaps its chorus was almost a copy, but this was not checked. "
+        "7: the sheep carries a bag marked failed out of the laboratory."), o
+
+
+# v02-holdout: pieces with an alarm and no known wave, old and new version. Measured; the split comes from holdout_comparison.csv.
+ALARMS = [("all 11 recordings", "4,277 pieces", 69, 110), ("Hanford, half an hour", "422 pieces", 26, 65), ("the ten others", "3,855 pieces", 43, 45)]
+
+
+def story_14():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program listens for unusual signals. We", "made a new version: it listens in three ways."]))
+    a(ear(120, 278, "ok", 1.0) + text(120, 306, "old", 17, bold=True) + ear(330, 278, "ok", 1.0, horns=3) + text(330, 306, "new", 17, bold=True))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["Four real waves from space had waited in a", "closed box. It may be opened only once."]))
+    a(box(614, 160, 214, 134, "#c99f6a", 4) + shape("M614 196H828", w=4) + stamp(721, 236, "OPEN ONCE", angle=-4, size=22) + text(721, 282, "4 waves", 16, bold=True))
+    a(box(700, 176, 42, 36, GOLD, 5) + shape("M708 176V162a13 13 0 0 1 26 0V176", w=5) + ear(894, 294, "ok", .6, horns=3) + ear(544, 294, "ok", .6))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["First, recordings that we knew. No known", "wave in them, and both were equally calm."]))
+    for x, h, t, n in ((124, 1, "old", 36), (346, 3, "new", 37)):
+        a(ear(x, 566, "ok", .88, horns=h) + text(x, 594, t, 17, bold=True) + text(x, 624, f"{n} alarms", 17, bold=True) + text(x, 648, "in 6,412 pieces", 15))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["Then we opened the box. The old one found", "one wave of four. The new one found two!"]))
+    for r, (t, hit) in enumerate((("old", (1,)), ("new", (1, 3)))):
+        y = 478 + r * 104
+        a(text(522, y + 7, t, 18, bold=True))
+        for i in range(4):
+            x = 582 + i * 64
+            a(box(x - 27, y - 34, 54, 68, WHITE, 6) + (shape(f"M{x - 16} {y + 2}l11 13l21 -30", w=7, color=TEAL) if i in hit else shape(f"M{x - 12} {y}h24", w=5, color=GREY)))
+    a(ear(878, 640, "ok", .75, horns=3) + bubble(880, 458, ["Twice as", "many!"], (878, 510)))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["But how often did they cry out when no known wave was there? The new one did it more", "often. And nearly all of the difference came from one place, in one half hour."]))
+    y0, k = 968, 1.3
+    a(shape(f"M40 {y0}H640", w=5) + text(40, 780, "pieces with an alarm", 15, anchor="start", bold=True))
+    for i, (t, u, p, q) in enumerate(ALARMS):
+        x = 132 + i * 206
+        for dx, v, c, s in ((-36, p, GREY, "old"), (36, q, TEAL, "new")):
+            a(box(x + dx - 30, round(y0 - v * k, 1), 60, round(v * k, 1), c, 0) + text(x + dx, round(y0 - v * k - 8, 1), str(v), 17, bold=True) + text(x + dx, y0 + 18, s, 14))
+        a(text(x, y0 + 38, t, 14, bold=True) + text(x, y0 + 56, u, 13))
+    a(ear(792, 1014, "oh", 1.0, horns=3) + bubble(792, 798, ["Alarm! Alarm!", "Alarm! Alarm!"], (792, 842), 17))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? The bar for an alarm was learned from earlier noise. Then the noise changed. What", "changed it, we do not know. And one more wave of four is only one wave."]))
+    a(box(28, 1130, 300, 250, WHITE, 8) + text(178, 1160, "The old bar, a new noise", 17, bold=True) + wave(46, 1262, 130, 26, GREY, 5, 18) + wave(182, 1262, 130, 66, GREY, 2, 18))
+    a(shape("M44 1226H314", w=6, color=TEAL) + f'<path d="M178 1186V1330" stroke="{INK}" stroke-width="3" stroke-dasharray="7 6"/>' + text(108, 1216, "the bar", 14, bold=True) + text(108, 1348, "learned here", 14) + text(246, 1348, "used here", 14) + text(178, 1370, "(a sketch)", 13))
+    a(box(344, 1130, 280, 250, WHITE, 8) + text(484, 1160, "Loud is not watchful", 17, bold=True) + ear(422, 1366, "oh", .8, horns=3) + lines(556, 1208, ["In that half", "hour: 65", "alarms. But", "the wave of", "that hour it", "did not find", "there."], 15, 23))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "Our rule from before", 17, bold=True) + lines(786, 1192, ["At most 1.5 alarms", "in 100 pieces of noise"], 15, 21) + text(660, 1252, "new", 16, anchor="start", bold=True) + text(912, 1252, "2.6", 18, anchor="end", bold=True)
+      + text(660, 1280, "old", 16, anchor="start", bold=True) + text(912, 1280, "1.6", 18, anchor="end", bold=True) + shape("M660 1260H912M660 1288H912", w=1.5, color=GREY) + stamp(786, 1324, "NOT PASSED", size=18, angle=-4) + text(786, 1368, "It did not replace the old one.", 14))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "Two of Four", (
+        "Seven panels. 1: a small listener with a horn listens for unusual signals; its new version has three horns and listens in three ways. 2: four real waves from space have waited in a closed box that may be opened only once. "
+        "3: on known recordings without a known wave both are equally calm: 36 and 37 alarms in 6,412 pieces. 4: then the box is opened. The old one finds one wave of four, the new one two. "
+        "5: a chart with real measurements: pieces with an alarm where no known wave was. All recordings: old 69, new 110 of 4,277. The Hanford detector in one half hour: 26 and 65 of 422. The ten other recordings: 43 and 45 of 3,855. "
+        "6: the bar for an alarm was learned from earlier noise, and then the noise changed; what changed it is not known. In that half hour the new version raised 65 alarms and did not find the wave of that hour there. A rule from before allowed 1.5 alarms in 100 pieces of noise; the new one had 2.6, the old one 1.6. The new version did not replace the old one. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
 def next_story():
-    """To be continued: the thing for story 13, still half in the dark."""
+    """To be continued: the thing for story 15, still half in the dark."""
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
          shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    for k in range(3):  # the same singers again and again
-        o.append(singer(388 + k * 84, 266, "ok", 30))
-    o += [text(480, 176, "la la la", 20, bold=True), text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 13", 20, color=WHITE),
-          lines(828, 70, ["Music repeats.", "A voice does not.", "", "Then came", "the chorus."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Chorus That Came Back", "Three singers in a row, all alike, sing the same words. Music repeats, a voice does not. Then came the chorus.", o
+    # a synthesizer under a sheet, with a microphone
+    o += [box(404, 214, 152, 30, INK, 4), "".join(box(410 + i * 18, 220, 17, 22, WHITE, 1, 2) for i in range(8)), shape("M424 244V266M536 244V266", w=6),
+          shape("M392 226Q396 118 480 112Q564 118 568 226l-22 -12l-22 14l-22 -14l-22 14l-22 -14l-22 14l-22 -14Z", WHITE), face(480, 158, "ok", 15), dot(584, 176, 11, GREY, 3), shape("M582 188L570 216", w=5),
+          text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 15", 20, color=WHITE), lines(828, 70, ["It hissed", "like a singer.", "", "It was not", "a singer."], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Noise Costume", "A synthesizer hides under a white sheet and holds a microphone. It hissed like a singer. It was not a singer.", o
 
 
 def hero():
@@ -1014,9 +1133,11 @@ def cut(story, y, h):
 
 
 STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08, "09_seat": story_09, "10_witness": story_10, "11_sieves": story_11, "12_note": story_12,
+           "13_chorus": story_13, "14_two": story_14,
            "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
            "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708),
-           "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708), "../art/peek_11": cut(story_11, 328, 708), "../art/peek_12": cut(story_12, 328, 708)}
+           "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708), "../art/peek_11": cut(story_11, 328, 708), "../art/peek_12": cut(story_12, 328, 708),
+           "../art/peek_13": cut(story_13, 328, 708), "../art/peek_14": cut(story_14, 328, 708)}
 
 
 def render(story):

@@ -16,11 +16,15 @@ Weighted AUC 0.627 on the deciding set; the gate was 0.75.
 
 ## What it taught us
 
-In generated songs the choruses often repeat almost exactly, so a repetition cue cannot tell them from the music.
+Voice and music differ in this respect, but far too little to separate them. In one song the voice repeated more exactly than the music.
 
 ## What stays open
 
 Closed as a mask; the direction was right on 34 of 35 mixes, only too weak.
+
+## In the comic
+
+[Story 13](../../comic/stories/13_chorus.md): the comic and the full explanation.
 
 ## Evidence
 

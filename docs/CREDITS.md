@@ -4,11 +4,11 @@ The license of this repository does not cover the data named here.
 
 ## Gravitational-wave data
 
-Used by Blind Signal Discovery, for example in [story 8](../comic/stories/08_wave.md). Source: [Gravitational Wave Open Science Center](https://gwosc.org/), license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original recordings are not stored here.
+Used by Blind Signal Discovery, for example in [story 8](../comic/stories/08_wave.md) and [story 14](../comic/stories/14_two.md). Source: [Gravitational Wave Open Science Center](https://gwosc.org/), license [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original recordings are not stored here.
 
 **What we changed:** we scaled, filtered (30 to 380 Hz) and resampled (4096 to 1024 Hz) the recordings and cut them into pieces of four seconds. The scores, tables and drawings are our own analysis. The collaborations have not checked or approved it.
 
-**Please cite for the data:** R. Abbott et al. (LIGO Scientific Collaboration and Virgo Collaboration), "Open data from the first and second observing runs of Advanced LIGO and Advanced Virgo", SoftwareX 13 (2021) 100658. Release of the event: [GW170814](https://gwosc.org/events/GW170814/).
+**Please cite for the data:** R. Abbott et al. (LIGO Scientific Collaboration and Virgo Collaboration), "Open data from the first and second observing runs of Advanced LIGO and Advanced Virgo", SoftwareX 13 (2021) 100658. Releases of the events: [GW170814](https://gwosc.org/events/GW170814/) in story 8, and [GW170729](https://gwosc.org/events/GW170729/), [GW170809](https://gwosc.org/events/GW170809/), [GW170818](https://gwosc.org/events/GW170818/) and [GW170823](https://gwosc.org/events/GW170823/) in story 14.
 
 **Acknowledgment, in the words requested by the center:**
 

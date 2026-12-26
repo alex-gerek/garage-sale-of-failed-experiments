@@ -22,6 +22,10 @@ Finding one more event while raising more alarms does not prove a better detecto
 
 Produced by code from before the audit; the numbers have not been recomputed (see the erratum in the evidence folder).
 
+## In the comic
+
+[Story 14](../../comic/stories/14_two.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

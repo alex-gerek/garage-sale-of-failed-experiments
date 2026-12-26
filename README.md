@@ -85,13 +85,25 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>Our meter found the worst fault in the song. It lay one hertz from a high C.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/13_chorus.md">13. The Chorus That Came Back</a></b></p>
+<a href="comic/stories/13_chorus.md"><img src="comic/art/peek_13.svg" width="420" alt="Panels from story 13: a meter for small differences between repeats is only a little better than a coin"></a>
+<p>If it repeats, it is the music. Somebody should have told the singers.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/14_two.md">14. Two of Four</a></b></p>
+<a href="comic/stories/14_two.md"><img src="comic/art/peek_14.svg" width="420" alt="Panels from story 14: the new version finds twice as many waves and raises many more alarms"></a>
+<p>The new version found twice as many waves. Then we counted how often it had cried out for nothing we knew.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: three singers in a row in a dark garage, all alike, sing the same words.](comic/art/next.svg)
+![Next: a synthesizer hides under a white sheet in a dark garage and holds a microphone.](comic/art/next.svg)
 
-If it repeats, it is the music. Somebody should have told the singers.
+A little noise is a very good costume.
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

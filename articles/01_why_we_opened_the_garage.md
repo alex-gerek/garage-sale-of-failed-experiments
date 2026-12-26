@@ -24,7 +24,7 @@ And most failures are smaller than they feel. One version of an idea failed, on 
 
 Because nobody reads a list of 119 failures. A picture shows the idea in a minute. Whoever wants more finds the method, the numbers and the limits below it, with a list of things to use in their own work.
 
-Twelve stories are ready. A chorus is waiting for its turn, again and again.
+Fourteen stories are ready. The next one is still getting into its costume.
 
 One box in the garage is not for sale. Please do not ask the sheep.
 

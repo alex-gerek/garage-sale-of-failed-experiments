@@ -16,11 +16,15 @@ The validity check failed: a dark tone under noise 30 dB quieter already read as
 
 ## What it taught us
 
-Any quiet broadband noise makes a synth look like a voice to this measure.
+Quiet broadband noise can make a synth look like a voice to this measure.
 
 ## What stays open
 
 Only tracked partials would avoid the noise floor; not planned.
+
+## In the comic
+
+[Story 15](../../comic/stories/15_costume.md): the comic and the full explanation.
 
 ## Evidence
 

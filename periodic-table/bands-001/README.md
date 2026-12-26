@@ -22,6 +22,10 @@ The method had learned the habits of the test generator, not the beat.
 
 Narrowed to these features, two classifiers and one generator.
 
+## In the comic
+
+[Story 16](../../comic/stories/16_beat.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

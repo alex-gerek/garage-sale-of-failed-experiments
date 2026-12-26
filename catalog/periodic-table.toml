@@ -2,6 +2,7 @@
 
 [[experiment]]
 id = "pulse-003"
+comic = 16
 title = "Second candidate for the beat rule"
 theme = "Finding the beat"
 verdict = "faded"
@@ -14,6 +15,7 @@ evidence = ["2026-11-12_beat_level"]
 
 [[experiment]]
 id = "bands-001"
+comic = 16
 title = "Beat or half-beat from frequency bands"
 theme = "Finding the beat"
 verdict = "faded"

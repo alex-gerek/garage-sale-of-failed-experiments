@@ -22,6 +22,10 @@ Some information is there, but a classifier that counts every cell equally is th
 
 Other ways of using the same information were not tested.
 
+## In the comic
+
+[Story 15](../../comic/stories/15_costume.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

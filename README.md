@@ -97,13 +97,25 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>The new version found twice as many waves. Then we counted how often it had cried out for nothing we knew.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/15_costume.md">15. The Noise Costume</a></b></p>
+<a href="comic/stories/15_costume.md"><img src="comic/art/peek_15.svg" width="420" alt="Panels from story 15: with a little quiet noise, a synthesizer reads like a singer"></a>
+<p>A little noise is a very good costume.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/16_beat.md">16. The Better Beat</a></b></p>
+<a href="comic/stories/16_beat.md"><img src="comic/art/peek_16.svg" width="420" alt="Panels from story 16: the gain of a new beat finder disappears when two habits of our own test drummer are taken out"></a>
+<p>Our program understood the drummer perfectly. We had built the drummer.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: a synthesizer hides under a white sheet in a dark garage and holds a microphone.](comic/art/next.svg)
+![Next: three backing singers with numbers stand in a line under a bright lamp.](comic/art/next.svg)
 
-A little noise is a very good costume.
+Somebody left a voice in the music. The backing singers were standing nearby.
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

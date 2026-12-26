@@ -24,7 +24,9 @@ Each story is one page: first the comic, then the full explanation.
 | 12 | [Fault or C7?](stories/12_note.md) | The meter could not tell a note from a fault |
 | 13 | [The Chorus That Came Back](stories/13_chorus.md) | Voice and music differed too little in how they repeat |
 | 14 | [Two of Four](stories/14_two.md) | More finds, and many more alarms |
-| 15 | The Noise Costume | *To be continued* |
+| 15 | [The Noise Costume](stories/15_costume.md) | Quiet noise made a synthesizer read like a voice |
+| 16 | [The Better Beat](stories/16_beat.md) | The gain came from the habits of our own test drummer |
+| 17 | The Wrong Suspects | *To be continued* |
 
 Many more stand in the garage behind it. The rest of this page says how the comic is made.
 

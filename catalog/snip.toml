@@ -135,19 +135,21 @@ closed = true
 
 [[experiment]]
 id = "stage1-005"
+comic = 15
 title = "Brightness slope as a voice cue"
 theme = "Hand-made cues for the voice"
 verdict = "no"
 status = "closed"
 tried = "Use the high-frequency slope of the first voice estimate to decide which middle-band sound belongs to the voice."
 result = "The validity check failed: a dark tone under noise 30 dB quieter already read as voice-like. An exploratory check gave AUC 0.47, no better than chance."
-lesson = "Any quiet broadband noise makes a synth look like a voice to this measure."
+lesson = "Quiet broadband noise can make a synth look like a voice to this measure."
 open = "Only tracked partials would avoid the noise floor; not planned."
 date = "2026-11-29"
 closed = true
 
 [[experiment]]
 id = "stage1-006"
+comic = 15
 title = "Consonants and breath against drums"
 theme = "Hand-made cues for the voice"
 verdict = "no"

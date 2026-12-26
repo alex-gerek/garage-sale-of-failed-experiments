@@ -1105,15 +1105,137 @@ def story_14():
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 
+def synth(x, y, mood="ok", k=1.0, costume=False):
+    """A small synthesizer; with a costume it wears a sheet and holds a microphone. (x, y) is the point between its feet."""
+    if costume:
+        out = shape("M-34 -10V0h-9M34 -10V0h9", w=4) + box(-52, -44, 104, 36, BLUE, 5) + box(-46, -28, 92, 17, WHITE, 2, 2.5) + shape("M-31 -28V-11M-16 -28V-11M-1 -28V-11M14 -28V-11M29 -28V-11", w=2)
+        out += shape("M-60 -34Q-54 -122 0 -128Q54 -122 60 -34l-20 -9l-20 11l-20 -11l-20 11l-20 -11Z", WHITE, 3.5) + face(0, -86, mood)
+        out += shape("M54 -40l14 -16", w=5) + dot(72, -62, 10, GREY, 3)
+    else:
+        out = shape("M-34 -20V0h-9M34 -20V0h9", w=4) + box(-52, -84, 104, 66, BLUE, 6) + face(0, -66, mood) + box(-46, -38, 92, 18, WHITE, 2, 2.5) + shape("M-31 -38V-20M-16 -38V-20M-1 -38V-20M14 -38V-20M29 -38V-20", w=2)
+    return f'<g transform="translate({x} {y}) scale({k})">{out}</g>'
+
+
+def hat(x, y, k=1.0, mood="ok"):
+    """A hi-hat with a face. (x, y) is the middle of its foot."""
+    return (f'<g transform="translate({x} {y}) scale({k})">' + shape("M0 -96V0M0 -20L-22 0M0 -20L22 0", w=4) + shape("M-46 -78Q0 -66 46 -78Q0 -58 -46 -78Z", GOLD)
+            + shape("M-46 -84Q0 -104 46 -84Q0 -74 -46 -84Z", GOLD) + dot(0, -46, 21, WHITE, 3) + face(0, -50, mood, 8) + "</g>")
+
+
+# stage1-005: true and measured slope of four tones, dB per octave. Measured.
+COSTUME = [("like a voice", 4, "4.0"), ("the same, with quiet noise", 4, "4.0"), ("like a synth", 13, "12.8"), ("the same, with quiet noise", 13, "3.9")]
+
+
+def story_15():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program takes the voice out of songs.", "But voice and synth share the same notes."]))
+    a(singer(92, 292, "ok", 34) + synth(230, 292, "ok", 1.05) + text(92, 194, "laaa", 17, bold=True) + text(230, 194, "laaa", 17, bold=True))
+    a(robot(392, 304, "oh") + bubble(372, 120, ["Who was that?"], (392, 172)))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["Our idea: listen higher up. A voice hisses", "and breathes. A synth gets dark there."]))
+    a(shape("M520 278V96M520 278H820", w=3) + text(670, 304, "higher sounds", 14) + text(528, 92, "loud", 14, anchor="start"))
+    a(shape("M524 122L812 168", w=6, color=RED) + f'<path d="M524 122L734 272" stroke="{BLUE}" stroke-width="6" stroke-dasharray="14 9" fill="none"/>')
+    a(text(696, 128, "voice", 16, anchor="start", bold=True) + text(590, 238, "synth", 16, anchor="end", bold=True) + singer(866, 184, "ok", 24) + synth(872, 284, "sad", .7) + text(812, 90, "(a sketch)", 13))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["Before the first song, we tested the meter", "on four tones of our own."]))
+    a(text(302, 432, "true", 15, bold=True) + text(388, 432, "meter says", 15, bold=True) + text(28, 432, "loss per octave, in dB", 14, anchor="start"))
+    for i, (t, u, v) in enumerate(COSTUME):
+        y = 472 + i * 40
+        a(text(28, y, t, 15, anchor="start", bold=i == 3) + text(302, y, str(u), 18) + text(388, y, v, 18, bold=True) + shape(f"M28 {y + 13}H444", w=1.5, color=GREY))
+    a(f'<ellipse cx="388" cy="586" rx="38" ry="19" fill="none" stroke="{RED}" stroke-width="4"/>' + stamp(236, 640, "NOT PASSED", size=19, angle=-3))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["A little quiet noise was enough. And the", "synth looked just like a singer."]))
+    a(synth(622, 646, "ok", 1.35, True) + meter(842, 646, "ok", 1.25) + bubble(826, 454, ["Good evening,", "dear singer!"], (842, 512)) + text(596, 446, "sss...", 20, bold=True))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["Why? The dark tone soon sinks below the noise. From there on, the meter measures the noise,", "not the tone. And noise does not get darker."]))
+    a(shape("M44 992V764M44 992H560", w=3) + text(302, 1016, "higher sounds", 14) + text(52, 762, "loud", 14, anchor="start") + text(560, 762, "(a sketch)", 13, anchor="end"))
+    a(f'<rect x="46" y="914" width="512" height="76" fill="{GREY}" fill-opacity=".45"/>' + shape("M46 914" + "".join(f"L{46 + i * 16} {914 + (6 if i % 2 else -5)}" for i in range(1, 33)), w=3) + text(420, 962, "quiet noise", 17, bold=True))
+    a(f'<path d="M60 782L256 988" stroke="{BLUE}" stroke-width="7" stroke-dasharray="14 9" fill="none"/>' + text(56, 890, "the tone", 15, anchor="start", bold=True))
+    a(shape("M60 836L556 904", w=5, color=RED) + text(558, 838, "the line that the meter draws", 15, anchor="end", bold=True))
+    a(box(588, 760, 344, 254, WHITE, 8) + text(760, 790, "And in songs? Voice or synth?", 17, bold=True) + shape("M612 960H908", w=4))
+    for x, v, t, c in ((676, 50, "a coin", GREY), (806, 47, "our meter", TEAL)):
+        a(box(x - 42, 960 - v * 2.4, 84, v * 2.4, c, 0) + text(x, round(960 - v * 2.4 - 9, 1), str(v), 19, bold=True) + text(x, 982, t, 15))
+    a(text(760, 1004, "right answers in 100", 14))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Second try: consonants against drums. An \u201cs\u201d is noise, and a cymbal is noise too.", "We used seven clues together."]))
+    a(box(28, 1130, 270, 250, WHITE, 8) + text(163, 1160, "Who is hissing?", 17, bold=True) + singer(92, 1354, "ok", 32) + hat(226, 1360, 1.05) + text(92, 1240, "sss", 20, bold=True) + text(226, 1220, "tss", 20, bold=True))
+    a(box(314, 1130, 300, 250, WHITE, 8) + text(464, 1160, "Better than a coin ...", 17, bold=True) + shape("M334 1338H594", w=4))
+    for x, v, t, c in ((382, 50, "a coin", GREY), (464, 70, "our clues", TEAL), (546, 80, "needed", WHITE)):
+        a(box(x - 32, 1338 - v * 1.7, 64, v * 1.7, c, 0) + text(x, round(1338 - v * 1.7 - 8, 1), str(v), 18, bold=True) + text(x, 1360, t, 14))
+    a(box(630, 1130, 302, 250, WHITE, 8) + text(781, 1160, "... and still worse scissors", 17, bold=True) + scissors(690, 1236, 24).replace("translate(690 1236)", "translate(690 1236) scale(1.5)")
+      + lines(836, 1206, ["In the high range,", "almost twice as", "much voice stayed", "in the music."], 15, 22) + lines(781, 1318, ["Our clues learned from every tiny", "piece alike. But in the end, a few", "loud ones decide. (Our reading.)"], 14, 22))
+    a(closing(1412, 7))
+    return W, 1708, "The Noise Costume", (
+        "Seven panels. 1: a program that takes the voice out of songs cannot tell a singer from a synthesizer, because they share the same notes. 2: a sketch of the idea: towards higher sounds the voice gets quieter slowly, because it hisses and breathes, and the synthesizer quickly. "
+        "3: a table with real measurements on four tones made by us. Like a voice: true loss 4 dB per octave, measured 4.0, with quiet noise also 4.0. Like a synthesizer: true loss 13, measured 12.8, but with quiet noise 3.9. Not passed. 4: the synthesizer wears a white sheet, holds a microphone and hisses; the meter greets it as a singer. "
+        "5: a sketch shows why: the dark tone soon sinks below the quiet noise, and from there on the meter measures the noise. Beside it a chart with real measurements: in songs the meter is right in 47 of 100, a coin in 50. "
+        "6: a second try with consonants against drums, because both are noise. Seven clues together are right in 70 of 100, a coin in 50, needed were 80. Used for the separation they left almost twice as much voice in the high range of the music. Our reading: the clues learned from every tiny piece alike, but a few loud ones decide in the end. "
+        "7: the sheep carries a bag marked failed out of the laboratory."), o
+
+
+# bands-001: wrong answers in 100, one curve and three curves added; the better of two methods each. Measured.
+HABITS = [("as first written", "", 6.6, 1.9), ("habit 1", "taken out", 4.9, 2.2), ("habits 1 and 2", "taken out", 4.5, 4.3)]
+
+
+def ticks(x, y, w, n, first=1):
+    """A row of hits; every first-th one is louder."""
+    return "".join(box(round(x + i * w / n, 1), y - (34 if i % first == 0 else 18), 9, 34 if i % first == 0 else 18, GOLD, 0, 2) for i in range(n)) + shape(f"M{x - 4} {y}H{x + w}", w=2.5)
+
+
+def story_16():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program taps along to music, but at", "times only half as fast, or twice as fast."]))
+    a(ear(116, 296, "ok", 1.15) + drum(400, 304, .55) + text(320, 122, "the beat", 15, bold=True) + text(320, 204, "the program", 15, bold=True))
+    a("".join(dot(222 + i * 28, 146, 8, INK) for i in range(8)) + "".join(dot(222 + i * 56, 226, 8, WHITE, 4) for i in range(4)))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["Our idea: do not listen to the whole kit at", "once. Listen to low, middle and high apart."]))
+    a(drum(572, 262, 1.15) + drum(722, 262, .8) + hat(868, 262, 1.1) + text(572, 296, "low", 17, bold=True) + text(722, 296, "middle", 17, bold=True) + text(868, 296, "high", 17, bold=True))
+    a(text(572, 122, "boom", 18, bold=True) + text(722, 122, "tak", 18, bold=True) + text(868, 122, "tss", 18, bold=True))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["To know the right answer, we built our own", "drummer. It played 1,920 little pieces."]))
+    a(robot(132, 640, "ok") + drum(262, 640, 1.0) + hat(380, 640, 1.15) + bubble(172, 446, ["Boom tss tak tss!"], (132, 504)))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["It worked! Wrong answers fell from about", "7 in 100 to about 2."]))
+    a(ear(596, 646, "ok", 1.05, horns=3) + bubble(812, 452, ["Low, middle, high:", "now I hear the beat!"], (694, 530)) + box(782, 540, 148, 92, WHITE, 6) + text(856, 570, "right answers", 15) + text(856, 610, "98 in 100", 20, bold=True))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["But who had taught our drummer? We had. And it had two habits. We took them out, one", "after the other. Then the gain was gone."]))
+    y0, k = 966, 24
+    a(text(40, 776, "wrong answers in 100 (fewer is better)", 15, anchor="start", bold=True) + shape(f"M40 {y0}H660", w=5))
+    for i, (t, u, p, q) in enumerate(HABITS):
+        x = 138 + i * 208
+        for dx, v, c in ((-36, p, GREY), (36, q, TEAL)):
+            a(box(x + dx - 32, round(y0 - v * k, 1), 64, round(v * k, 1), c, 0) + text(x + dx, round(y0 - v * k - 8, 1), f"{v}", 17, bold=True) + text(x + dx, y0 + 18, "whole" if dx < 0 else "apart", 13))
+        a(text(x, y0 + 38, t, 14, bold=True) + text(x, y0 + 55, u, 14, bold=True))
+    a(ear(744, 1010, "sad", .84, horns=3) + robot(882, 1010, "oh") + bubble(822, 800, ["Did I say too much?"], (882, 878)))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["The high drum had given the answer away, twice. And a second improvement of that day", "met the same fate."]))
+    a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "Habit 1", 17, bold=True) + ticks(66, 1238, 228, 12, 4) + "".join(text(71 + i * 76, 1260, "beat", 14, bold=True) for i in range(3)) + lines(173, 1302, ["On every beat, the high", "drum was a bit louder."], 15, 23))
+    a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "Habit 2", 17, bold=True) + ticks(394, 1206, 208, 4) + ticks(394, 1262, 208, 16) + text(346, 1202, "slow", 14, anchor="start") + text(346, 1258, "fast", 14, anchor="start")
+      + lines(479, 1294, ["The widest gaps came only with", "the slow beat, the narrowest only", "with the fast one. No need", "to look for the beat."], 14, 22))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "The other improvement", 17, bold=True) + text(850, 1190, "before", 13, bold=True) + text(902, 1190, "after", 13, bold=True) + text(656, 1218, "sounds we knew", 15, anchor="start") + text(656, 1238, "(520)", 13, anchor="start") + text(850, 1222, "505", 18, bold=True) + text(902, 1222, "510", 18, bold=True)
+      + shape("M656 1250H918M656 1304H918", w=1.5, color=GREY) + text(656, 1274, "new sounds", 15, anchor="start") + text(656, 1294, "(200)", 13, anchor="start") + text(850, 1278, "188", 18, bold=True) + text(902, 1278, "188", 18, bold=True) + lines(786, 1332, ["Five more right answers.", "On new sounds: none."], 15, 23))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Better Beat", (
+        "Seven panels. 1: a small listener taps along to a drum, but only on every second beat. 2: the idea: listen to the low, middle and high drums apart. 3: a robot drummer, built by us so that the right answer is known, plays 1,920 little pieces. "
+        "4: it works: wrong answers fall from about 7 in 100 to about 2, and the listener with three horns is proud. "
+        "5: a chart with real measurements, wrong answers in 100, listening to the whole and to the drums apart. As first written: 6.6 and 1.9. With habit 1 of our drummer taken out: 4.9 and 2.2. With both habits taken out: 4.5 and 4.3. The gain is gone. "
+        "6: the habits: the high drum was louder on every beat, and its widest gaps came only with the slow beat, its narrowest only with the fast one. Another improvement of that day gave 510 instead of 505 right answers on 520 sounds that we knew, and 188 against 188 on 200 new ones. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
 def next_story():
-    """To be continued: the thing for story 15, still half in the dark."""
+    """To be continued: the suspects of story 17 under the lamp."""
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
-         shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    # a synthesizer under a sheet, with a microphone
-    o += [box(404, 214, 152, 30, INK, 4), "".join(box(410 + i * 18, 220, 17, 22, WHITE, 1, 2) for i in range(8)), shape("M424 244V266M536 244V266", w=6),
-          shape("M392 226Q396 118 480 112Q564 118 568 226l-22 -12l-22 14l-22 -14l-22 14l-22 -14l-22 14l-22 -14Z", WHITE), face(480, 158, "ok", 15), dot(584, 176, 11, GREY, 3), shape("M582 188L570 216", w=5),
-          text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 15", 20, color=WHITE), lines(828, 70, ["It hissed", "like a singer.", "", "It was not", "a singer."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Noise Costume", "A synthesizer hides under a white sheet and holds a microphone. It hissed like a singer. It was not a singer.", o
+         shape("M480 4L230 294H730Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
+    # three backing singers in a line-up
+    o += [shape(f"M300 {y}H660", w=2, color=GREY) for y in (150, 190, 230)]
+    o += [singer(384 + i * 92, 266, "oh" if i == 1 else "sad", 30) + box(364 + i * 92, 248, 40, 24, WHITE, 2, 2.5) + text(384 + i * 92, 266, str(i + 1), 16, bold=True) for i in range(3)]
+    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 17", 20, color=WHITE), lines(828, 70, ["Somebody left", "a voice", "in the music.", "", "They were", "standing nearby."], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Wrong Suspects", "Three backing singers with numbers stand in a line under a bright lamp. Somebody left a voice in the music, and they were standing nearby.", o
 
 
 def hero():
@@ -1133,11 +1255,12 @@ def cut(story, y, h):
 
 
 STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08, "09_seat": story_09, "10_witness": story_10, "11_sieves": story_11, "12_note": story_12,
-           "13_chorus": story_13, "14_two": story_14,
+           "13_chorus": story_13, "14_two": story_14, "15_costume": story_15, "16_beat": story_16,
            "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
            "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708),
            "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708), "../art/peek_11": cut(story_11, 328, 708), "../art/peek_12": cut(story_12, 328, 708),
-           "../art/peek_13": cut(story_13, 328, 708), "../art/peek_14": cut(story_14, 328, 708)}
+           "../art/peek_13": cut(story_13, 328, 708), "../art/peek_14": cut(story_14, 328, 708),
+           "../art/peek_15": cut(story_15, 328, 708), "../art/peek_16": cut(story_16, 328, 708)}
 
 
 def render(story):

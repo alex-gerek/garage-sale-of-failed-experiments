@@ -22,6 +22,10 @@ Five extra hits on development signals became zero on independent ones.
 
 The known errors are kept as tests that are expected to fail.
 
+## In the comic
+
+[Story 16](../../comic/stories/16_beat.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

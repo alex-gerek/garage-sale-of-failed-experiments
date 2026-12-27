@@ -16,11 +16,15 @@ They did not: median retention was 0.31 for the lead and 0.26 for backing vocals
 
 ## What it taught us
 
-The leak was a voice problem in general, not a backing-vocal problem.
+In these songs, backing vocals were not kept more than the lead.
 
 ## What stays open
 
 What exactly was heard by ear was not established.
+
+## In the comic
+
+[Story 17](../../comic/stories/17_suspects.md): the comic and the full explanation.
 
 ## Evidence
 

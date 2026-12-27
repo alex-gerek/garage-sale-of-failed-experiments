@@ -106,7 +106,7 @@
 | Experiment | Verdict | What happened |
 |---|---|---|
 | [First resonance meter](pharmakon/resonance-v1/README.md)<br>`resonance-v1` | Did not work | Several of its strongest finds lay almost exactly on musical notes, such as C7 at 2093 Hz. In clean test songs the same kind of meter gave only false alarms. |
-| [Same loudness before the tape stage](pharmakon/tape-loudness-reference/README.md)<br>`tape-loudness-reference` | Did not work | The spread of distortion between tracks grew from 7.8 to about 11 dB. |
+| [Same loudness before the tape stage](pharmakon/tape-loudness-reference/README.md)<br>`tape-loudness-reference` | Did not work | The spread of distortion between tracks grew from 7.8 to about 11 dB. One track with very high peaks made the difference. |
 | [One phase shift for kick and bass](pharmakon/legacy-sub-sync/README.md)<br>`legacy-sub-sync` | Did not work | On 30 synthetic runs the sub level fell by 0.45 dB on average and by 1.17 dB at worst. |
 
 ### Track map
@@ -161,7 +161,7 @@
 | [Version 0.2 on four untouched events](blind-signal-discovery/v02-holdout/README.md)<br>`v02-holdout` | Helped, but not safely | Version 0.2 found 2 of 4 events against 1 of 4, but false alarms per window rose from 1.61 to 2.57 %. |
 | [Skip the time when the noise changes](blind-signal-discovery/v03-regime-gating/README.md)<br>`v03-regime-gating` | Helped, but not safely | It calmed noise storms, but detection of a steady 80-second tone fell from 100 to 30 %, and to 10 % in the other mode. |
 | [Relearn the background after a change](blind-signal-discovery/v03-adaptive-phase2/README.md)<br>`v03-adaptive-phase2` | Did not work | Three of six criteria failed: surviving false alarms 2.17 % against 1.5 %, chirps after recovery 80 % against 90 %, and 4.97 % against 2.0 % on real data. |
-| [The second adaptive design](blind-signal-discovery/v03-adaptive-phase2b/README.md)<br>`v03-adaptive-phase2b` | Did not work | Three of seven criteria failed. No clean chirp was recovered after the change, and a confirmed event was lost. |
+| [The second adaptive design](blind-signal-discovery/v03-adaptive-phase2b/README.md)<br>`v03-adaptive-phase2b` | Did not work | Three of seven criteria failed. No clean chirp was recovered after the change, and two of three known recordings were missed. |
 
 ### Learning the background safely
 

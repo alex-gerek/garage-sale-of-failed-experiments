@@ -22,6 +22,10 @@ An effect that is easy to picture can still be too rare to matter.
 
 The effect may exist in other material.
 
+## In the comic
+
+[Story 17](../../comic/stories/17_suspects.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

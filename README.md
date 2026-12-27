@@ -109,13 +109,37 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>Our program understood the drummer perfectly. We had built the drummer.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/17_suspects.md">17. The Wrong Suspects</a></b></p>
+<a href="comic/stories/17_suspects.md"><img src="comic/art/peek_17.svg" width="420" alt="Panels from story 17: backing singers in a line-up are free to go, and a guitar says that it only came in"></a>
+<p>Somebody left a voice in the music. The backing singers were standing nearby.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/18_start.md">18. The Fair Start</a></b></p>
+<a href="comic/stories/18_start.md"><img src="comic/art/peek_18.svg" width="420" alt="Panels from story 18: all songs are made equally loud, and the guitar falls far behind"></a>
+<p>We treated all songs exactly alike. The guitar has not forgiven us.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/19_rehearsal.md">19. The Quiet Rehearsal</a></b></p>
+<a href="comic/stories/19_rehearsal.md"><img src="comic/art/peek_19.svg" width="420" alt="Panels from story 19: a list of mistakes made without the singer does not fit when somebody sings"></a>
+<p>The rehearsal went well. Then the singer arrived.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/20_watchman.md">20. The Watchman Who Kept Learning</a></b></p>
+<a href="comic/stories/20_watchman.md"><img src="comic/art/peek_20.svg" width="420" alt="Panels from story 20: a watchman learns new noise by itself, and the next one trusts nothing"></a>
+<p>It was hired to keep things calm. So it closed the shop.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: three backing singers with numbers stand in a line under a bright lamp.](comic/art/next.svg)
+![Next: a small meter under a lamp looks at pure noise, and a heart floats between them.](comic/art/next.svg)
 
-Somebody left a voice in the music. The backing singers were standing nearby.
+A meter that was meant to love voices. Then it met the noise.
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

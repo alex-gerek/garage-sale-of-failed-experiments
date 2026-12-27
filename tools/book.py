@@ -1,6 +1,6 @@
-"""Builds the book: the first stories of the comic as a PDF and as an e-book (EPUB).
+"""Builds the books: ten stories of the comic each, as a PDF and as an e-book (EPUB).
 
-  python tools/book.py [folder]        default folder: local/book
+  python tools/book.py [volume] [folder]        default: volume 1, folder local/book
 
 Everything comes from comic/stories and docs, so a correction there also reaches the book.
 The PDF keeps the drawings as drawings. For the e-book each strip is cut into its panels, because the screens are small.
@@ -27,10 +27,14 @@ import comic_art as art  # noqa: E402
 import story_pages  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-STORIES = 10
-TITLE, VOLUME, SUB = "Garage Sale of Failed Experiments", "Volume One", "Ten ideas that did not work, and what they taught us"
-AUTHORS, CONSULTANT, DATE, DATE_TEXT = ("Alex Gerek", "Claude"), "Codex", "2026-12-25", "25 December 2026"
-NAME = "garage-sale-of-failed-experiments_volume-1"
+VOL = int(sys.argv.pop(1)) if len(sys.argv) > 1 and sys.argv[1] in ("1", "2") else 1
+STORIES = 10  # in one volume
+FIRST, LAST = (VOL - 1) * STORIES + 1, VOL * STORIES
+TITLE = "Garage Sale of Failed Experiments"
+VOLUME, SUB, DATE, DATE_TEXT = {1: ("Volume One", "Ten ideas that did not work, and what they taught us", "2026-12-25", "25 December 2026"),
+                                2: ("Volume Two", "Ten more ideas that did not work, and what they taught us", "2026-12-27", "27 December 2026")}[VOL]
+AUTHORS, CONSULTANT = ("Alex Gerek", "Claude"), "Codex"
+NAME = f"garage-sale-of-failed-experiments_volume-{VOL}"
 REPO = "https://github.com/alex-gerek/garage-sale-of-failed-experiments"
 PANELS = [(4, 4, 470, 316), (486, 4, 470, 316), (4, 332, 470, 336), (486, 332, 470, 336), (4, 680, 952, 352), (4, 1044, 952, 356), (4, 1412, 952, 292)]
 SCALE = 2
@@ -63,6 +67,13 @@ One version of an idea failed, with certain songs, on a certain day. That does n
 
 One box in the garage is not for sale. Please do not ask the sheep.
 """
+if VOL == 2:
+    for old, new in (("This book tells the first ten stories.", "The first ten stories are in Volume One. This book tells the next ten, 11 to 20."),
+                     ("You can start anywhere. Underlined words are links.", "You can start anywhere, and you do not need Volume One for it. Underlined words are links. A link to a story of the other volume opens its page on the web."),
+                     ("The stories, the glossary and the credits can be read without a connection. Only the original records are outside this book.", "The ten stories of this volume, the glossary and the credits can be read without a connection. The stories of Volume One, the original records and the projects are outside this book."),
+                     ("One box in the garage is not for sale.", "One box in the garage is still not for sale.")):
+        assert old in FOREWORD, old
+        FOREWORD = FOREWORD.replace(old, new)
 
 COLOPHON = f"""# About this book
 
@@ -119,10 +130,14 @@ def cover():
     place = lambda x, y, k, s: f'<g transform="translate({x} {y}) scale({k})">{s}</g>'
     o = [f'<rect width="{W}" height="{H}" fill="{a.PAPER}"/>', f'<rect width="{W}" height="370" fill="{a.TEAL}"/>', f'<rect y="370" width="{W}" height="74" fill="{a.GOLD}"/>',
          a.text(500, 168, "GARAGE SALE", 116, color=a.WHITE, bold=True), a.text(500, 256, "OF FAILED EXPERIMENTS", 58, color=a.WHITE, bold=True), a.text(500, 328, VOLUME, 38, color="#f3dfae"),
-         a.text(500, 418, SUB, 29, bold=True)]
-    o += [shelf(730), place(190, 730, 1.45, a.clue(0, 0, "stereo")), place(400, 730, 1.45, a.robot(0, 0)), place(585, 730, 1.25, a.compass(0, 0, 40)), place(795, 724, .95, a.iron(0, 0))]
-    o += [shelf(1010), place(180, 1010, 1.35, a.witness(0, 0, "ok", True)), place(390, 1010, 1.25, a.ear(0, 0)), place(610, 1010, .95, a.fork(0, 0)), place(820, 1010, 1.45, a.sheet(0, 0, "sad"))]
-    o += [a.shape("M40 1310H960", w=5), place(270, 1308, 1.5, a.sheep_in_box(0, 0)), place(600, 1308, 1.5, a.hunter(0, 0)), place(850, 1308, 1.1, a.brush(0, 0)), a.text(500, 1356, " & ".join(AUTHORS), 38, bold=True), a.text(500, 1395, f"Consultant: {CONSULTANT}", 27, bold=True)]
+         a.text(500, 418, SUB, 29 if VOL == 1 else 27, bold=True)]
+    if VOL == 1:
+        o += [shelf(730), place(190, 730, 1.45, a.clue(0, 0, "stereo")), place(400, 730, 1.45, a.robot(0, 0)), place(585, 730, 1.25, a.compass(0, 0, 40)), place(795, 724, .95, a.iron(0, 0))]
+        o += [shelf(1010), place(180, 1010, 1.35, a.witness(0, 0, "ok", True)), place(390, 1010, 1.25, a.ear(0, 0)), place(610, 1010, .95, a.fork(0, 0)), place(820, 1010, 1.45, a.sheet(0, 0, "sad"))]
+    else:
+        o += [shelf(730), place(175, 730, 1.5, a.sieve(0, 0)), place(385, 730, 1.7, a.meter(0, 0)), place(600, 730, 1.5, a.synth(0, 0, costume=True)), place(815, 730, 1.7, a.drum(0, 0)), shelf(1010)]
+        o += [place(180, 1010, 1.4, a.tape(0, 0)), place(385, 1010, 1.4, a.guitar(0, 0)), place(590, 1010, 1.65, a.watchman(0, 0)), place(815, 1010, 1.15, a.ear(0, 0, horns=3))]
+    o += [a.shape("M40 1310H960", w=5), place(270, 1308, 1.5, a.sheep_in_box(0, 0)), *([place(600, 1308, 1.5, a.hunter(0, 0)), place(850, 1308, 1.1, a.brush(0, 0))] if VOL == 1 else [place(590, 1308, 1.7, a.singer(0, 0)), place(830, 1308, 1.7, a.hat(0, 0))]), a.text(500, 1356, " & ".join(AUTHORS), 38, bold=True), a.text(500, 1395, f"Consultant: {CONSULTANT}", 27, bold=True)]
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-label="Cover: {TITLE}">' + "".join(o) + "</svg>")
 
 
@@ -147,12 +162,14 @@ def cast():
     fur += a.shape("M-80 -92L-122 -116", w=8) + a.dot(-140, -128, 24, a.WHITE, 6)
     put = lambda x, k, s: f'<g transform="translate({x} 348) scale({k})">{s}</g>'
     o += [put(150, 1.1, cap), put(455, 1.25, a.robot(0, 0, "oh")), put(790, 1.05, fur)]
-    o += [a.bubble(150, 110, ["Open it."], (150, 176)), a.bubble(430, 100, ["119 experiments.", "I counted twice."], (452, 178)), a.bubble(790, 62, ["GRRR. Page 7."], (790, 112))]
+    o += [a.bubble(150, 110, [SAY[0]], (150, 176)), a.bubble(430, 100, SAY[1], (452, 178)), a.bubble(790, 62, [SAY[2]], (790, 112))]
     o += [a.text(x, 382, t, 20, bold=True) for x, t in ((150, "ALEX"), (455, "CLAUDE"), (790, "CODEX"))]
     return ('<svg class="strip" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Verdana, Geneva, DejaVu Sans, sans-serif" role="img" aria-label="' + CAST_ALT + '">' + "".join(o) + "</svg>")
 
 
-CAST_ALT = "A captain with a big key says: open it. A worried robot says: 119 experiments, I counted twice. A big furry creature with a magnifying glass growls: page 7."
+SAY = {1: ("Open it.", ["119 experiments.", "I counted twice."], "GRRR. Page 7."), 2: ("Ten more.", ["Still 119.", "I counted again."], "GRRR. Page 12.")}[VOL]
+CAST_ALT = "A captain with a big key says: {}. A worried robot says: {}. A big furry creature with a magnifying glass growls: {}.".format(
+    *{1: ("open it", "119 experiments, I counted twice", "page 7"), 2: ("ten more", "still 119, I counted again", "page 12")}[VOL])
 
 
 def code(url):
@@ -208,8 +225,8 @@ def small(im):
 def load():
     """[(key, title, comic svg or None, panel texts, markdown, folder of the source)]"""
     parts = [("foreword", "Before you come in", None, None, FOREWORD, "docs"), ("cast", "Who is who", None, None, CAST, "docs")]
-    files = sorted((ROOT / "comic" / "stories").glob("*.md"))[:STORIES]
-    assert [p.name[:3] for p in files] == [f"{i:02}_" for i in range(1, STORIES + 1)], f"wrong stories: {[p.name for p in files]}"
+    files = sorted((ROOT / "comic" / "stories").glob("*.md"))[FIRST - 1:LAST]
+    assert [p.name[:3] for p in files] == [f"{i:02}_" for i in range(FIRST, LAST + 1)], f"wrong stories: {[p.name for p in files]}"
     for p in files:
         md, svg = p.read_text(encoding="utf-8"), p.with_suffix(".svg").read_text(encoding="utf-8")
         title = re.match(r"# (.+)", md)[1]
@@ -235,7 +252,7 @@ def links(html, folder, own):
             return m[0]
         path, _, frag = t.partition("#")
         full = posixpath.normpath(posixpath.join(folder, path))
-        if (s := re.fullmatch(r"comic/stories/(\d\d)_\w+\.md", full)) and int(s[1]) <= STORIES:
+        if (s := re.fullmatch(r"comic/stories/(\d\d)_\w+\.md", full)) and FIRST <= int(s[1]) <= LAST:
             return f'href="{own("s" + s[1])}"'
         if full in ("docs/GLOSSARY.md", "docs/CREDITS.md"):
             return f'href="{own(full[5:-3].lower())}"'
@@ -319,7 +336,7 @@ def epub(parts, out, exe, tmp):
     kind = lambda i: " ".join(["story"] * bool(parts[i][2]) + ["gap"] * (i > 0 and bool(parts[i][2]) != bool(parts[i - 1][2])))
     toc = "".join(f'<li class="{kind(i)}"><a href="{own(k)}">{t}</a></li>' for i, (k, t, *_) in enumerate(parts)).replace(' class=""', "")
     files["nav.xhtml"] = wrap("Contents", f'<nav epub:type="toc" id="toc"><h1>Contents</h1><ol class="toc">{toc}</ol></nav>').encode()
-    uid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, REPO + '/volume-1')}"
+    uid = f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, f'{REPO}/volume-{VOL}')}"
     files["toc.ncx"] = ('<?xml version="1.0" encoding="utf-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head>' f'<meta name="dtb:uid" content="{uid}"/></head><docTitle><text>{TITLE}</text></docTitle><navMap>'
                         + "".join(f'<navPoint id="n{i}" playOrder="{i}"><navLabel><text>{t}</text></navLabel><content src="{own(k)}"/></navPoint>' for i, (k, t, *_) in enumerate(parts, 1)) + "</navMap></ncx>").encode()
     kinds = {".css": "text/css", ".png": "image/png", ".xhtml": "application/xhtml+xml", ".ncx": "application/x-dtbncx+xml"}

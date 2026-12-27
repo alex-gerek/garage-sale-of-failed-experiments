@@ -16,12 +16,13 @@ evidence = []
 
 [[experiment]]
 id = "tape-loudness-reference"
+comic = 18
 title = "Same loudness before the tape stage"
 theme = "Mastering chain"
 verdict = "no"
 status = "rejected"
 tried = "Bring every track to the same loudness before saturation so that all are treated alike."
-result = "The spread of distortion between tracks grew from 7.8 to about 11 dB."
+result = "The spread of distortion between tracks grew from 7.8 to about 11 dB. One track with very high peaks made the difference."
 lesson = "Saturation reacts to peaks, not to average loudness."
 open = "Aligning a robust peak instead worked and was adopted."
 source = "NOTE:18"

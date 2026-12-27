@@ -12,7 +12,7 @@ Bring every track to the same loudness before saturation so that all are treated
 
 ## What happened
 
-The spread of distortion between tracks grew from 7.8 to about 11 dB.
+The spread of distortion between tracks grew from 7.8 to about 11 dB. One track with very high peaks made the difference.
 
 ## What it taught us
 
@@ -21,6 +21,10 @@ Saturation reacts to peaks, not to average loudness.
 ## What stays open
 
 Aligning a robust peak instead worked and was adopted.
+
+## In the comic
+
+[Story 18](../../comic/stories/18_start.md): the comic and the full explanation.
 
 ## Evidence
 

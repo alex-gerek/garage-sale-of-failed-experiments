@@ -26,7 +26,11 @@ Each story is one page: first the comic, then the full explanation.
 | 14 | [Two of Four](stories/14_two.md) | More finds, and many more alarms |
 | 15 | [The Noise Costume](stories/15_costume.md) | Quiet noise made a synthesizer read like a voice |
 | 16 | [The Better Beat](stories/16_beat.md) | The best score had gained from the habits of our own test drummer |
-| 17 | The Wrong Suspects | *To be continued* |
+| 17 | [The Wrong Suspects](stories/17_suspects.md) | Two causes that were easy to picture explained little of the leak |
+| 18 | [The Fair Start](stories/18_start.md) | Equal loudness made the songs less alike |
+| 19 | [The Quiet Rehearsal](stories/19_rehearsal.md) | Mistakes without a voice did not foretell mistakes with one |
+| 20 | [The Watchman Who Kept Learning](stories/20_watchman.md) | Three guards against changing noise, none good enough |
+| 21 | The Meter That Loved Noise | *To be continued* |
 
 Many more stand in the garage behind it. The rest of this page says how the comic is made.
 

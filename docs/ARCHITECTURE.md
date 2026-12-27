@@ -44,6 +44,6 @@ Naming another experiment by its id in any text links the two pages automaticall
 - **Snip is closed, and so is PHARMAKON PRO.** Snip has only its page here: no record, no code, no commit. The full copies are in the folder `local/`, which git ignores. They are used to check our numbers, and `tools/check.py` fails if closed names or files appear in the archive.
 - **The copies are complete, not links.** The archive must stay readable if a source project moves or is rewritten.
 - **Files over 1 MB are listed, not copied** (0.3 MB for Blind Signal Discovery, which is public at the fixed commit).
-- **The book is not stored here.** `book.py` makes a PDF and an EPUB of the first ten stories from the same files. The finished books belong to a release.
+- **The book is not stored here.** `book.py` makes a PDF and an EPUB of ten stories each (volume 1 or 2) from the same files. The finished books belong to a release.
 - **Verdict and status are separate.** The status belongs to the source project. The verdict is ours, so that four projects can be compared.
 - **No outside software for the archive.** The tools need only Python 3.11 or later and git. Only `book.py` needs more: Edge or Chrome, Pillow, pypdf and OpenCV. `catalogue.html` is one file and works without a connection.

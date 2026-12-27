@@ -22,6 +22,10 @@ What goes wrong without a voice does not reliably tell what goes wrong with one.
 
 Other uses of the voice-free stretches.
 
+## In the comic
+
+[Story 19](../../comic/stories/19_rehearsal.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

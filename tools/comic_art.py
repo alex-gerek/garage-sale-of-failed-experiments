@@ -1228,15 +1228,234 @@ def story_16():
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 
+def stats(x, y, w, h, title, rows):
+    """A white box with a title; rows are drawn by the caller."""
+    return box(x, y, w, h, WHITE, 8) + text(x + w / 2, y + 30, title, 17, bold=True) + rows
+
+
+def guitar(x, y, mood="ok", k=1.0):
+    """(x, y) is the middle of its foot."""
+    out = box(-5, -138, 10, 62, "#7a5638", 2) + box(-10, -152, 20, 18, "#7a5638", 3) + shape("M0 -88C-30 -88 -30 -62 -24 -56C-44 -48 -46 0 0 0C46 0 44 -48 24 -56C30 -62 30 -88 0 -88Z", GOLD, 3.5)
+    return f'<g transform="translate({x} {y}) scale({k})">' + out + face(0, -38, mood) + "</g>"
+
+
+def suspects(x, y, w, n, mood="sad"):
+    """Backing singers in a line-up. (x, y) is the left end of the floor."""
+    out = "".join(shape(f"M{x} {y - d}H{x + w}", w=2, color=GREY) for d in (40, 70, 100))
+    for i in range(n):
+        cx = x + w * (i + .5) / n - 6
+        out += singer(cx, y, mood, 28) + box(cx - 18, y - 20, 36, 22, WHITE, 2, 2.5) + text(cx, y - 4, str(i + 1), 15, bold=True)
+    return out
+
+
+def story_17():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["The program took the voice out of a song.", "But a quiet voice was still in the music."]))
+    a(robot(96, 304, "oh") + bubble(120, 124, ["That was not me!"], (100, 170)) + box(206, 196, 150, 84, BLUE, 8) + text(281, 226, "the music", 17, bold=True) + text(281, 260, "la la la", 15) + ear(400, 300, "oh", .72))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["Our first suspects: the backing singers.", "They are quiet, and they stand at the sides."]))
+    a(suspects(506, 290, 430, 3))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["So we measured in 18 songs how much of", "each voice had stayed in the music."]))
+    a(shape("M54 604H424", w=5) + text(239, 432, "share that stayed (middle value)", 15, bold=True))
+    for x, v, t, c in ((154, .31, "lead singer", RED), (324, .26, "backing singers", GOLD)):
+        a(box(x - 50, 604 - v * 440, 100, v * 440, c, 0) + text(x, round(604 - v * 440 - 9), f"{v}", 19, bold=True) + text(x, 630, t, 16))
+    a(text(239, 656, "0 = nothing left, 1 = all of it", 13))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["No difference to speak of. Most of what", "was left came from the lead singer."]))
+    a(suspects(500, 646, 250, 3, "ok") + stamp(624, 466, "FREE TO GO", TEAL, -5, 23) + singer(850, 646, "oh", 44) + bubble(842, 484, ["Me?"], (846, 536), 18))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["The second suspect: a guitar that comes in while a voice holds a note. We compared with", "moments when nothing comes in. Nine groups of songs, and no agreement."]))
+    a(text(340, 786, "After the entry, the voice lost ...", 17, bold=True))
+    for x, n, t, u, d, c in ((40, 2, "clearly", "more", 1, RED), (180, 1, "more, but", "not counted*", 1, GREY), (322, 2, "a little", "more", 0, GREY), (464, 4, "less", "", -1, TEAL)):
+        w = 128 if n < 4 else 176
+        a(box(x, 806, w, 172, WHITE, 8) + text(x + w / 2, 926, t, 15, bold=True) + text(x + w / 2, 946, u, 15, bold=True) + text(x + w / 2, 968, f"{n} group{'s' * (n > 1)}", 14))
+        for i in range(n):
+            cx = x + w / 2 + (i - (n - 1) / 2) * 38
+            a(shape(f"M{cx} 834V894" + (f"M{cx - 12} 848L{cx} 832L{cx + 12} 848" if d >= 0 else f"M{cx - 12} 880L{cx} 896L{cx + 12} 880") if d else f"M{cx} 868V894M{cx - 9} 878L{cx} 866L{cx + 9} 878", w=7 if d else 5, color=c))
+    a(text(40, 1010, "* the blind test showed the same", 14, anchor="start"))
+    a(singer(746, 1006, "ok", 34) + text(740, 916, "laaaaaaa", 16, bold=True) + guitar(878, 1008, "oh", 1.05) + bubble(832, 790, ["I only came in!"], (876, 842)))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["It sounded so convincing. But two questions were missing: is it really worse there? And how", "much of the whole damage lies there?"]))
+    a(stats(28, 1130, 290, 250, "Two of nine", lines(173, 1196, ["Only two groups lost clearly", "more when something came in.", "Four groups lost less.", "", "We had asked for nine."], 15, 25)))
+    dots = "".join(dot(360 + i % 20 * 12.6, 1186 + i // 20 * 20, 4.6, RED if i < 2 else WHITE, 3 if i < 2 else 1.5) for i in range(100))
+    a(stats(334, 1130, 290, 250, "2 of 100", dots + lines(479, 1306, ["Of 100 parts of lost voice,", "only 2 were at such moments."], 15, 23) + text(479, 1364, "(rounded)", 13)))
+    a(stats(640, 1130, 292, 250, "One trace", lines(786, 1196, ["Backing voices that repeated", "with the music stayed more.", "", "We had not asked for that. So", "it is a hint and not a proof.", "Story 13 follows it."], 15, 25)))
+    a(closing(1412, 7))
+    return W, 1708, "The Wrong Suspects", (
+        "Seven panels. 1: a program has taken the voice out of a song, but a quiet voice is still in the music. 2: the first suspects are the backing singers; three of them stand in a line-up with numbers. "
+        "3: a chart with real measurements from 18 songs: the share that stayed in the music is 0.31 for the lead singer and 0.26 for the backing singers. 4: the backing singers are free to go; most of what was left came from the surprised lead singer. "
+        "5: the second suspect is a guitar that comes in while a voice holds a note. Nine groups of songs: after the entry, two lost clearly more voice, one lost more but does not count, because a blind test showed the same, two lost a little more, and four lost less. "
+        "6: only two of nine groups lost clearly more, four lost less, and only 2 of 100 parts of the lost voice were at such moments. One trace remains: backing voices that repeated with the music stayed more, a hint and not a proof. "
+        "7: the sheep carries a bag marked failed out of the laboratory."), o
+
+
+# tape-loudness-reference: distortion of eight songs, dB; the fourth is the guitar. As they came, all at -18 LUFS, all with the 99.9 % peak at -12 dB. Measured.
+TAPE = [("as they came", "", (-37.8, -36.9, -32.1, -30.0, -33.3, -35.7, -35.3, -36.3), "7.8"), ("equally loud", "", (-43.3, -40.1, -41.6, -31.9, -41.2, -40.9, -40.4, -42.2), "11.4"),
+        ("equal peaks", "", (-44.5, -44.4, -43.9, -43.1, -44.1, -44.1, -44.3, -44.3), "1.4")]
+
+
+def tape(x, y, mood="ok", k=1.0):
+    """A tape machine; the reels are its eyes. (x, y) is the point between its feet."""
+    out = shape("M-40 -14V0h-9M40 -14V0h9", w=4) + box(-72, -104, 144, 90, "#d8d2c4", 10) + "".join(dot(s * 34, -68, 24, WHITE, 3.5) + dot(s * 34, -66, 8) + shape(f"M{s * 34} -92v8M{s * 34 - 20} -56l7 -4M{s * 34 + 20} -56l-7 -4", w=3) for s in (-1, 1))
+    out += shape({"ok": "M-14 -34Q0 -24 14 -34", "sad": "M-14 -26Q0 -36 14 -26", "grr": "M-20 -34l7 8l7 -8l6 8l6 -8l7 8l7 -8"}[mood], w=3)
+    return f'<g transform="translate({x} {y}) scale({k})">{out}</g>'
+
+
+def disc(x, y, color, mood="ok", r=24):
+    """A song as a round record with a face. (x, y) is the point between its feet."""
+    return shape(f"M{x - 9} {y - 10}V{y}h-6M{x + 9} {y - 10}V{y}h6", w=3.5) + dot(x, y - 8 - r, r, color, 3.5) + face(x, y - 12 - r, mood, 9)
+
+
+def peaks(x, y, w, tall, step, low, color):
+    """A wave: low bars, and every step-th one is tall."""
+    d = "".join(f"M{x + i * w / 24:.1f} {y - v:.1f}V{y + v:.1f}" for i in range(24) for v in [tall if i % step == step // 2 else low + 3 * math.sin(i * 1.9)])
+    return shape(d, w=5.5, color=color)
+
+
+def story_18():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program works like an old tape", "machine. If a song is loud, the tape growls."]))
+    a(disc(108, 296, BLUE, "ok", 38) + shape("M170 240h56m-12 -10l12 10l-12 10", w=5) + tape(346, 296, "grr", 1.15) + text(346, 142, "grrr!", 22, bold=True))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["How much it growled depended on the song.", "Some got much more of it than others."]))
+    for x, r, t in ((560, 22, "g"), (664, 28, "grr"), (784, 36, "GRRR")):
+        a(disc(x, 292, BLUE, "sad" if r > 30 else "ok", r) + text(x, 292 - 2 * r - 30, t, r - 4, bold=True))
+    a(guitar(896, 292, "sad", .95) + text(896, 124, "GRRRR", 26, bold=True))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["Our idea of a fair start: before the tape,", "we make all songs equally loud."]))
+    for i in range(3):
+        a(disc(82 + i * 98, 622, BLUE, "ok", 28) + shape(f"M{34 + i * 98} 638h96", w=7, color=(RED, GOLD, TEAL)[i]))
+    a(guitar(394, 622, "ok", .95) + shape("M328 638h122", w=7, color=INK) + bubble(230, 454, ["Now everybody is equal!"], (180, 528)))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["And the songs came out less alike than", "before. The guitar fell far behind."]))
+    a("".join(disc(544 + i * 76, 640, BLUE, "ok", 24) for i in range(3)) + guitar(862, 640, "sad", 1.1) + text(862, 452, "GRRRR", 26, bold=True) + text(620, 550, "g", 20, bold=True))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["Eight songs. How far apart are the cleanest and the dirtiest? Equal loudness made the gap", "wider. Equal peaks closed it."]))
+    pos = lambda v: round(214 + (v + 46) * 33, 1)
+    a(text(pos(-46), 778, "\u25c0 less growling", 14, anchor="start") + text(pos(-29.5), 778, "more growling \u25b6", 14, anchor="end") + text(866, 778, "gap", 16, bold=True))
+    for r, (t, u, vals, gap) in enumerate(TAPE):
+        y = 826 + r * 70
+        a(text(28, y + 6, t, 17, anchor="start", bold=True) + shape(f"M{pos(-46)} {y}H{pos(-29.2)}", w=2, color=GREY) + shape(f"M{pos(min(vals))} {y + 22}H{pos(max(vals))}M{pos(min(vals))} {y + 15}v14M{pos(max(vals))} {y + 15}v14", w=3))
+        a("".join(dot(pos(v), y, 9, WHITE, 3) for i, v in enumerate(vals) if i != 3) + shape(f"M{pos(vals[3])} {y - 13}l13 23h-26Z", GOLD, 3) + text(866, y + 8, f"{gap} dB", 21, bold=True))
+    a(shape("M330 1004l9 16h-18Z", GOLD, 2.5) + text(346, 1019, "the guitar", 14, anchor="start") + dot(480, 1012, 7, WHITE, 2.5) + text(494, 1019, "the other seven songs", 14, anchor="start"))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? A tape does not feel how loud a song is on average. It feels only the highest peaks.", "And a guitar has very high ones."]))
+    a(stats(28, 1130, 440, 250, "Equally loud, but not equally tall", ""))
+    a(shape("M46 1194H450M46 1322H450", w=3, color=RED) + text(48, 1186, "from here on, the tape growls", 14, anchor="start") + peaks(56, 1258, 176, 38, 1, 38, BLUE) + peaks(262, 1258, 180, 88, 8, 15, GOLD) + text(140, 1364, "a dense song", 15) + text(350, 1364, "a guitar", 15))
+    a(stats(484, 1130, 448, 250, "What worked", lines(708, 1190, ["Make the highest peaks equal,", "not the loudness."], 17, 25, bold=True) + shape("M510 1236H906", w=1.5, color=GREY)
+            + lines(708, 1264, ["In our test at equal loudness, the gap", "among the other seven became smaller.", "The guitar made the whole gap wider.", "", "(The waves are sketches.)"], 15, 23)))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Fair Start", (
+        "Seven panels. 1: a program works like an old tape machine; if a song is loud, the tape growls. 2: how much it growls depends on the song; the guitar gets the most. 3: the idea of a fair start: all songs are made equally loud before the tape. "
+        "4: the songs come out less alike than before, and the guitar falls far behind. "
+        "5: a chart with real measurements for eight songs, the gap between the cleanest and the dirtiest: as they came 7.8 dB, equally loud 11.4 dB, with equal peaks 1.4 dB. With equal loudness the guitar stands far apart from the other seven. "
+        "6: two sketches of waves show why: a dense song and a guitar can be equally loud, but the guitar has much higher peaks, and only the peaks make the tape growl. Equal peaks worked. In the test at equal loudness, the gap among the other seven songs became smaller; the guitar made the whole gap wider. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
+def profile(x, y, vals, color, w=20):
+    """Mistakes per band of pitch. (x, y) is the left end of the ground line."""
+    return "".join(box(x + 4 + i * (w + 6), y - v, w, v, color, 0, 2.5) for i, v in enumerate(vals)) + shape(f"M{x} {y}H{x + 6 + len(vals) * (w + 6)}", w=3.5)
+
+
+def story_19():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This program puts the voice on its own", "track. But some music always slips in."]))
+    a(robot(98, 304, "ok") + shape("M160 236h40m-11 -9l11 9l-11 9", w=4) + box(218, 166, 232, 120, WHITE, 8) + text(334, 194, "the voice track", 16, bold=True) + singer(280, 274, "ok", 24) + drum(362, 274, .6) + hat(416, 274, .6))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["Our idea: listen where nobody sings. All", "that is on the voice track there is a mistake."]))
+    a(box(506, 158, 172, 132, WHITE, 8) + text(592, 184, "nobody sings", 15, bold=True) + drum(554, 276, .75) + hat(628, 276, .8) + robot(862, 304, "ok") + bubble(806, 118, ["Aha! That does not", "belong here."], (860, 172)))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["We note at which pitches the mistakes are.", "A little rehearsal without the singer!"]))
+    a(profile(42, 594, (92, 70, 104, 48, 36, 22, 14), GREY, 28) + text(166, 620, "low \u2192 high", 15) + text(166, 440, "mistakes per pitch", 15, bold=True) + text(166, 648, "(a sketch)", 13) + robot(382, 634, "ok") + shape("M320 560l-18 -26", w=5) + box(312, 552, 30, 40, WHITE, 3, 2.5))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["The plan: use the same list to correct the", "places where somebody sings."]))
+    a(profile(508, 594, (76, 60, 86, 40, 30, 18), GREY) + text(588, 620, "rehearsal", 15, bold=True) + text(720, 552, "= ?", 34, bold=True) + profile(764, 594, (40, 74, 52, 96, 34, 62), RED) + text(844, 620, "concert", 15, bold=True) + singer(716, 646, "ok", 22) + text(870, 650, "(sketches)", 13))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["That works only if the list is the same in both places. We checked two sets of mixes, and we", "had asked for a good match in both."]))
+    for x, t, r, ys in ((40, "Set 1", "PASSED", (822, 834, 830, 912, 948)), (384, "Set 2", "FAILED", (830, 884, 876, 928, 940))):
+        a(box(x, 768, 320, 246, WHITE, 8) + text(x + 60, 796, t, 18, bold=True) + f'<path d="M{x + 16} 856H{x + 304}" stroke="{INK}" stroke-width="4" stroke-dasharray="12 8" fill="none"/>')
+        a("".join(dot(x + 40 + i * (240 / (len(ys) - 1)), y, 9, TEAL if y < 856 else GOLD, 3) for i, y in enumerate(ys)) + stamp(x + 238, 990, r, TEAL if r == "PASSED" else RED, -4, 19))
+        a(text(x + 18, 998, "dots: single mixes", 13, anchor="start") + (text(x + 302, 846, "needed", 14, anchor="end", bold=True)))
+    a(text(846, 798, "(a sketch, not measured)", 13))
+    a(robot(846, 1012, "sad") + bubble(836, 840, ["For some songs yes,", "for others no."], (846, 886)))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? We do not know for sure. But while somebody sang, the mistakes made a different", "pattern."]))
+    a(stats(28, 1130, 290, 250, "More slips in", text(92, 1366, "without", 14) + text(92, 1348, "", 14) + drum(92, 1340, .55) + text(230, 1366, "with singer", 14) + drum(204, 1340, .85) + drum(272, 1340, .85) + lines(173, 1190, ["While somebody sang, more", "music got into the voice track."], 15, 23)))
+    rows = "".join(shape(f"M360 {1200 + i * 26}H600", w=2.5, color=GREY) for i in range(4)) + "".join(dot(400 + i * 54, 1278 - (i % 3) * 26, 10, RED, 3) + shape(f"M{416 + i * 54} {1278 - (i % 3) * 26 - 7}h14v14h-14Z", GOLD, 2.5) for i in range(4))
+    a(stats(334, 1130, 290, 250, "On the same notes", rows + lines(479, 1318, ["The music that slipped in", "overlapped with the singer's", "notes. Is that the cause? Open."], 15, 22)))
+    a(stats(640, 1130, 292, 250, "What was missing", singer(700, 1262, "ok", 28) + lines(836, 1206, ["At the", "rehearsal,", "nobody sang."], 16, 24) + lines(786, 1306, ["A quiet passage did not", "reliably tell what goes wrong", "in a sung one."], 15, 23)))
+    a(closing(1412, 7))
+    return W, 1708, "The Quiet Rehearsal", (
+        "Seven panels. 1: a program puts the voice on its own track, but some music slips in. 2: the idea: where nobody sings, everything on the voice track is a mistake. 3: a robot notes at which pitches the mistakes are, like a rehearsal without the singer. 4: the plan is to use the same list for the places where somebody sings; two sketches show that the two lists might differ. "
+        "5: a sketch of two sets of mixes with the line that was needed: the first set passes, the second fails, and in both the single mixes lie far apart. For some songs yes, says the robot, for others no. "
+        "6: we do not know for sure why. While somebody sang, the mistakes made a different pattern, more music slipped in, and it overlapped with the notes of the singer; whether that is the cause is open. A quiet passage did not reliably tell what goes wrong in a sung one. "
+        "7: the sheep carries a bag marked failed out of the laboratory."), o
+
+
+def watchman(x, y, mood="ok", k=1.0, tag=""):
+    """The one with the cap and the lamp. (x, y) is the point between its feet."""
+    out = shape("M-14 -20V0h-8M14 -20V0h8", w=4) + shape("M-34 -20V-58Q-34 -88 0 -88Q34 -88 34 -58V-20Z", TEAL, 3.5) + "".join(dot(s * 13, -58, 8, WHITE) + dot(s * 13, -57, 3.5) for s in (-1, 1))
+    out += shape({"ok": "M-9 -38Q0 -31 9 -38", "sad": "M-9 -33Q0 -41 9 -33", "oh": "M-4 -36a4 5 0 1 0 8 0a4 5 0 1 0 -8 0"}[mood], w=3, color=WHITE)
+    out += shape("M-34 -76Q-38 -112 0 -112Q38 -112 34 -76Z", "#5b6168", 3.5) + shape("M-46 -76H46", w=6) + dot(0, -93, 8, GOLD, 2.5)
+    out += shape("M34 -44L54 -52", w=5) + shape("M54 -66V-52", w=3) + box(44, -52, 20, 28, "#f3dfae", 3, 3)
+    return f'<g transform="translate({x} {y}) scale({k})">{out}' + (dot(-28, -25, 10, WHITE, 2.5) + text(-28, -20.5, tag, 13, bold=True) if tag else "") + "</g>"
+
+
+def story_20():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["This listener looks for unusual signals. In", "one recording it cried out all the time."]))
+    a(ear(106, 300, "oh", .92, horns=3) + bubble(110, 106, ["Alarm! Alarm!"], (106, 146)) + watchman(376, 298, "ok", 1.3) + lines(340, 98, ["Did the noise change?", "We hired a watchman."], 16, 22, bold=True))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["The first one closed the shop whenever the", "noise changed. That was very calm."]))
+    a(box(512, 126, 164, 150, "#8a9296", 4) + "".join(shape(f"M514 {150 + i * 24}H674", w=2) for i in range(5)) + stamp(594, 204, "CLOSED", size=24, angle=-5) + watchman(738, 296, "ok", .95, "1"))
+    a(lines(872, 118, ["alarms in", "Hanford"], 14, 19) + text(872, 166, "15.4 \u2192 3.1 %", 17, bold=True) + shape("M800 184H944", w=1.5, color=GREY) + lines(872, 208, ["but open only"], 14, 19) + text(872, 234, "54 %", 19, bold=True) + text(872, 256, "of the time", 14))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["But a long signal is a change as well. It", "threw most of our 80-second tone away."]))
+    a("".join(box(44 + i % 10 * 39, 416 + i // 10 * 42, 32, 34, TEAL if i < 6 else WHITE, 3, 2.5) + ("" if i < 6 else shape(f"M{52 + i % 10 * 39} {425 + i // 10 * 42}l16 16m0 -16l-16 16", w=3, color=RED)) for i in range(20)))
+    a(text(44, 614, "6 of 20 pieces were left", 17, anchor="start", bold=True) + watchman(386, 654, "oh", .88, "1") + bubble(330, 516, ["But it was different!"], (386, 552)))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["The second one learned the new noise by", "itself, and it kept the long tone. All of it."]))
+    a(watchman(586, 646, "ok", 1.35, "2") + bubble(606, 450, ["I know you by now."], (590, 488)) + box(716, 500, 220, 132, WHITE, 8) + lines(826, 530, ["80-second tone:", "20 of 20 pieces kept"], 15, 23) + shape("M732 566H920", w=1.5, color=GREY) + lines(826, 592, ["But 3 of 6 rules", "were broken."], 16, 24, bold=True))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["The third one learned more slowly and watched more things. After a change it trusted", "nothing any more. We hid ten short signals in the new noise. How many were accepted?"]))
+    y0, k = 966, 15
+    a(text(245, 790, "original reports", 15, bold=True) + text(245, 809, "(not all in the same test)", 13) + text(530, 790, "later replay", 15, bold=True) + f'<path d="M455 776V1000" stroke="{INK}" stroke-width="2.5" stroke-dasharray="4 6" fill="none"/>')
+    a(shape(f"M40 {y0}H600", w=5) + f'<path d="M40 {y0 - 9 * k}H600" stroke="{INK}" stroke-width="4" stroke-dasharray="12 8" fill="none"/>' + text(36, y0 - 9 * k - 8, "needed: 9", 15, anchor="start", bold=True))
+    for x, v, t, u, c in ((105, 8, "second", "watchman", GREY), (245, 0, "third", "watchman", TEAL), (385, 5, "third,", "repaired", GOLD), (530, 3, "third,", "repaired", GOLD)):
+        a((box(x - 42, y0 - v * k, 84, v * k, c, 0) if v else "") + text(x, y0 - v * k + (30 if v else -10), str(v), 22, bold=True) + text(x, y0 + 22, t, 15, bold=True) + text(x, y0 + 41, u, 15, bold=True))
+    a(watchman(716, 1010, "sad", 1.25, "3") + bubble(736, 806, ["All of this is", "suspicious!"], (716, 858)) + "".join(disc(832 + i * 50, 1010, WHITE, "oh", 18) for i in range(2)) + text(858, 944, "signals", 14))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["Why? Each of them failed in its own way. Learning new noise by oneself is hard, and three", "things went wrong."]))
+    a(stats(28, 1130, 290, 250, "An old picture", box(52, 1176, 74, 66, WHITE, 2, 3) + wave(60, 1210, 60, 13, GREY, 1, 10) + text(89, 1262, "old noise", 13) + text(160, 1218, "\u2260", 30, bold=True) + box(194, 1176, 98, 66, WHITE, 2, 3) + wave(202, 1210, 84, 28, INK, 4, 14) + text(243, 1262, "new noise", 13)
+            + lines(173, 1294, ["The third learned a new bar, but", "it still compared with an old", "picture. So all the new noise", "looked like trouble."], 14, 21)))
+    a(stats(334, 1130, 290, 250, "Too few examples", lines(479, 1192, ["The second set its bar by the", "highest of 45 pieces. Expect", "one false alarm in 46:"], 15, 23) + text(479, 1284, "2.2 %", 26, bold=True) + lines(479, 1318, ["We had asked for 1.5 %. That", "needs at least 66 pieces."], 15, 23)))
+    a(stats(640, 1130, 292, 250, "Two searches at once", lines(786, 1192, ["The third looked for short and", "long signals. For that, the bar", "had to be higher."], 15, 23) + lines(786, 1284, ["2 of 3 known", "recordings missed"], 18, 25, bold=True) + text(786, 1348, "(The repair found them again.)", 14)))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Watchman Who Kept Learning", (
+        "Seven panels. 1: a listener looks for unusual signals and cries out all the time in one recording. Did the noise change? A watchman with a cap and a lamp is hired. 2: the first watchman closes the shop whenever the noise changes: alarms in Hanford fall from 15.4 to 3.1 %, but the shop is open only 54 % of the time. "
+        "3: a long signal is a change as well: of an 80-second tone only 6 of 20 pieces are left. 4: the second watchman learns the new noise by itself and keeps all 20 pieces, but breaks 3 of 6 rules. "
+        "5: a chart from the original reports, not all from the same test: of ten short signals hidden in the new noise, the second watchman accepts 8, the third 0, the third after a repair 5, and only 3 in a later replay. Needed were 9. "
+        "6: three reasons: the third watchman compared the new noise with an old picture; the second had set its bar by the highest of only 45 pieces, so one false alarm in 46 or 2.2 % is to be expected, while the 1.5 % that had been asked for needs at least 66; and two searches at once needed a higher bar, so 2 of 3 known recordings were missed until the repair. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
 def next_story():
-    """To be continued: the suspects of story 17 under the lamp."""
+    """To be continued: the meter of story 21 falls for the noise."""
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
-         shape("M480 4L230 294H730Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    # three backing singers in a line-up
-    o += [shape(f"M300 {y}H660", w=2, color=GREY) for y in (150, 190, 230)]
-    o += [singer(384 + i * 92, 266, "oh" if i == 1 else "sad", 30) + box(364 + i * 92, 248, 40, 24, WHITE, 2, 2.5) + text(384 + i * 92, 266, str(i + 1), 16, bold=True) for i in range(3)]
-    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 17", 20, color=WHITE), lines(828, 70, ["Somebody left", "a voice", "in the music.", "", "They were", "standing nearby."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Wrong Suspects", "Three backing singers with numbers stand in a line under a bright lamp. Somebody left a voice in the music, and they were standing nearby.", o
+         shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
+    o += [meter(408, 266, "ok", 1.05), wave(500, 214, 120, 44, INK, 2, 22), shape("M470 134q-14 -16 -26 0q0 14 26 30q26 -16 26 -30q-12 -16 -26 0Z", RED, 3)]
+    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 21", 20, color=WHITE), lines(828, 70, ["It was meant", "to love voices.", "", "Then it met", "the noise."], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Meter That Loved Noise", "A small meter stands under a lamp and looks at pure noise. Between them floats a heart. It was meant to love voices.", o
 
 
 def hero():
@@ -1256,12 +1475,13 @@ def cut(story, y, h):
 
 
 STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08, "09_seat": story_09, "10_witness": story_10, "11_sieves": story_11, "12_note": story_12,
-           "13_chorus": story_13, "14_two": story_14, "15_costume": story_15, "16_beat": story_16,
+           "13_chorus": story_13, "14_two": story_14, "15_costume": story_15, "16_beat": story_16, "17_suspects": story_17, "18_start": story_18, "19_rehearsal": story_19, "20_watchman": story_20,
            "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
            "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708),
            "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708), "../art/peek_11": cut(story_11, 328, 708), "../art/peek_12": cut(story_12, 328, 708),
            "../art/peek_13": cut(story_13, 328, 708), "../art/peek_14": cut(story_14, 328, 708),
-           "../art/peek_15": cut(story_15, 328, 708), "../art/peek_16": cut(story_16, 328, 708)}
+           "../art/peek_15": cut(story_15, 328, 708), "../art/peek_16": cut(story_16, 328, 708),
+           "../art/peek_17": cut(story_17, 328, 708), "../art/peek_18": cut(story_18, 328, 708), "../art/peek_19": cut(story_19, 328, 708), "../art/peek_20": cut(story_20, 328, 708)}
 
 
 def render(story):

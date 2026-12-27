@@ -16,6 +16,7 @@ evidence = ["v02_holdout"]
 
 [[experiment]]
 id = "v03-regime-gating"
+comic = 20
 title = "Skip the time when the noise changes"
 theme = "Early versions"
 verdict = "mixed"
@@ -29,6 +30,7 @@ evidence = ["v03_phase1"]
 
 [[experiment]]
 id = "v03-adaptive-phase2"
+comic = 20
 title = "Relearn the background after a change"
 theme = "Early versions"
 verdict = "no"
@@ -42,14 +44,15 @@ evidence = ["v03_phase2"]
 
 [[experiment]]
 id = "v03-adaptive-phase2b"
+comic = 20
 title = "The second adaptive design"
 theme = "Early versions"
 verdict = "no"
 status = "criteria failed"
 tried = "Relearn in stages and watch for slow signals and glitches separately."
-result = "Three of seven criteria failed. No clean chirp was recovered after the change, and a confirmed event was lost."
+result = "Three of seven criteria failed. No clean chirp was recovered after the change, and two of three known recordings were missed."
 lesson = "An outdated reference kept calling clean noise a glitch."
-open = "A corrected version fixed part of this. Produced by code from before the audit; the numbers have not been recomputed (see the erratum in the evidence folder)."
+open = "A corrected version accepted 5 of 10 chirps in the original report, but 3 of 10 in a later replay, where earlier signals had got into the calibration. Results on real data have not been recomputed (see the erratum in the evidence folder)."
 source = "docs/AUDIT_ERRATUM_47a5475.md"
 evidence = ["v03_phase2b", "v03_phase2b_corrected"]
 

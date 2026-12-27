@@ -12,7 +12,7 @@ Relearn in stages and watch for slow signals and glitches separately.
 
 ## What happened
 
-Three of seven criteria failed. No clean chirp was recovered after the change, and a confirmed event was lost.
+Three of seven criteria failed. No clean chirp was recovered after the change, and two of three known recordings were missed.
 
 ## What it taught us
 
@@ -20,7 +20,11 @@ An outdated reference kept calling clean noise a glitch.
 
 ## What stays open
 
-A corrected version fixed part of this. Produced by code from before the audit; the numbers have not been recomputed (see the erratum in the evidence folder).
+A corrected version accepted 5 of 10 chirps in the original report, but 3 of 10 in a later replay, where earlier signals had got into the calibration. Results on real data have not been recomputed (see the erratum in the evidence folder).
+
+## In the comic
+
+[Story 20](../../comic/stories/20_watchman.md): the comic and the full explanation.
 
 ## Evidence
 

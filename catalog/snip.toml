@@ -163,19 +163,21 @@ closed = true
 
 [[experiment]]
 id = "stage1-010"
+comic = 17
 title = "Are backing vocals the problem?"
 theme = "Hand-made cues for the voice"
 verdict = "no"
 status = "hypotheses not supported"
 tried = "Test whether backing vocals stay in the instrumental more than the lead does."
 result = "They did not: median retention was 0.31 for the lead and 0.26 for backing vocals. All three hypotheses failed."
-lesson = "The leak was a voice problem in general, not a backing-vocal problem."
+lesson = "In these songs, backing vocals were not kept more than the lead."
 open = "What exactly was heard by ear was not established."
 date = "2026-11-29"
 closed = true
 
 [[experiment]]
 id = "voice-free-001"
+comic = 19
 title = "Calibrate on stretches without a voice"
 theme = "Hand-made cues for the voice"
 verdict = "faded"
@@ -294,6 +296,7 @@ closed = true
 
 [[experiment]]
 id = "oldnew-001"
+comic = 17
 title = "Voice lost when an instrument enters"
 theme = "Hand-made cues for the voice"
 verdict = "no"

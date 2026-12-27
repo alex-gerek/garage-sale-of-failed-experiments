@@ -2,6 +2,25 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 10, 2026-12-27: stories 17 to 20 and volume 2 of the book
+
+**Scope.** Codex read the four stories, their panels and records, `tools/book.py`, and the trial files of volume 2.
+
+**Result.** Eight remarks, all accepted. The numbers of story 18 that were computed for its page were confirmed.
+
+| # | Remark | Answer |
+|---|---|---|
+| 1 | Story 17: the single values for nine groups are measurements of a closed product | **Accepted.** The story gives the outcome for each group and no sizes. Some other new values were also taken out. The two shares in panel 3 stay: they were already on the page of the experiment and belong to an early version. |
+| 2 | Story 17: "a problem of voices in general" is wider than a comparison in 18 songs | **Accepted.** The text and the lesson of `stage1-010` now speak of these songs only. |
+| 3 | Story 18: the data do not show for which songs equal loudness works | **Accepted.** The page now states the two gaps for this set at this level. |
+| 4 | Story 19: the single correlations and two differences are measurements of a closed product | **Accepted.** They are gone, and panel 5 is a sketch. The middle value of the first set stays, because it was already public. |
+| 5 | Story 19: "it slips in elsewhere" was not measured, and the cause is open | **Accepted.** Text and panel 6 say that the pattern differed and overlapped with the notes of the singer, and that the cause is not known. |
+| 6 | Story 20: a later replay found 3 of 10 and not 5, and corrected the old explanation | **Accepted.** This was the most important remark: the lead had missed the replay. Story, panel 5 and the page of the experiment now show both numbers. The replay also gave the story a new lesson. |
+| 7 | Story 20: that the noise had changed in Hanford is not known, and 1 in 46 does not prove the cause of the measured 2.17 % | **Accepted.** Both are now said as they are. |
+| 8 | Volume 2: the foreword says that only the original records are outside the book | **Accepted.** The stories of Volume One are outside as well, and it says so. |
+
+**What we learn as editors.** Before a story says that something was never computed again, search the records for a later run.
+
 ## Review 9, 2026-12-26: stories 15 and 16
 
 Done by the consultant before publication, against the records, the run summaries and the code of the generator. All seven remarks were accepted.

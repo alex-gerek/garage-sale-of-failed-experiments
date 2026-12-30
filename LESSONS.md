@@ -1,79 +1,101 @@
-# What the failures have in common
+# Ten lessons from the garage
 
-These patterns are our own reading of the 119 records. Each one lists experiments that show it. They describe what happened here, not general laws.
+The failures here come from different projects: separating voices, repairing sound, finding a beat, looking for unusual signals. Still, we kept making the same few mistakes. These are ten that we met more than once, in the order in which you can use them: before the test, during it, and after it.
 
-## 1. A good average can hide a damaged song
+Each lesson has one short example, a question to ask about your own work, and links to more. The numbered links are comic stories. The others are records.
 
-Several changes passed the limits for the averages and were still refused, because single songs or groups broke their own limits.
+## Before the test
 
-- [Stereo correction](snip/stereoout-001/README.md): all averages better, three songs with up to 2.14 dB more voice left
-- [Wider network](snip/wide-001/README.md) and [mixed-song training](snip/remixsel-001/README.md): one song broke the limit both times
-- [One sealed test](snip/clean-pool-001-test/README.md): eight of nine limits met
+### 1. Check that your test can say yes, and that it can say no
 
-**In practice:** set a limit for the worst song before the run, not only a target for the average.
+A test of ours rejected three ideas. Then it also rejected a clue made from the true answer: with the losses we measured, the bar could not be reached. Another measurement had the opposite fault. It gave pure noise 0.96 out of 1.
 
-## 2. A better score on the way is not a better result
+**Ask:** What does my test say about a case that must pass, and about a case that must fail?
 
-The model's own error, its ranking of cells or its training loss improved, and the sound did not.
+More: [1. The Gate Nobody Could Pass](comic/stories/01_gate.md), [21. The Meter That Loved Noise](comic/stories/21_meter.md), [12. Fault or C7?](comic/stories/12_note.md), [15. The Noise Costume](comic/stories/15_costume.md)
 
-- [Early stopping](snip/earlystop-001/README.md), [whitened inputs](snip/whiten-001/README.md), [logistic correction](snip/stage1-015/README.md), [neighbouring moments](snip/timebin-001/README.md)
+### 2. Give the idea perfect help first
 
-**In practice:** measure the finished output as early as possible.
+We wanted to remove a voice with the help of its melody. Before building a better melody finder, we lent the method a melody read from the clean voice. Even then, only one of eight cases stayed inside our limits.
 
-## 3. Less of one error often meant more of the other
+If the idea fails with perfect help, this form of it is closed, and you have saved the expensive part. If it passes, you know only what is possible. The real version still has to be tested.
 
-Taking more voice out of the music put more music into the voice.
+**Ask:** If somebody gave me the missing information for free, would the result be good enough?
 
-- [Capped background](snip/bgcap-001/README.md), [second pass](snip/secondpass-001/README.md), [harmonic fill](snip/hfmix-001/README.md) and its [softer version](snip/softfill-001/README.md)
-- [Cutting the voice by its pitch](pharmakon/hybrid-comb-cut/README.md), where every setting traded one against the other on the development songs
+More: [7. The Perfect Pitch](comic/stories/07_pitch.md), [11. The Two Sieves](comic/stories/11_sieves.md), [6. The Melody Hunter](comic/stories/06_hunter.md), [23. The Borrowed Ear](comic/stories/23_ear.md)
 
-**In practice:** always read both outputs. A new threshold usually moves along the curve; it takes new information to leave it.
+### 3. Ask who made the right answers
 
-## 4. A wrong cut costs more than a right cut gains
+Our beat finder improved from 93.4 to 98.1 % on music from our own generator. The generator had two habits that gave the answer away. Without them it was 95.5 against 95.7 %. When a person tapped along to real tracks, the new version did not win either.
 
-- [Whispers in the drums](pharmakon/whisper-out-of-drums/README.md), [deciding when the voice sings](pharmakon/voicing-detector/README.md), [protecting bass notes](pharmakon/kick-gate-tracked-bass/README.md)
+**Ask:** Does my test contain habits of mine that the real world does not have?
 
-**In practice:** a detector that is right most of the time may still do harm. Doing nothing is a serious opponent.
+More: [16. The Better Beat](comic/stories/16_beat.md), [22. The Listener's Foot](comic/stories/22_foot.md), [10. The Witness](comic/stories/10_witness.md), [beat finding on live music](periodic-table/live-001/README.md), [kicks by their falling pitch](pharmakon/kick-pitch-sweep/README.md)
 
-## 5. The test can be the thing that fails
+## During the test
 
-- [A screen nothing could pass](snip/screencal-001/README.md) had already judged three ideas.
-- [A motion feature](snip/comod-001/README.md) scored 0.96 on pure noise.
-- [An estimator that passed its test](periodic-table/leak-002/README.md) looked exactly where real leakage is not.
-- [A beat cue](periodic-table/bands-001/README.md) had learned the habits of the signal generator.
+### 4. Measure what you want to have, after the last step
 
-**In practice:** first show the test a case that must pass and a case that must fail.
+We chose the copy of a network with the lowest error. It separated worse than the last copy. In another program we moved one part of the bass until it fitted the drum. The two parts fitted, and the whole sum became weaker in 23 of 30 pieces.
 
-## 6. What works on clean or artificial sound may not survive the real thing
+**Ask:** Is this number the thing I want, or only something on the way to it?
 
-- [The metrical ladder on live music](periodic-table/live-001/README.md), [kicks by falling pitch](pharmakon/kick-pitch-sweep/README.md), [candidates against a listener](periodic-table/tapping-001/README.md)
+More: [2. The Compass That Points at Itself](comic/stories/02_compass.md), [24. The Handshake](comic/stories/24_handshake.md), [3. The Very Good Iron](comic/stories/03_iron.md), [a better ranking that did not become better sound](snip/stage1-015/README.md)
 
-**In practice:** treat synthetic success as permission to test, not as a result.
+### 5. Look at the other side of the scales
 
-## 7. A method can learn from its own mistakes, in the bad sense
+A simple rule removed almost all of the voice in our easiest test. It also removed a good part of the music. Taking away more of what you do not want can take away more of what you do want. In our separation tests it often did.
 
-- [The background that learned the signal](blind-signal-discovery/adaptive-contamination/README.md) raised its own threshold until later signals were missed.
-- [Similar frames as background](snip/stage1-002/README.md) put the voice into the background of the voice.
+**Ask:** What got worse while this number got better?
 
-**In practice:** keep what you are looking for out of what you learn from.
+More: [9. The Middle Seat](comic/stories/09_seat.md), [4. The Longer Memory](comic/stories/04_memory.md), [a capped background](snip/bgcap-001/README.md), [a second pass](snip/secondpass-001/README.md)
 
-## 8. Silence is not success
+### 6. Look behind the average
 
-- [Refusing suspicious blocks](blind-signal-discovery/tail-quarantine/README.md) gave no alarms because nothing was being watched.
-- [A fresh background](blind-signal-discovery/background-age-limit/README.md) was available again and still found none of the late signals.
+One of our changes improved the average of every test set. But in three songs with real voices more of the voice stayed in the music, up to 2.14 dB more. In another project, nearly all the extra alarms of a new program came from one detector in less than half an hour.
 
-**In practice:** report how much was actually examined next to every "no alarms".
+**Ask:** Which single case is hurt most, and would I accept that?
 
-## 9. Test the idea with perfect information first
+More: [14. Two of Four](comic/stories/14_two.md), [18. The Fair Start](comic/stories/18_start.md), [a stereo correction](snip/stereoout-001/README.md), [a wider network](snip/wide-001/README.md)
 
-- [A dictionary of the accompaniment](snip/ceiling-001-nmf/README.md) left more voice than Snip even when it was learned from the true instrumental. The realistic version was never built.
-- [True pitch on top of Snip](snip/ceiling-002-harmonic/README.md) showed the size of the gain and its cost in advance.
-- [Natural gradient](snip/natgrad-001/README.md) and [the reading step](snip/tfread-001/README.md) stopped before the expensive part.
+### 7. Do not take silence for success
 
-**In practice:** if the perfect version loses, stop. If it wins, the realistic version still has to be tested.
+A guard against false alarms closed the shop whenever the noise changed. It was calm, because during that time nobody was watching. A program that learns while it works can go quiet in a second way: it takes the signal for part of the background and learns to ignore it.
 
-## 10. Too few cases is an answer too
+**Ask:** How much did my system really look at, and what has it learned not to see?
 
-- [The guard for wide voices](snip/guard-001/README.md) and [drums in the vocals](snip/drumleak-001/README.md) could not be decided.
+More: [20. The Watchman Who Kept Learning](comic/stories/20_watchman.md), [refusing suspicious blocks](blind-signal-discovery/tail-quarantine/README.md), [the background that learned the signal](blind-signal-discovery/adaptive-contamination/README.md), [similar frames as the background](snip/stage1-002/README.md)
 
-**In practice:** count the usable cases before fixing the plan, and do not read "undecided" as "no".
+## After the test
+
+### 8. A good clue is not yet a good pair of scissors
+
+One clue pointed the right way in 34 of 35 mixes, and was still far too weak to separate anything. Others were right most of the time, but one wrong cut cost more than one right cut gained. And a clear sign that something is there does not say whose it is.
+
+**Ask:** What does one mistake cost, compared with doing nothing?
+
+More: [13. The Chorus That Came Back](comic/stories/13_chorus.md), [5. The Fussy Paintbrush](comic/stories/05_paintbrush.md), [6. The Melody Hunter](comic/stories/06_hunter.md), [whispers in the drums](pharmakon/whisper-out-of-drums/README.md)
+
+### 9. A suspect is not yet guilty
+
+We heard a quiet voice left in the music and blamed the backing singers. We measured: about the same share of both voices had stayed, and the rest of the lead singer was much louder. A cause needs a test of its own. Change only the suspected part, keep everything else, and look again.
+
+**Ask:** Did I test this reason, or does it only sound right?
+
+More: [17. The Wrong Suspects](comic/stories/17_suspects.md), [23. The Borrowed Ear](comic/stories/23_ear.md), [24. The Handshake](comic/stories/24_handshake.md), and a case where we still do not know: [8. The Wave We Missed](comic/stories/08_wave.md)
+
+### 10. Set the bar before you look, and accept the answer
+
+A result of 14 good groups out of 16 looks like a success. We had asked for 5 % less error, and it was about 1 %. Another idea needed 0.70 on two sets, and reached it on one. Without a bar set in advance, we might have built both.
+
+"We cannot tell" is an answer too. It does not mean no. And if you do break your own rule, write down why. We did it once, to refuse a method that our rule would have accepted.
+
+**Ask:** What result would make me give up, and did I write it down before the run?
+
+More: [23. The Borrowed Ear](comic/stories/23_ear.md), [19. The Quiet Rehearsal](comic/stories/19_rehearsal.md), [10. The Witness](comic/stories/10_witness.md), [eight of nine limits met](snip/clean-pool-001-test/README.md), [too few cases to decide](snip/guard-001/README.md)
+
+## What these lessons are not
+
+They are our own reading of our own failures, not general laws. This garage holds only what failed, so it cannot say how often a mistake of this kind ends badly. Many records fit more than one lesson, and some fit none.
+
+All failures: [by project](INDEX.md), [by verdict](VERDICTS.md). All stories: [the comic](comic/README.md).

@@ -133,13 +133,25 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>It was hired to keep things calm. So it closed the shop.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/21_meter.md">21. The Meter That Loved Noise</a></b></p>
+<a href="comic/stories/21_meter.md"><img src="comic/art/peek_21.svg" width="420" alt="Panels from story 21: a meter that should know voices falls in love with pure noise"></a>
+<p>It was meant to love voices. Then it met the noise.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/22_foot.md">22. The Listener's Foot</a></b></p>
+<a href="comic/stories/22_foot.md"><img src="comic/art/peek_22.svg" width="420" alt="Panels from story 22: three versions of a beat finder are compared with a tapping foot"></a>
+<p>The computer was sure where the beat is. The foot was asked, too.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: a small meter under a lamp looks at pure noise, and a heart floats between them.](comic/art/next.svg)
+![Next: a new meter under a lamp asks a small listener with a horn.](comic/art/next.svg)
 
-A meter that was meant to love voices. Then it met the noise.
+The new meter works. But it has to ask somebody else first.
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

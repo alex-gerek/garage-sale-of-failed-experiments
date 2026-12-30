@@ -191,6 +191,7 @@ closed = true
 
 [[experiment]]
 id = "comod-001"
+comic = 21
 title = "Common motion of the harmonics, first version"
 theme = "Hand-made cues for the voice"
 verdict = "unanswered"

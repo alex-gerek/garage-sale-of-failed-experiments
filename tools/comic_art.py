@@ -3,6 +3,7 @@
   python tools/comic_art.py        writes comic/stories/*.svg
 """
 import math
+import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1449,13 +1450,131 @@ def story_20():
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 
+def stack(x, y, w, n, amp, color, step=24, dash=""):
+    """The tones of one sound, one above the other; amp: how far they move. The upper ones move further."""
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    return "".join('<path d="M' + "L".join(f"{x + i * w / 48:.1f} {y - k * step - amp * (1 + k * .22) * math.sin(i / 48 * 4 * math.pi):.1f}" for i in range(49)) + f'" fill="none" stroke="{color}" stroke-width="5" stroke-linecap="round"{d}/>' for k in range(n))
+
+
+def heart(x, y, k=1.0):
+    return f'<g transform="translate({x} {y}) scale({k})">' + shape("M0 -8q-14 -16 -26 0q0 14 26 30q26 -16 26 -30q-12 -16 -26 0Z", RED, 3) + "</g>"
+
+
+def noise(x, y, w, h, n=150):
+    """Grains without any order."""
+    r = random.Random(21)
+    return "".join(dot(round(x + r.random() * w, 1), round(y + r.random() * h, 1), 2 + i % 3) for i in range(n))
+
+
+# comic/stories/21_meter_toy.py, voice moves by 50 cents. The 0.96 of Snip's own meter is from the catalogue.
+TOY = [("the voice", "itself", 1.00), ("white", "noise", .96), ("not listening", "at all", .99)]
+
+
+def story_21():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["A sung note is a stack of tones. When the", "voice moves, they all move together."]))
+    a(singer(92, 292, "ok", 36) + stack(190, 262, 250, 5, 9, RED, 30))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["Music often moves in another way. So we", "built a meter: does it move with the voice?"]))
+    a(meter(590, 298, "ok", 1.35) + stack(700, 162, 220, 3, 7, RED, 20) + text(810, 192, "like the voice", 16, bold=True) + stack(700, 268, 220, 3, 0, TEAL, 20) + text(810, 296, "not like the voice", 16, bold=True))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["Its first tests were perfect. Tones that", "moved: yes! Tones that stood still: no."]))
+    a(stack(34, 472, 130, 3, 6, RED, 18) + text(100, 506, "almost 1", 18, bold=True) + stack(34, 584, 130, 3, 0, TEAL, 18) + text(100, 618, "almost 0", 18, bold=True))
+    a(meter(292, 646, "ok", 1.35) + heart(402, 520, .9) + bubble(318, 440, ["I know my voices!"], (296, 502)))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["Then a real song. It loved the voice. And it", "loved the music without the voice, too."]))
+    a(singer(560, 644, "ok", 30) + text(560, 560, "almost 1", 17, bold=True) + guitar(872, 644, "ok", .8) + text(872, 486, "also almost 1", 17, bold=True))
+    a(meter(706, 646, "ok", 1.25) + heart(618, 512, .8) + heart(794, 540, .8) + bubble(706, 448, ["All voices!"], (706, 510)))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["So we gave it pure noise. There is no voice in noise, and nothing in it moves with one.", "It scored 0.96 out of 1."]))
+    a(box(28, 770, 210, 236, WHITE, 6) + noise(38, 780, 190, 216) + heart(276, 846, 1.1) + meter(372, 1010, "ok", 1.7) + bubble(404, 790, ["Such a lovely voice!"], (376, 830)))
+    a(box(560, 766, 380, 250, WHITE, 8) + text(750, 790, "A toy with the same mistake (1 = loves it)", 14, bold=True) + shape("M580 960H922", w=4))
+    for i, (t, u, v) in enumerate(TOY):
+        x = 634 + i * 116
+        a(box(x - 32, round(960 - v * 130, 1), 64, round(v * 130, 1), (RED, GREY, WHITE)[i], 0) + text(x, round(960 - v * 130 - 7, 1), f"{v:.2f}", 17, bold=True) + text(x, 980, t, 14, bold=True) + text(x, 997, u, 14, bold=True))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["What had happened? We had told the meter where to look, and we had moved", "with the voice. It measured our own steps."]))
+    a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "Look where the voice is", 17, bold=True))
+    for i in range(5):
+        a(box(60, 1176 + i * 22, 226, 22, PAPER, 0, 1.5))
+    a('<path d="M' + "L".join(f"{66 + i * 4.4:.1f} {1231 - 42 * math.sin(i / 49 * 3 * math.pi):.1f}" for i in range(50)) + f'" fill="none" stroke="{RED}" stroke-width="5"/>' + lines(173, 1314, ["The voice goes up and down.", "So we open one drawer", "after the other."], 15, 23))
+    a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "Every drawer is narrow", 17, bold=True))
+    for i in range(5):
+        a(box(366, 1176 + i * 22, 226, 22, PAPER, 0, 1.5))
+    step = [round(42 * math.sin(i / 24 * 3 * math.pi) / 22) for i in range(25)]
+    a("".join(dot(372 + i * 8.9, 1231 - v * 22 + (-4, 3, 0, 5, -2)[i % 5], 4) for i, v in enumerate(step)) + lines(479, 1314, ["Whatever is inside, even noise,", "sounds about like the place", "of the drawer."], 15, 23))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "So the score was ours", 17, bold=True) + meter(786, 1294, "sad", .58) + bubble(786, 1191, ["I followed you."], (786, 1232)) + lines(786, 1314, ["We stopped before the real run.", "Now noise comes first,", "and it must score low."], 15, 23))
+    a(closing(1412, 7))
+    return W, 1708, "The Meter That Loved Noise", (
+        "Seven panels. 1: a singer and five lines above each other that rise and fall together: the tones of one sung note. 2: a round meter is built to tell lines that move like the voice from lines that stand still. "
+        "3: the first tests are perfect: moving tones get almost 1, still tones almost 0. The meter says: I know my voices! 4: on a real song the voice gets almost 1, but a guitar without any voice gets almost 1 as well. "
+        "5: the meter looks at pure noise with a heart and says: such a lovely voice! It scored 0.96 out of 1. A chart from a small toy program that makes the same mistake: the voice itself 1.00, white noise 0.96, and 0.99 without listening at all. "
+        "6: the reason, as a drawing: the place to look moves up and down with the voice, from drawer to drawer. Whatever is in a narrow drawer sounds about like the place of the drawer. So the readings follow our own steps. The meter is sad and says: I followed you. We stopped before the real run, and now noise comes first. "
+        "7: the sheep carries a bag marked failed out of a workshop that nobody may enter."), o
+
+
+def shoe(x, y, k=1.0, up=False):
+    """A tapping foot. (x, y) is the point under the heel."""
+    return f'<g transform="translate({x} {y}) scale({k})">' + (shape("M66 -44q12 -4 16 -14M78 -30q14 -2 22 -12", w=3.5) if up else "") + f'<g transform="rotate({-16 if up else 0})">' + shape("M-14 -92V-34H22V-92", BLUE, 3.5) + shape("M-18 -2V-38H24Q34 -24 62 -20Q74 -16 72 -2Z", GOLD, 3.5) + shape("M-20 0H74", w=6) + shape("M30 -26l-6 9M42 -21l-5 9", w=3) + "</g></g>"
+
+
+# tapping-001: 12 tracks, how the program's answer relates to the tapped beat: "" the same. Old version, new versions (both gave the same). Measured.
+FOOT = [("Old", [""] * 9 + ["\u00d72", "\u00d72", "\u00bd"]), ("New 1", [""] * 7 + ["\u00d73", "\u00d72"] + ["\u00d72"] * 3), ("New 2", [""] * 7 + ["\u00d73", "\u00d72"] + ["\u00d72"] * 3)]
+
+
+def story_22():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["Our beat finder had a new version. On 200", "computer sounds it was much better."]))
+    a(robot(92, 298, "ok") + box(180, 100, 270, 200, WHITE, 8) + text(315, 126, "right answers of 200", 15, bold=True) + shape("M200 268H430", w=4))
+    for x, v, t, c in ((258, 153, "old", GREY), (372, 188, "new", TEAL)):
+        a(box(x - 36, round(268 - v * .58, 1), 72, round(v * .58, 1), c, 0) + text(x, round(268 - v * .58 - 7, 1), str(v), 18, bold=True) + text(x, 288, t, 16, bold=True))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["But who knows where the beat is? A person", "does. So a listener tapped along."]))
+    a(shoe(580, 292, 1.35, True) + box(724, 112, 206, 96, WHITE, 8) + text(827, 144, "Track 7", 20, bold=True) + lines(827, 170, ["no name, no speed,", "no hints"], 15, 21) + "".join(dot(716 + i * 42, 270, 8) for i in range(6)) + text(821, 304, "tap  tap  tap", 16, bold=True))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["A trap: on one track, the foot followed the", "drums. Twice the same, and still no beat."]))
+    a(shoe(66, 646, 1.1, True) + drum(400, 648, .95))
+    for y, t in ((472, "round 1"), (520, "round 2")):
+        a(text(36, y + 5, t, 15, anchor="start", bold=True) + "".join(dot(x, y, 7) for x in (126, 146, 166, 236, 256, 276, 346, 366, 386)))
+    a(text(256, 578, "They agree!", 18, bold=True) + text(256, 426, "quick taps, a pause, quick taps", 14))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["That track was left out. For 12 others we got", "a beat. We expected the new one to win."]))
+    a(robot(576, 646, "sad") + text(576, 500, "old", 18, bold=True) + robot(722, 646, "ok") + text(722, 500, "new", 18, bold=True) + shoe(858, 646, 1.05) + bubble(742, 438, ["This will be easy."], (724, 480)))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["The old one agreed with the foot on 9 of 12 tracks, the new ones on 7. Too few tracks to say", "who is better. But look at the misses: always twice, three times or half the speed."]))
+    a(text(118, 778, "12 tracks", 15, anchor="start", bold=True) + text(806, 778, "same as the foot", 15, bold=True))
+    for r, (t, row) in enumerate(FOOT):
+        y = 792 + r * 62
+        a(text(102, y + 32, t, 18, anchor="end", bold=True) + text(806, y + 34, f"{row.count('')} of 12", 22, bold=True))
+        for i, v in enumerate(row):
+            x = 118 + i * 50
+            a(box(x, y, 44, 50, WHITE if v else "#9cb27f", 4) + (text(x + 22, y + 33, v, 20, color=RED, bold=True) if v else shape(f"M{x + 11} {y + 26}l8 10l15 -22", w=5)))
+    a(box(118, 990, 26, 26, "#9cb27f", 3) + shape("M124 1003l5 6l9 -13", w=3.5) + text(152, 1009, "the same speed", 15, anchor="start") + text(330, 1009, "\u00d72 twice as fast", 15, anchor="start") + text(500, 1009, "\u00d73 three times", 15, anchor="start") + text(650, 1009, "\u00bd half as fast", 15, anchor="start"))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["The program had not misheard the music. Music has several true speeds at once,", "and the foot picks one of them."]))
+    a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "A waltz", 17, bold=True) + text(48, 1194, "foot: 62", 15, anchor="start", bold=True) + "".join(dot(58 + i * 78, 1214, 9) for i in range(4)) + text(48, 1250, "new versions: 182", 15, anchor="start", bold=True) + "".join(dot(58 + i * 26, 1270, 9 if i % 3 == 0 else 6, INK if i % 3 == 0 else WHITE, 3) for i in range(10)) + lines(173, 1318, ["One tap in each bar,", "or all three beats?", "Both are there."], 15, 23))
+    a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "An order is not a speed", 17, bold=True) + "".join(text(354, 1194 + i * 32, t, 16, anchor="start") + text(604, 1194 + i * 32, v, 18, anchor="end", bold=True) for i, (t, v) in enumerate((("ordered", "80"), ("foot", "121"), ("all versions", "122")))) + lines(479, 1302, ["We had ordered this track from", "a music generator. The foot and", "the program agreed. Only the", "order said something else."], 15, 22))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "So we changed the question", 17, bold=True) + shape("M704 1180V1292M866 1180V1292", w=6) + "".join(shape(f"M704 {1196 + i * 28}H866", w=5) + box(752, 1184 + i * 28, 66, 23, WHITE, 3, 0) + text(785, 1202 + i * 28, t, 15, bold=True) for i, t in enumerate(("fast", "beat", "half", "bar"))) + lines(786, 1318, ["The program now shows all the", "steps it can confirm. The old", "version stayed."], 15, 23))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Listener's Foot", (
+        "Seven panels. 1: a robot finds the beat of music. Its new version gives 188 right answers on 200 computer sounds, the old one 153. 2: a person taps along to tracks without names, speeds or hints. "
+        "3: a trap: on one track the foot follows the drums, quick taps and pauses. Two rounds agree, but it is no beat. 4: this track is left out. For 12 others there is a beat. The new version is sure to win. "
+        "5: a chart with real measurements for 12 tracks. The old version has the same speed as the foot on 9 tracks; its misses are twice, twice and half the speed. Both new versions have the same speed on 7 tracks; their misses are three times the speed once and twice the speed four times. That is too little to say who is better. "
+        "6: why: in a waltz the foot tapped 62 times per minute, once in each bar, and the new versions counted all three beats, 182. A track ordered at 80 beats per minute was tapped at 121, and all versions found 122. So the program now shows a ladder with all the speeds it can confirm, and the old version stayed. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
 def next_story():
-    """To be continued: the meter of story 21 falls for the noise."""
+    """To be continued: the borrowed ear of story 23."""
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
          shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    o += [meter(408, 266, "ok", 1.05), wave(500, 214, 120, 44, INK, 2, 22), shape("M470 134q-14 -16 -26 0q0 14 26 30q26 -16 26 -30q-12 -16 -26 0Z", RED, 3)]
-    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 21", 20, color=WHITE), lines(828, 70, ["It was meant", "to love voices.", "", "Then it met", "the noise."], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Meter That Loved Noise", "A small meter stands under a lamp and looks at pure noise. Between them floats a heart. It was meant to love voices.", o
+    o += [meter(400, 266, "ok", 1.05, new=True), ear(560, 266, "oh", 1.05), shape("M456 196q22 -20 46 -2", w=4), text(480, 172, "?", 30, bold=True)]
+    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 23", 20, color=WHITE), lines(828, 70, ["The new meter", "works.", "", "But whom", "does it ask?"], 20, 26, color=WHITE)]
+    return 960, 300, "Next: The Borrowed Ear", "A new, green meter stands under a lamp and asks a small listener with a horn. It has to rely on the answer.", o
 
 
 def hero():
@@ -1476,12 +1595,14 @@ def cut(story, y, h):
 
 STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08, "09_seat": story_09, "10_witness": story_10, "11_sieves": story_11, "12_note": story_12,
            "13_chorus": story_13, "14_two": story_14, "15_costume": story_15, "16_beat": story_16, "17_suspects": story_17, "18_start": story_18, "19_rehearsal": story_19, "20_watchman": story_20,
+           "21_meter": story_21, "22_foot": story_22,
            "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
            "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708),
            "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708), "../art/peek_11": cut(story_11, 328, 708), "../art/peek_12": cut(story_12, 328, 708),
            "../art/peek_13": cut(story_13, 328, 708), "../art/peek_14": cut(story_14, 328, 708),
            "../art/peek_15": cut(story_15, 328, 708), "../art/peek_16": cut(story_16, 328, 708),
-           "../art/peek_17": cut(story_17, 328, 708), "../art/peek_18": cut(story_18, 328, 708), "../art/peek_19": cut(story_19, 328, 708), "../art/peek_20": cut(story_20, 328, 708)}
+           "../art/peek_17": cut(story_17, 328, 708), "../art/peek_18": cut(story_18, 328, 708), "../art/peek_19": cut(story_19, 328, 708), "../art/peek_20": cut(story_20, 328, 708),
+           "../art/peek_21": cut(story_21, 328, 708), "../art/peek_22": cut(story_22, 328, 708)}
 
 
 def render(story):

@@ -26,6 +26,10 @@ This step says nothing about the idea itself.
 
 - [Harmonics that move together](../../pharmakon/coherent-fm/README.md): did not work
 
+## In the comic
+
+[Story 21](../../comic/stories/21_meter.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

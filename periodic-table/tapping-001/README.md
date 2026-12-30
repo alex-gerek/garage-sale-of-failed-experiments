@@ -20,7 +20,11 @@ Gains on synthetic signals did not transfer to a person. Every miss was a relate
 
 ## What stays open
 
-One listener and 12 tracks; a difference of two is not significant.
+One listener and 12 tracks; a difference of two is not significant. It does not show that the old rule is better.
+
+## In the comic
+
+[Story 22](../../comic/stories/22_foot.md): the comic and the full explanation.
 
 ## Evidence
 

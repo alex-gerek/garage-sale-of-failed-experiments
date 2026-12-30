@@ -28,6 +28,7 @@ evidence = ["2026-11-12_band_split"]
 
 [[experiment]]
 id = "tapping-001"
+comic = 22
 title = "Candidates against a listener's taps"
 theme = "Finding the beat"
 verdict = "faded"
@@ -35,7 +36,7 @@ status = "not adopted"
 tried = "Compare the old rule and both candidates with a listener who tapped the beat."
 result = "The old rule matched 9 of 12 tracks, both candidates 7 of 12."
 lesson = "Gains on synthetic signals did not transfer to a person. Every miss was a related level (double, triple or half)."
-open = "One listener and 12 tracks; a difference of two is not significant."
+open = "One listener and 12 tracks; a difference of two is not significant. It does not show that the old rule is better."
 evidence = ["2026-11-13_beat_tapping"]
 
 [[experiment]]

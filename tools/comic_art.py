@@ -1505,7 +1505,7 @@ def story_21():
         a(box(366, 1176 + i * 22, 226, 22, PAPER, 0, 1.5))
     step = [round(42 * math.sin(i / 24 * 3 * math.pi) / 22) for i in range(25)]
     a("".join(dot(372 + i * 8.9, 1231 - v * 22 + (-4, 3, 0, 5, -2)[i % 5], 4) for i, v in enumerate(step)) + lines(479, 1314, ["Whatever is inside, even noise,", "sounds about like the place", "of the drawer."], 15, 23))
-    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "So the score was ours", 17, bold=True) + meter(786, 1294, "sad", .58) + bubble(786, 1191, ["I followed you."], (786, 1232)) + lines(786, 1314, ["We stopped before the real run.", "Now noise comes first,", "and it must score low."], 15, 23))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "Our steps could make it", 17, bold=True) + meter(786, 1294, "sad", .58) + bubble(786, 1191, ["I followed you."], (786, 1232)) + lines(786, 1314, ["We stopped before the real run.", "Now noise comes first,", "and it must score low."], 15, 23))
     a(closing(1412, 7))
     return W, 1708, "The Meter That Loved Noise", (
         "Seven panels. 1: a singer and five lines above each other that rise and fall together: the tones of one sung note. 2: a round meter is built to tell lines that move like the voice from lines that stand still. "
@@ -1545,7 +1545,7 @@ def story_22():
     a(panel(486, 332, 470, 336, 4, ["That track was left out. For 12 others we got", "a beat. We expected the new one to win."]))
     a(robot(576, 646, "sad") + text(576, 500, "old", 18, bold=True) + robot(722, 646, "ok") + text(722, 500, "new", 18, bold=True) + shoe(858, 646, 1.05) + bubble(742, 438, ["This will be easy."], (724, 480)))
     # 5
-    a(panel(4, 680, 952, 352, 5, ["The old one agreed with the foot on 9 of 12 tracks, the new ones on 7. Too few tracks to say", "who is better. But look at the misses: always twice, three times or half the speed."]))
+    a(panel(4, 680, 952, 352, 5, ["The old one agreed with the foot on 9 of 12 tracks, the new ones on 7. Too few tracks to say", "who is better. But look at the misses: about twice, three times or half the speed."]))
     a(text(118, 778, "12 tracks", 15, anchor="start", bold=True) + text(806, 778, "same as the foot", 15, bold=True))
     for r, (t, row) in enumerate(FOOT):
         y = 792 + r * 62

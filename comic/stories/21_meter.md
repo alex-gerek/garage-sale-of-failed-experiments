@@ -61,7 +61,7 @@ Why did the still tone pass? If one strong tone fills a drawer and the drawers n
 
 The code of Snip is closed. So we wrote a small, separate program for this page: [21_meter_toy.py](21_meter_toy.py). It has other settings than ours, but it makes the same kind of mistake. It needs Python with numpy and runs for a few seconds.
 
-| The invented voice moves by | The voice itself | A still sound | Only its 5 lowest tones | White noise | Not listening at all |
+| The invented voice moves by | The voice itself | A still sound | The same still sound, only its 5 lowest tones scored | White noise | Not listening at all |
 |---|---:|---:|---:|---:|---:|
 | 25 cents up and down | 0.99 | 0.12 | 0.01 | 0.86 | 0.98 |
 | **50 cents** | **1.00** | **0.85** | **0.05** | **0.96** | **0.99** |
@@ -71,7 +71,7 @@ The code of Snip is closed. So we wrote a small, separate program for this page:
 
 Look at the last column. There the program does not listen. It takes the middle of each drawer as "the measured frequency" and never opens the sound. It gets 0.98 to 1.00. **If a meter gives a high score without a sound, its high score says nothing about the sound.**
 
-The still sound shows how one can be fooled. With its low tones only, it gets a score near zero in the first two rows, and the meter looks healthy. That is how our first check could pass. With all 20 tones, the same sound gets 0.85 in the middle row.
+The still sound shows how one can be fooled. It always has 20 tones. If the meter scores only the 5 lowest, the result is near zero in the first two rows, and the meter looks healthy. That is how our first check could pass. If it scores all 20, the same sound gets 0.85 in the middle row.
 
 That noise gets 0.96 here as well is a coincidence of the settings. It does not confirm our number. It only shows how the mistake works.
 

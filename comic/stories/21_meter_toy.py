@@ -52,6 +52,6 @@ if __name__ == "__main__":
         few = np.random.default_rng(9).standard_normal(len(t)) * 1e-3
         still = tones(np.full(len(t), 200.0)) + few
         print(f"voice moves by {cents} cents:  the voice itself {meter(tones(pitch(t, cents)), cents):.2f}"
-              f"   a still sound {meter(still, cents):.2f}, its 5 lowest tones {meter(still, cents, upto=5):.2f}"
+              f"   a still sound {meter(still, cents):.2f}, scoring only its 5 lowest tones {meter(still, cents, upto=5):.2f}"
               f"   white noise {min(noise):.2f} to {max(noise):.2f}"
               f"   not listening {meter(few, cents, silent=True):.2f}")

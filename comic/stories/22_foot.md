@@ -49,7 +49,7 @@ For the other 12, the first two rounds agreed, always within 1.6 %.
 
 We had written down beforehand that both new versions would win. That was wrong.
 
-Is the old one better, then? We cannot say. The three versions agree on almost everything. On only two tracks is one right and the other wrong, and both went to the old one. If each version is equally likely to win such a track, both tracks go to the same side half of the time. That is no proof. It is only no gain.
+Is the old one better, then? We cannot say. The three versions agree on almost everything. On only two tracks is one right and the other wrong, and both went to the old one. If either version is equally likely to win such a track, and the two tracks have nothing to do with each other, both go to the same side half of the time. That is no proof. It is only no gain.
 
 ## 5. How they were wrong
 

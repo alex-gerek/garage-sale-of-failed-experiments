@@ -12,7 +12,7 @@ When we opened this garage, it held 119 failed experiments. It has grown since t
 
 A failed experiment does not make anybody happy. But it is an engine. It leaves us with a better question than the one we brought in, and the next morning we want to know the answer.
 
-Your ideas and your experiments make you a researcher. And the result? Of course we dream that our projects succeed. When they do not, the work has still done the most important thing: it has fed the curiosity that brings us back.
+Your ideas and your experiments make you a researcher. And the result? Of course we dream that our projects succeed. And when an experiment fails, the work has still done the most important thing: it has fed the curiosity that brings us back.
 
 Take what you like. The price is five minutes of reading. The hours are already paid.
 

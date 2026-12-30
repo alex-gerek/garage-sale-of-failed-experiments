@@ -11,8 +11,10 @@ Reviews 1 and 2 were made while the records of Snip were still part of this arch
 | # | Remark | Answer |
 |---|---|---|
 | 1 | "What the program looked at" is not what the first row measures, and it was measured with another filter than the second row | **Accepted.** The row is now called "kick and low part", and all rows use the same measure. The numbers changed a little: 18, 12 and 0 instead of 17, 13 and 0. |
-| 2 | The hole at the seam is real, but it was not shown to be the reason for the loss. The original record names another suspect | **Accepted, and tested.** A control moves the whole bass by the same step. None of the 30 pieces gets weaker, also not the worst one. So in these pieces the loss comes from leaving the high part behind. |
+| 2 | The hole at the seam is real, but it was not shown to be the reason for the loss. The original record names another suspect | **Accepted, and tested.** A control moves the whole bass by the same step. None of the 30 pieces loses 0.1 dB or more, also not the worst one. So with these steps, in these pieces, the loss comes from leaving the high part behind. |
 | 3 | The later guard is described too strongly, and the newer method is a prototype | **Accepted.** Both are said as they are, with the case in which the guard is skipped. |
+
+**Second look, same day.** Three remarks, all accepted. Our new test had shown that the loss comes from leaving the high part behind, and the story made "the seam" out of it. That is only one of the ways in which this does harm, and the story now says that their shares were not measured. "Nothing gets weaker" became "none loses 0.1 dB or more". And it was the old version without its guard that could not do nothing.
 
 **What we learn as editors.** A plausible reason with a formula is still a suspect. Here one more line of code gave the answer.
 

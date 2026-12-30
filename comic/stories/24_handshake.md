@@ -6,7 +6,7 @@
 
 # The full explanation
 
-**In short.** Kick drum and bass share the lowest tones. If one pushes while the other pulls, they weaken each other. Our program cut off the lowest part of the bass and moved only this part, by a few thousandths of a second, until it fitted the kick. For the kick and the low part, this worked: stronger or about the same in all 30 test pieces. In the whole sum, the low end became weaker in 23 of 30. The reason is the seam. Where the low and the high part of the bass meet, both contain the same tones, and now these worked against each other. When we move the whole bass by the same step, nothing gets weaker.
+**In short.** Kick drum and bass share the lowest tones. If one pushes while the other pulls, they weaken each other. Our program cut off the lowest part of the bass and moved only this part, by a few thousandths of a second, until it fitted the kick. For the kick and the low part, this worked: stronger or about the same in all 30 test pieces. In the whole sum, the low end became weaker in 23 of 30. The loss came from moving the low part and leaving the high part behind: when we move the whole bass by the same step, no piece loses 0.1 dB or more. One way in which this does harm is the seam. Where the two parts of the bass meet, both contain the same tones, and after the move these work against each other.
 
 **What you can reuse:** a rule for everything that is cut, changed and put together again, the formula for the hole at the seam, and a small program that repeats our test.
 
@@ -65,7 +65,9 @@ With our cut, a shift of 4.2 milliseconds makes a hole of 13.7 dB between 85 and
 
 This hits a sensitive place. The second tone of a low bass note lies just there: a note of 50 hertz has it at 100. The kick and the lowest tone had shaken hands. The second tone of the bass was torn in two.
 
-**Is the seam really the reason?** A hole in a curve is not yet a proof. The original report had also suspected something else for the worst piece: turning the low part upside down could spoil the long tail of the bass note after the kick. So we made the control in the third row. The step is the same, upside down where the program had chosen that, but now the high part moves too. There is no seam, and not one of the 30 pieces gets weaker. The worst piece, −1.17 dB before, is at +0.12 dB. So in these pieces the loss came from leaving the high part behind.
+**Is this really the reason for the loss?** A hole in a curve is not yet a proof. The original report had also suspected something else for the worst piece: turning the low part upside down could spoil the long tail of the bass note after the kick. So we made the control in the third row. The step is the same, upside down where the program had chosen that, but now the high part moves too. Nothing is torn apart, and not one of the 30 pieces loses 0.1 dB or more. The worst piece, −1.17 dB before, is at +0.12 dB. So in these pieces, with these steps, the loss came from leaving the high part behind.
+
+The hole at the seam is one way in which this does harm. There is a second one: the high part also meets the kick, and their sum changes as well when the rest of the bass moves. How much of the loss belongs to which, we did not measure.
 
 ## 5. Why did nobody notice?
 
@@ -76,7 +78,7 @@ What was missing was a final check: after putting everything together, measure t
 ## 6. What we decided
 
 - The old method got a guard. It now measures the result at the end. If the low end of the sum is more than 0.1 dB weaker than before, or if the bass has a hole at the seam without a clear gain, it normally returns the bass untouched. (If the check itself breaks down with an error, the old code still goes on without it.)
-- We also built an experimental prototype that goes another way: do not cut the bass at all. Move the *whole* bass for a short moment around each kick, at most 3 milliseconds, and only if the whole sum gains at least half a decibel. On the same 30 pieces this gave +0.58 dB on average, and none became weaker.
+- We also built an experimental prototype that goes another way: do not cut the bass at all. Move the *whole* bass for a short moment around each kick, at most 3 milliseconds, and only if the whole sum gains at least half a decibel. On the same 30 pieces this gave +0.58 dB on average, and no piece became weaker.
 - That is a result for pieces made by a computer. Real music is more difficult, and more low end is not the same as better sound.
 - And the simple way, one shift for the whole bass from beginning to end? It did no harm (+0.20 dB on average), but it helped only where it happened to fit. When the melody moves on, a shift that was right for one note can be wrong for the next.
 
@@ -102,7 +104,7 @@ These are our recommendations.
 
 - 30 pieces made by a computer, with one kind of kick and one long note each. That the high part left behind is the reason was shown only for these. Most of the 54 tests in the original report are of this kind. None is a real recording.
 - We measured strength below 100 hertz. We did not measure whether somebody hears the difference or likes it.
-- The prototype was allowed to move by 3 milliseconds, the old one by 6. It could also do nothing, and the old one could not. The comparison shows which program is safer, not which single idea made it so.
+- The prototype was allowed to move by 3 milliseconds, the old one by 6. It could also do nothing. The old version in this comparison, still without its guard, could not. The comparison shows which program is safer, not which single idea made it so.
 - The hole of 13.7 dB belongs to our cut at 100 hertz and to this shift. With another cut the curve is different.
 
 ## 10. Where the numbers come from

@@ -101,6 +101,8 @@ def main():
         page = base / "README.md"
         if page.is_file() and not all(r[k] in page.read_text(encoding="utf-8") for k in ("tried", "title", "status")):
             bad("page older than the catalogue, run tools/build.py", r["id"])
+        if r.get("plain") and re.search(r"\d", " ".join(r[k] for k in ("title", "status", "tried", "result", "lesson", "open"))):
+            bad("number on a page without numbers", r["id"])
         proof = ROOT / "local" / "closed" / r["project"] / r["id"] if r["closed"] else base
         if not (proof / "record.md").is_file():
             unproven += 1

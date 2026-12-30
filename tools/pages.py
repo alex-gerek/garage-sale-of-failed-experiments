@@ -29,7 +29,9 @@ def card(rec, files, omitted, src, commit, linked):
         out += ["## In the comic", "", f"[Story {rec['comic']}](../../comic/stories/{story.name}): the comic and the full explanation.", ""]
     if rec["closed"]:
         return "\n".join(out + ["## Evidence", "", "The original record and the code belong to a closed part of the project and are not published. "
-                                "We compared the numbers on this page with that record. A reader cannot repeat this check.", "",
+                                + ("Performance figures and technical settings are left out on purpose. We compared this page with that record. " if rec.get("plain")
+                                   else "We compared the numbers on this page with that record. ")
+                                + "A reader cannot repeat this check.", "",
                                 "Terms: [glossary](../../docs/GLOSSARY.md)"])
     out += ["## Evidence", "", "- [Full original record](record.md)"]
     if files:

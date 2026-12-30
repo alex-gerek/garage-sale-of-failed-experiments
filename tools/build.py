@@ -128,17 +128,23 @@ def main():
     COMMIT["snip"] = a.snip_commit
     repo = {"snip": a.snip, "periodic-table": a.pts, "pharmakon": a.pharmakon, "blind-signal-discovery": a.bsd}
 
-    def show(p, f):
-        return git(repo[p], "show", f"{COMMIT[p]}:{f}").decode("utf-8")
+    def show(p, f, commit=""):
+        return git(repo[p], "show", f"{commit or COMMIT[p]}:{f}").decode("utf-8")
     journal = {p: show(p, "docs/research_journal.md") for p in ("snip", "periodic-table")}
     jr = {p: journal_blocks(t) for p, t in journal.items()}
-    known = show("snip", "docs/what_is_known.md").splitlines()
     notes = show("pharmakon", "docs/DEV_NOTE_MATH_AUDIT_FIXES.md")
     voice = (Path(a.voice) / "README_voice_research.md").read_text(encoding="utf-8")
     records = catalog.load()
     links = catalog.related(records)
     private = tomllib.loads((ROOT / "local" / "closed.toml").read_text(encoding="utf-8"))
     by_id = {r["id"]: r for r in records}
+    later = {}  # a closed entry may name a later commit of its project in local/closed.toml
+
+    def snip(commit):
+        if commit not in later:
+            text = show("snip", "docs/research_journal.md", commit)
+            later[commit] = text, journal_blocks(text), show("snip", "docs/what_is_known.md", commit).splitlines()
+        return later[commit]
 
     for rec in records:
         p, src, rows, own = rec["project"], "", [], {}
@@ -148,13 +154,16 @@ def main():
         name = own.get("journal", rec["id"])
         rec["source"], ev = own.get("source", rec["source"]), own.get("evidence", rec["evidence"])
         if p in jr:
+            at = own.get("commit") or COMMIT[p]
+            if p == "snip":
+                journal[p], jr[p], known = snip(at)
             ids = [name] + ([name + "-erratum-1"] if name + "-erratum-1" in jr[p] else []) + own.get("with", [])
             extra = {"live-001": ["ladder-diag-001"], "ladder-005": ["live2-taps"], "pulse-003": ["pulse-002"]}.get(rec["id"], [])
             body = [jr[p][i] for i in ids + extra]
             note = "\n\n---\n\n".join(body)
-            data = tree(repo[p], COMMIT[p], ["experiments/" + e for e in ev])
+            data = tree(repo[p], at, ["experiments/" + e for e in ev])
             for run in {m for f in data for m in re.findall(r"/runs/([^/]+)/", f)}:
-                if run in journal[p] and run not in note and run not in OTHER_STEP:
+                if run in journal[p] and run not in note and run not in OTHER_STEP and run not in own.get("named_elsewhere", []):
                     raise SystemExit(f"{p}/{rec['id']}: the journal mentions run {run}, but not in the part taken for this step")
             src = ", `docs/research_journal.md`" if p != "snip" else ""
             if p == "snip":

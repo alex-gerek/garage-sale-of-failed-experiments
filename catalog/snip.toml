@@ -812,3 +812,171 @@ lesson = "Count the usable songs before fixing the plan."
 open = "The other set gave descriptive hints only."
 date = "2026-12-08"
 closed = true
+
+[[experiment]]
+id = "realsongs-001"
+title = "Fifteen recorded songs and mixes for training"
+theme = "Models and training"
+verdict = "no"
+status = "harm by the research rules"
+tried = "Add a fixed bundle of fifteen recorded songs and mixes to the training, with the same amount of training in total."
+result = "The music did not come out better. On one test set more music got into the voice, on the other more voice stayed in the music."
+lesson = "This bundle, with this amount of training, did not improve the separation."
+open = "The songs, the mixes and the way of counting them changed together, so the cause is not established."
+date = "2026-12-24"
+closed = true
+plain = true
+
+[[experiment]]
+id = "quiettrain-001"
+title = "Training with quieter voices"
+theme = "Models and training"
+verdict = "no"
+status = "harm"
+tried = "Replace a part of the training examples by versions in which the voice is much quieter."
+result = "The training error on these examples fell. On singers the network had never heard, a quiet voice gained less than we had asked, and on one set more voice stayed in the music."
+lesson = "A lower error on the new training examples did not bring the gain we needed on new singers."
+open = "This is a result about this one replacement, not about training with quiet voices in general."
+date = "2026-12-27"
+closed = true
+plain = true
+
+[[experiment]]
+id = "widepair-001"
+title = "Two wider models that decide together"
+theme = "Models and training"
+verdict = "no"
+status = "not eligible"
+tried = "Take two existing wider networks, trained alike from different random starts, and use the mean of their decisions."
+result = "On the excerpts where the first one had failed before, the pair still let too much music into the voice. By our rule the test stopped there."
+lesson = "The mean of these two models did not remove the weakness on these excerpts."
+open = "The longer test was not run. The result does not say that every pair must fail."
+date = "2026-12-28"
+closed = true
+plain = true
+
+[[experiment]]
+id = "convnet-001"
+title = "A small network of another shape"
+theme = "Models and training"
+verdict = "no"
+status = "closed in this form"
+tried = "Train a much smaller network of a different, well-known kind on the same examples."
+result = "On singers it had never heard, it separated worse than our present network, and more voice stayed in the music."
+lesson = "This small network, trained this way, was no replacement."
+open = "Too little training, too few weights or an unsuitable shape: we cannot tell them apart."
+date = "2026-12-28"
+closed = true
+plain = true
+
+[[experiment]]
+id = "comptime-001"
+title = "A compressor before the separation"
+theme = "Questions about songs and recordings"
+verdict = "unanswered"
+status = "small change for the mild setting, mixed for the strong one"
+tried = "Turn a song down where it is loud, as a compressor does. Compare two orders: compress first and then separate, or separate first and then turn both parts down in the same way."
+result = "The mild setting met our rule for a small change of the averages. The strong setting fell between the rule for harm and the rule for a small change, so for the strong setting there is no answer."
+lesson = "Between a rule for harm and a rule for a small change there can be a gap. A result can fall into it."
+open = "Limiters, equalisers and lossy formats were not tested."
+date = "2026-12-26"
+closed = true
+plain = true
+
+[[experiment]]
+id = "songtable-001"
+title = "Is it always the same song that breaks?"
+theme = "Broken measurements and rules"
+verdict = "unanswered"
+status = "no answer"
+tried = "Lay six earlier changes side by side on the same songs and look for a song that is hard for all of them."
+result = "Four of the changes broke a limit on every song, so they could not show which song is hard. The other two gave too few cases."
+lesson = "A method that fails on every song cannot tell you which song is difficult. Count the breaks for each method before you plan such a table."
+open = "Whether some songs are always hard is not known."
+date = "2026-12-26"
+closed = true
+plain = true
+
+[[experiment]]
+id = "together-001"
+title = "Tones that move together, without a pitch"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "closed after synthetic checks"
+tried = "Recognise a voice because its tones move together, without knowing the note."
+result = "Tested on artificial sounds only. The first version also accepted tones that moved at the same rate, but not together. With the repaired version, the share of accepted tones from the voice-like sound fell sharply beside a steady chord that was nearly as loud. It also accepted an instrument with vibrato."
+lesson = "Moving like a voice does not mean being a voice."
+open = "No song was tested. Another way to measure the motion or to choose the tones may do better."
+date = "2026-12-26"
+closed = true
+plain = true
+
+[[experiment]]
+id = "instrleak-001"
+title = "Which instruments slip into the voice?"
+theme = "Questions about songs and recordings"
+verdict = "no"
+status = "criterion not met"
+tried = "Look for a class of instruments that enters the voice clearly more than the others."
+result = "No class that we tested met the rule on both sets of songs. A promising result on one set was not confirmed under the rule on the other."
+lesson = "A promising result on one set of songs needs a second set."
+open = "Some classes appeared in only a few songs. Other ways of grouping were not tested."
+date = "2026-12-24"
+closed = true
+plain = true
+
+[[experiment]]
+id = "flicker-001"
+title = "Smooth the decisions over time"
+theme = "Recent corrections of the Snip mask"
+verdict = "no"
+status = "closed in this form"
+tried = "Smooth the decisions of the program over time, in two ways."
+result = "Both ways left more voice in the music on all tested records."
+lesson = "Smoother decisions did not mean a cleaner separation here."
+open = "Other ways of smoothing were not judged."
+date = "2026-12-28"
+closed = true
+plain = true
+
+[[experiment]]
+id = "timbre-001"
+title = "A dictionary of voice colours"
+theme = "Hand-made cues for the voice"
+verdict = "no"
+status = "closed in this form"
+tried = "Describe the colour of a voice by the nearest entry of a small dictionary, and correct the result with it."
+result = "The dictionary was too coarse. The music came out worse with the correction than without it."
+lesson = "The nearest entry of this dictionary was not near enough for a correction."
+open = "Another description of the colour was not tested."
+date = "2026-12-26"
+closed = true
+plain = true
+
+[[experiment]]
+id = "backing-001"
+title = "Do placement or repetition explain why backing voices stay?"
+theme = "Questions about songs and recordings"
+verdict = "no"
+status = "criterion not met"
+tried = "Move the same backing voices to one side, or let them repeat in different ways, and see whether more of them stays in the music."
+result = "Both differences pointed the expected way on average, but both stayed below our bar."
+lesson = "Staying below the bar is not a proof of no effect."
+open = "Only a few singers were tested, in arrangements that we built ourselves."
+date = "2026-12-28"
+closed = true
+plain = true
+
+[[experiment]]
+id = "offset-test-001"
+title = "Take away a constant offset"
+theme = "Questions about songs and recordings"
+verdict = "mixed"
+status = "not adopted"
+tried = "Some recordings carry a constant offset, which can make a click at both ends of the result. Subtract the average of the whole song first."
+result = "The clicks at the ends went away. But where digital silence stood beside the offset, the correction made a new one."
+lesson = "A correction for the whole song can do harm in its silent places."
+open = "This result concerns only the subtraction of the average of the whole song."
+date = "2026-12-27"
+closed = true
+plain = true

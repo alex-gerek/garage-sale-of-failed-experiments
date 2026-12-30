@@ -2,7 +2,7 @@
 
 # Garage Sale of Failed Experiments
 
-We build small programs that work with sound. Most of what we try does not work. We kept all of it: **119 experiments**, what happened, and why.
+We build small programs that work with sound. Most of what we try does not work. So we kept the records. Here are **131 experiments**: what happened, and why.
 
 Take what you like. The price is five minutes of reading. The hours are already paid.
 
@@ -184,11 +184,11 @@ The experiments come from four projects. Snip is closed. The other three are ope
 <!-- counts -->
 | Project | [Did not work](VERDICTS.md#did-not-work) | [Helped, but not safely](VERDICTS.md#helped-but-not-safely) | [Did not hold up](VERDICTS.md#did-not-hold-up) | [No answer](VERDICTS.md#no-answer) | Total |
 |---|---:|---:|---:|---:|---:|
-| [Snip](INDEX.md#snip) | 34 | 19 | 2 | 6 | 61 |
+| [Snip](INDEX.md#snip) | 43 | 20 | 2 | 8 | 73 |
 | [PHARMAKON](INDEX.md#pharmakon) | 17 | 4 | 2 | 1 | 24 |
 | [Blind Signal Discovery](INDEX.md#blind-signal-discovery) | 13 | 4 | 2 | 1 | 20 |
 | [Periodic Table of Sound](INDEX.md#periodic-table-of-sound) | 6 | 2 | 5 | 1 | 14 |
-| **All** | **70** | **29** | **11** | **9** | **119** |
+| **All** | **79** | **30** | **11** | **11** | **131** |
 <!-- /counts -->
 
 - **Looking for a topic?** [Index by project](INDEX.md), or download [catalogue.html](catalogue.html) and open it in a browser to search.
@@ -234,7 +234,8 @@ Not included:
 - experiments that worked and are in use;
 - pure measurements that tested no idea (some are attached to the failure they explain);
 - software bugs that were simply fixed;
-- experiments that were still running on 2026-12-23, such as `orderlink-001`;
+- experiments that were still running on 2026-12-30;
+- some records of the closed projects, left out on purpose;
 - PHARMAKON PRO, which has no recorded research experiments.
 
 The copies were taken from these commits: PHARMAKON `d3c2c09`, Blind Signal Discovery `eecee02`, Periodic Table of Sound `c63aac6`. The voice research of PHARMAKON comes from notes that were never under version control.

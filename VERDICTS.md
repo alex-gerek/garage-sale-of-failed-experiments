@@ -4,7 +4,7 @@ The four verdicts are our own summary. The status given by the source project st
 
 ## Did not work
 
-It missed its target, made things worse or changed nothing useful. 70 experiments.
+It missed its target, made things worse or changed nothing useful. 79 experiments.
 
 | Experiment | Project | What happened |
 |---|---|---|
@@ -42,6 +42,15 @@ It missed its target, made things worse or changed nothing useful. 70 experiment
 | [Whiten the inputs](snip/whiten-001/README.md)<br>`whiten-001` | Snip | Training error fell by 11 to 12 %, but held-out error rose by 31.8 and 29.8 %. |
 | [Recalibrate a timid mask](snip/maskcal-001/README.md)<br>`maskcal-001` | Snip | The fitted curves were almost straight lines (slopes 0.95 to 1.00), and the finished sound of five test excerpts barely changed. That narrow check passed, but the full product test was not run, because its failure was clearly predictable. |
 | [Neighbours in time and frequency together](snip/nbrscreen-001/README.md)<br>`nbrscreen-001` | Snip | The advantage was +0.008 and +0.006; the bar was +0.010. Time alone and frequency alone each helped in all 16 groups. |
+| [Fifteen recorded songs and mixes for training](snip/realsongs-001/README.md)<br>`realsongs-001` | Snip | The music did not come out better. On one test set more music got into the voice, on the other more voice stayed in the music. |
+| [Training with quieter voices](snip/quiettrain-001/README.md)<br>`quiettrain-001` | Snip | The training error on these examples fell. On singers the network had never heard, a quiet voice gained less than we had asked, and on one set more voice stayed in the music. |
+| [Two wider models that decide together](snip/widepair-001/README.md)<br>`widepair-001` | Snip | On the excerpts where the first one had failed before, the pair still let too much music into the voice. By our rule the test stopped there. |
+| [A small network of another shape](snip/convnet-001/README.md)<br>`convnet-001` | Snip | On singers it had never heard, it separated worse than our present network, and more voice stayed in the music. |
+| [Tones that move together, without a pitch](snip/together-001/README.md)<br>`together-001` | Snip | Tested on artificial sounds only. The first version also accepted tones that moved at the same rate, but not together. With the repaired version, the share of accepted tones from the voice-like sound fell sharply beside a steady chord that was nearly as loud. It also accepted an instrument with vibrato. |
+| [Which instruments slip into the voice?](snip/instrleak-001/README.md)<br>`instrleak-001` | Snip | No class that we tested met the rule on both sets of songs. A promising result on one set was not confirmed under the rule on the other. |
+| [Smooth the decisions over time](snip/flicker-001/README.md)<br>`flicker-001` | Snip | Both ways left more voice in the music on all tested records. |
+| [A dictionary of voice colours](snip/timbre-001/README.md)<br>`timbre-001` | Snip | The dictionary was too coarse. The music came out worse with the correction than without it. |
+| [Do placement or repetition explain why backing voices stay?](snip/backing-001/README.md)<br>`backing-001` | Snip | Both differences pointed the expected way on average, but both stayed below our bar. |
 | [First resonance meter](pharmakon/resonance-v1/README.md)<br>`resonance-v1` | PHARMAKON | Several of its strongest finds lay almost exactly on musical notes, such as C7 at 2093 Hz. In clean test songs the same kind of meter gave only false alarms. |
 | [Same loudness before the tape stage](pharmakon/tape-loudness-reference/README.md)<br>`tape-loudness-reference` | PHARMAKON | The spread of distortion between tracks grew from 7.8 to about 11 dB. One track with very high peaks made the difference. |
 | [One phase shift for kick and bass](pharmakon/legacy-sub-sync/README.md)<br>`legacy-sub-sync` | PHARMAKON | On 30 synthetic runs the sub level fell by 0.45 dB on average and by 1.17 dB at worst. |
@@ -81,7 +90,7 @@ It missed its target, made things worse or changed nothing useful. 70 experiment
 
 ## Helped, but not safely
 
-Something improved, but another measure, song or case got worse or broke a limit. 29 experiments.
+Something improved, but another measure, song or case got worse or broke a limit. 30 experiments.
 
 | Experiment | Project | What happened |
 |---|---|---|
@@ -104,6 +113,7 @@ Something improved, but another measure, song or case got worse or broke a limit
 | [A network four times wider](snip/wide-001/README.md)<br>`wide-001` | Snip | All set averages passed (+0.03 to +0.18 dB), but two songs broke three limits, by up to 0.84 dB against 0.5 dB. |
 | [A stereo correction at the output](snip/stereoout-001/README.md)<br>`stereoout-001` | Snip | Every set average improved (+0.28 to +0.41 dB instrumental SI-SDR), but three songs with real voices kept more voice in the music, up to +2.14 dB. |
 | [A small correction from neighbouring moments](snip/timebin-001/README.md)<br>`timebin-001` | Snip | The order of cells improved (0.273 to 0.354), but music in the vocals rose by 0.537 dB against a limit of 0.50 dB. |
+| [Take away a constant offset](snip/offset-test-001/README.md)<br>`offset-test-001` | Snip | The clicks at the ends went away. But where digital silence stood beside the offset, the correction made a new one. |
 | [Give the bass its upper harmonics back](pharmakon/bass-harmonics/README.md)<br>`bass-harmonics` | PHARMAKON | Bass gained 1.07 dB on average, but Other lost up to 0.86 dB, and all stems were safe in only 6 of 10 songs. |
 | [Move whispers from Drums to Vocals](pharmakon/whisper-out-of-drums/README.md)<br>`whisper-out-of-drums` | PHARMAKON | Drums got cleaner on all 16 songs (+0.1 to +0.25 dB), but the vocals of some songs lost up to 3.4 dB. |
 | [Cut the tracked voice from Other](pharmakon/hybrid-comb-cut/README.md)<br>`hybrid-comb-cut` | PHARMAKON | Every variant that removed real leakage hurt Other on the development songs. With the true pitch it gained 0.66 dB and leakage fell from 24.7 to 13.7 %. |
@@ -135,7 +145,7 @@ It looked good at first and failed on new, real or more honest data. 11 experime
 
 ## No answer
 
-The experiment could not decide its question. This says nothing against the idea. 9 experiments.
+The experiment could not decide its question. This says nothing against the idea. 11 experiments.
 
 | Experiment | Project | What happened |
 |---|---|---|
@@ -145,6 +155,8 @@ The experiment could not decide its question. This says nothing against the idea
 | [A fixed limit for that switch](snip/guard-001/README.md)<br>`guard-001` | Snip | Only 1 of 16 voices was harmed; at least 5 were needed to judge the limit. |
 | [Is it worth building a time-and-frequency network?](snip/tfread-001/README.md)<br>`tfread-001` | Snip | No comparison in them showed a gain from the second direction alone, and the published models far exceed our computing limit. |
 | [Where the drums enter the vocals](snip/drumleak-001/README.md)<br>`drumleak-001` | Snip | One of the two required sets had only three songs with drums, fewer than the four set as a minimum. |
+| [A compressor before the separation](snip/comptime-001/README.md)<br>`comptime-001` | Snip | The mild setting met our rule for a small change of the averages. The strong setting fell between the rule for harm and the rule for a small change, so for the strong setting there is no answer. |
+| [Is it always the same song that breaks?](snip/songtable-001/README.md)<br>`songtable-001` | Snip | Four of the changes broke a limit on every song, so they could not show which song is hard. The other two gave too few cases. |
 | [Human vibrato is uneven](pharmakon/vibrato-irregularity/README.md)<br>`vibrato-irregularity` | PHARMAKON | The question could not be tested: synths had vibrato in only 6 % of their clean frames and in none of the mix. Against instruments played by people, the unevenness of the rate did not help (AUC 0.51 clean, 0.59 in the mix). |
 | [Fit the waveform directly](blind-signal-discovery/waveform-model/README.md)<br>`waveform-model` | Blind Signal Discovery | Four of five two-tone cases were found within 0.1 Hz; a weak one was fitted at 85.93 and 406.30 Hz. The two-tone model also fitted noise better. |
 | [Joins compared with the same track](periodic-table/seam-002/README.md)<br>`seam-002` | Periodic Table of Sound | A 12 kHz low-pass was seen in 67 % of cases and splices in 14 to 29 %. Level steps, tilt and added noise stayed at chance. |

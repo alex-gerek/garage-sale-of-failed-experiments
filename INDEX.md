@@ -1,10 +1,10 @@
 # Index by project
 
-119 failed experiments. See also: [by verdict](VERDICTS.md), [lessons](LESSONS.md), [glossary](docs/GLOSSARY.md).
+131 failed experiments. See also: [by verdict](VERDICTS.md), [lessons](LESSONS.md), [glossary](docs/GLOSSARY.md).
 
 ## Snip
 
-61 experiments.
+73 experiments.
 
 ### Background and repetition
 
@@ -38,12 +38,15 @@
 | [Relative speed of frequency change](snip/fsfrscreen-001/README.md)<br>`fsfrscreen-001` | Did not work | Relative gain +0.00049 against a bar of 0.05, although the cue covered 60.8 % of the remaining error. |
 | [Voice lost when an instrument enters](snip/oldnew-001/README.md)<br>`oldnew-001` | Did not work | Supported in 2 of 9 groups. Those cells hold 2.23 % of the lost voice. |
 | [A learned dictionary of the accompaniment (NMF)](snip/ceiling-001-nmf/README.md)<br>`ceiling-001-nmf` | Did not work | 1.4 dB more voice left than Snip on one set and 5.1 dB more on the other. The dictionary from the true instrumental also left more voice than Snip. |
+| [Tones that move together, without a pitch](snip/together-001/README.md)<br>`together-001` | Did not work | Tested on artificial sounds only. The first version also accepted tones that moved at the same rate, but not together. With the repaired version, the share of accepted tones from the voice-like sound fell sharply beside a steady chord that was nearly as loud. It also accepted an instrument with vibrato. |
+| [A dictionary of voice colours](snip/timbre-001/README.md)<br>`timbre-001` | Did not work | The dictionary was too coarse. The music came out worse with the correction than without it. |
 
 ### Broken measurements and rules
 
 | Experiment | Verdict | What happened |
 |---|---|---|
 | [The screen that nothing could pass](snip/screencal-001/README.md)<br>`screencal-001` | No answer | No control passed. With the noise level measured here, the score could not rise above about 0.065, and the bar was 0.10. |
+| [Is it always the same song that breaks?](snip/songtable-001/README.md)<br>`songtable-001` | No answer | Four of the changes broke a limit on every song, so they could not show which song is hard. The other two gave too few cases. |
 
 ### Harmonic fill
 
@@ -84,6 +87,10 @@
 | [Whiten the inputs](snip/whiten-001/README.md)<br>`whiten-001` | Did not work | Training error fell by 11 to 12 %, but held-out error rose by 31.8 and 29.8 %. |
 | [A network four times wider](snip/wide-001/README.md)<br>`wide-001` | Helped, but not safely | All set averages passed (+0.03 to +0.18 dB), but two songs broke three limits, by up to 0.84 dB against 0.5 dB. |
 | [Recalibrate a timid mask](snip/maskcal-001/README.md)<br>`maskcal-001` | Did not work | The fitted curves were almost straight lines (slopes 0.95 to 1.00), and the finished sound of five test excerpts barely changed. That narrow check passed, but the full product test was not run, because its failure was clearly predictable. |
+| [Fifteen recorded songs and mixes for training](snip/realsongs-001/README.md)<br>`realsongs-001` | Did not work | The music did not come out better. On one test set more music got into the voice, on the other more voice stayed in the music. |
+| [Training with quieter voices](snip/quiettrain-001/README.md)<br>`quiettrain-001` | Did not work | The training error on these examples fell. On singers the network had never heard, a quiet voice gained less than we had asked, and on one set more voice stayed in the music. |
+| [Two wider models that decide together](snip/widepair-001/README.md)<br>`widepair-001` | Did not work | On the excerpts where the first one had failed before, the pair still let too much music into the voice. By our rule the test stopped there. |
+| [A small network of another shape](snip/convnet-001/README.md)<br>`convnet-001` | Did not work | On singers it had never heard, it separated worse than our present network, and more voice stayed in the music. |
 
 ### Recent corrections of the Snip mask
 
@@ -96,6 +103,16 @@
 | [Neighbours in time and frequency together](snip/nbrscreen-001/README.md)<br>`nbrscreen-001` | Did not work | The advantage was +0.008 and +0.006; the bar was +0.010. Time alone and frequency alone each helped in all 16 groups. |
 | [A small correction from neighbouring moments](snip/timebin-001/README.md)<br>`timebin-001` | Helped, but not safely | The order of cells improved (0.273 to 0.354), but music in the vocals rose by 0.537 dB against a limit of 0.50 dB. |
 | [Where the drums enter the vocals](snip/drumleak-001/README.md)<br>`drumleak-001` | No answer | One of the two required sets had only three songs with drums, fewer than the four set as a minimum. |
+| [Smooth the decisions over time](snip/flicker-001/README.md)<br>`flicker-001` | Did not work | Both ways left more voice in the music on all tested records. |
+
+### Questions about songs and recordings
+
+| Experiment | Verdict | What happened |
+|---|---|---|
+| [A compressor before the separation](snip/comptime-001/README.md)<br>`comptime-001` | No answer | The mild setting met our rule for a small change of the averages. The strong setting fell between the rule for harm and the rule for a small change, so for the strong setting there is no answer. |
+| [Which instruments slip into the voice?](snip/instrleak-001/README.md)<br>`instrleak-001` | Did not work | No class that we tested met the rule on both sets of songs. A promising result on one set was not confirmed under the rule on the other. |
+| [Do placement or repetition explain why backing voices stay?](snip/backing-001/README.md)<br>`backing-001` | Did not work | Both differences pointed the expected way on average, but both stayed below our bar. |
+| [Take away a constant offset](snip/offset-test-001/README.md)<br>`offset-test-001` | Helped, but not safely | The clicks at the ends went away. But where digital silence stood beside the offset, the correction made a new one. |
 
 ## PHARMAKON
 

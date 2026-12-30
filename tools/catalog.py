@@ -12,7 +12,7 @@ VERDICTS = {
     "unanswered": ("No answer", "The experiment could not decide its question. This says nothing against the idea."),
 }
 TEXTS = ("title", "theme", "status", "tried", "result", "lesson", "open")
-FIELDS = {"id", "comic", "verdict", "source", "evidence", "date", "closed", *TEXTS}
+FIELDS = {"id", "comic", "verdict", "source", "evidence", "date", "closed", "plain", *TEXTS}
 
 
 def load():

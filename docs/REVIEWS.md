@@ -2,6 +2,18 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 14, 2026-12-30: twelve new failures of Snip
+
+**Scope.** Codex compared the texts of twelve new pages with the closed records and looked for anything that says too much about a closed product. Nothing was committed before this review was closed.
+
+**Result.** Nine remarks, then four in a second look. All accepted.
+
+- **What a page may tell.** Two more records are now told in general words only. One page got a neutral name.
+- **Lessons wider than the test.** Four texts said more than was measured. One example: a lower training error had become "the network got better".
+- **A missing comparison.** The page about the compressor now says that two orders were compared, and that only the strong setting stays without an answer.
+- **An honest frame.** The front page says that some records of the closed projects are left out on purpose.
+- **A check that could be skipped.** The new rule against figures on these pages ran only where the private records were present. It now runs always.
+
 ## Review 13, 2026-12-30: the lessons, rewritten
 
 **Scope.** Codex compared the new [LESSONS.md](../LESSONS.md) with the linked stories and records.

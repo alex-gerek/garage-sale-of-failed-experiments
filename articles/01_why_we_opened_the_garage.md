@@ -6,7 +6,7 @@
 
 Every project shows its best table. The things that did not work stay in the garage, behind the door. Then somebody else has the same idea, pays the same hours and gets the same result.
 
-We have a full garage. We make small programs that work with sound: one takes the voice out of a song, one masters music, one looks for strange signals, one measures sound itself. We write everything down while we do it, including the days when nothing works. Now 119 of these experiments are on the tables. In 70 of them the idea did not work. In 29 something got better and something else got worse. 11 looked good at first and then fell apart. 9 gave no answer at all.
+We have a full garage. We make small programs that work with sound: one takes the voice out of a song, one masters music, one looks for strange signals, one measures sound itself. We write everything down while we do it, including the days when nothing works. Now 131 of these experiments are on the tables. In 79 of them the idea did not work. In 30 something got better and something else got worse. 11 looked good at first and then fell apart. 11 gave no answer at all.
 
 ## Two examples
 
@@ -22,7 +22,7 @@ And most failures are smaller than they feel. One version of an idea failed, on 
 
 ## Why a comic?
 
-Because nobody reads a list of 119 failures. A picture shows the idea in a minute. Whoever wants more finds the method, the numbers and the limits below it, with a list of things to use in their own work.
+Because nobody reads a list of 131 failures. A picture shows the idea in a minute. Whoever wants more finds the method, the numbers and the limits below it, with a list of things to use in their own work.
 
 Twenty-four stories are ready. The next one is about two good programs and the middle between them.
 

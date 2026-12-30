@@ -14,6 +14,7 @@ A curious reader who knows neither the project nor its short names. They should 
 ## Truth
 
 - Snip is closed. About Snip itself we say only this: it is a stem splitter, a small, proud neural network with a lot of mathematics behind it. Its pages say what failed and why, never what works in the product, how it is built, or which idea comes next.
+- New pages about closed work carry `plain = true`: no performance figures and no technical settings, also not in words. `tools/check.py` finds digits only; a person has to look for the rest.
 - Every number stands in the record. Rounding is allowed, improving is not.
 - A cause is named only if the experiment tested it. Otherwise: "the cause is not established".
 - Later corrections in a record win over earlier sentences.

@@ -2,7 +2,13 @@
 
 # Garage Sale of Failed Experiments
 
-We build small programs that work with sound. Most of what we try does not work. So we kept the records. Here are **131 experiments**: what happened, and why. There were 119 when we opened this garage. [We are sure there will be more.](#why-we-keep-going)
+We build small programs that work with sound. Most of what we try does not work. So we kept the records: what happened, and why.
+
+When we opened this garage, it held 119 failed experiments. It has grown since then, and we are sure that it will keep growing.
+
+A failed experiment does not make anybody happy. But it is an engine. It leaves us with a better question than the one we brought in, and the next morning we want to know the answer.
+
+Your ideas and your experiments make you a researcher. And the result? Of course we dream that our projects succeed. When they do not, the work has still done the most important thing: it has fed the curiosity that brings us back.
 
 Take what you like. The price is five minutes of reading. The hours are already paid.
 
@@ -10,7 +16,7 @@ Take what you like. The price is five minutes of reading. The hours are already 
 
 Each story shows the idea in pictures first. Below the comic is the full explanation: how it worked, why it did not, and what you can use in your own project.
 
-**Prefer a book?** The first twenty stories are also two books: [Volume One](https://github.com/alex-gerek/garage-sale-of-failed-experiments/releases/tag/volume-1), stories 1 to 10, and [Volume Two](https://github.com/alex-gerek/garage-sale-of-failed-experiments/releases/tag/volume-2), stories 11 to 20. Each is a PDF and an e-book, free to download. The e-books also work on a black and white reader.
+**Prefer a book?** The first twenty stories are also two books: [Volume One](https://github.com/alex-gerek/garage-sale-of-failed-experiments/releases/tag/volume-1), stories 1 to 10, and [Volume Two](https://github.com/alex-gerek/garage-sale-of-failed-experiments/releases/tag/volume-2), stories 11 to 20. Each is a PDF and an e-book, free to download. The e-books also work on a black and white reader. Both books say 119 experiments, and we leave it there: it was true when we made them.
 
 <table>
 <tr>
@@ -195,14 +201,6 @@ The experiments come from four projects. Snip is closed. The other three are ope
 - **Want the short version?** [Ten lessons](LESSONS.md).
 - **Looking for ideas worth another try?** [Index by verdict](VERDICTS.md), starting with "No answer" and "Helped, but not safely".
 - **Lost in the terms?** [Glossary](docs/GLOSSARY.md).
-
-## Why we keep going
-
-When we opened this garage, it held 119 failed experiments. The first two books still carry that number, and we will leave it there: it was true when we made them. The garage has grown since then, and we are sure that it will keep growing.
-
-A failed experiment does not make anybody happy. But it is an engine. It leaves us with a better question than the one we brought in, and the next morning we want to know the answer.
-
-Your ideas and your experiments make you a researcher. And the result? Of course we dream that our projects succeed. When they do not, the work has still done the most important thing: it has fed the curiosity that brings us back.
 
 ## Why keep them
 

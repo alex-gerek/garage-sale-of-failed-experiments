@@ -3,8 +3,8 @@
   python 24_handshake_check.py        needs numpy and scipy, runs for a few seconds
 
 Makes the 30 test pieces of the original report again, moves only the low part of the bass
-as our old program did, and measures twice: what the program looked at (kick and low part),
-and what one hears in the end (everything below 100 hertz). Compares the second with the stored results.
+as our old program did, and measures the strength below 100 hertz: of kick and low part, and of the whole sum.
+The control moves the whole bass by the same step. Compares the whole sums with the stored results.
 """
 import csv
 from pathlib import Path
@@ -53,16 +53,18 @@ def one(kick, bass):
     most = int(FARTHEST * RATE)
     match = signal.correlate(kick_low, low)[len(low) - 1 - most:len(low) + most]
     best = int(np.argmax(np.abs(match)))                     # also try it upside down
-    moved = move(low, best - most, 1 if match[best] > 0 else -1)
-    return (level(kick_low + moved) - level(kick_low + low),
-            level(below(kick + moved + high)) - level(below(kick + bass)))
+    steps, sign = best - most, 1 if match[best] > 0 else -1
+    moved, before = move(low, steps, sign), level(below(kick + bass))
+    return (level(below(kick + moved)) - level(below(kick + low)),
+            level(below(kick + moved + high)) - before,
+            level(below(kick + move(bass, steps, sign))) - before)
 
 
 if __name__ == "__main__":
     got = np.array([one(k, b) for k, b in pieces()])
-    old = [float(r["delta_sub_gain_db"]) for r in csv.DictReader(STORED.open(encoding="utf-8"))
-           if r["method"].startswith("C_") and r["exp_id"].startswith("EXP_HIST")]
-    for name, x in (("what the program looked at", got[:, 0]), ("the whole sum", got[:, 1])):
-        print(f"{name:27} mean {x.mean():+.2f} dB, from {x.min():+.2f} to {x.max():+.2f};"
+    rows = [r for r in csv.DictReader(STORED.open(encoding="utf-8")) if r["exp_id"].startswith("EXP_HIST")]
+    old = np.array([[float(r["delta_sub_gain_db"]) for r in rows if r["method"].startswith(m)] for m in ("C_", "B_")]).T
+    for name, x in zip(("kick and low part", "whole sum, low part moved", "whole sum, all the bass moved"), got.T):
+        print(f"{name:30} mean {x.mean():+.2f} dB, from {x.min():+.2f} to {x.max():+.2f};"
               f" better {np.sum(x >= .1)}, about the same {np.sum(abs(x) < .1)}, worse {np.sum(x <= -.1)}")
-    print(f"largest difference from the stored results: {np.max(np.abs(got[:, 1] - old)):.4f} dB")
+    print(f"largest difference from the stored results: {np.max(np.abs(got[:, 1:] - old)):.4f} dB")

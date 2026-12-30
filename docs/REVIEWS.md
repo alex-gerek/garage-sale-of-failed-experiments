@@ -2,6 +2,20 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 12, 2026-12-30: stories 23 and 24
+
+**Scope.** Codex read both stories, their panels, records and code, and ran the check program of story 24.
+
+**Result.** Story 23: no blocking remark. Story 24: three remarks, all accepted.
+
+| # | Remark | Answer |
+|---|---|---|
+| 1 | "What the program looked at" is not what the first row measures, and it was measured with another filter than the second row | **Accepted.** The row is now called "kick and low part", and all rows use the same measure. The numbers changed a little: 18, 12 and 0 instead of 17, 13 and 0. |
+| 2 | The hole at the seam is real, but it was not shown to be the reason for the loss. The original record names another suspect | **Accepted, and tested.** A control moves the whole bass by the same step. None of the 30 pieces gets weaker, also not the worst one. So in these pieces the loss comes from leaving the high part behind. |
+| 3 | The later guard is described too strongly, and the newer method is a prototype | **Accepted.** Both are said as they are, with the case in which the guard is skipped. |
+
+**What we learn as editors.** A plausible reason with a formula is still a suspect. Here one more line of code gave the answer.
+
 ## Review 11, 2026-12-30: stories 21 and 22
 
 **Scope.** Codex read both stories, their panels and records, and ran the toy program of story 21. It gave the same numbers.

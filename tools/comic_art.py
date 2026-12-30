@@ -1625,8 +1625,8 @@ def half(x, y, t, mood, fill, left=True):
     return shape(body, fill, 3.5) + face(x + 65, y - 58, mood) + text(x + 65, y - 12, t, 16, bold=True)
 
 
-# legacy-sub-sync, 30 test pieces: stronger, about the same, weaker (0.1 dB), and the mean. comic/stories/24_handshake_check.py; the second row is also in the original report.
-SHAKE = [("what the", "program saw", 17, 13, 0, "+0.20 dB"), ("the whole", "sum", 1, 6, 23, "\u22120.45 dB")]
+# legacy-sub-sync, 30 test pieces, below 100 hertz: stronger, about the same, weaker (0.1 dB), and the mean. comic/stories/24_handshake_check.py; the second row is also in the original report.
+SHAKE = [("kick and", "low part", 18, 12, 0, "+0.22 dB"), ("the whole", "sum", 1, 6, 23, "\u22120.45 dB")]
 
 
 def story_24():
@@ -1639,13 +1639,13 @@ def story_24():
     a(panel(486, 4, 470, 316, 2, ["Our idea: cut the bass in two. Move only the", "low part, until it fits the kick."]))
     a(half(520, 290, "low part", "ok", BLUE) + half(764, 290, "high part", "ok", GOLD, left=False) + scissors(708, 196, 0) + shape("M610 142H548M560 132L546 142L560 152", w=4.5) + text(620, 148, "move", 16, anchor="start", bold=True))
     # 3
-    a(panel(4, 332, 470, 336, 3, ["The program compared the kick and the low", "part. They fitted. It was very content."]))
+    a(panel(4, 332, 470, 336, 3, ["The program matched the kick and the low", "part. They fitted. It asked nothing else."]))
     a(drum(84, 646, 1.05) + half(156, 646, "low part", "ok", BLUE) + robot(394, 646, "ok") + bubble(330, 450, ["A perfect handshake!"], (392, 512)) + shape("M128 606h22", w=6))
     # 4
     a(panel(486, 332, 470, 336, 4, ["Then it put the bass together again. It had", "forgotten to ask the other half."]))
     a(half(536, 646, "low part", "oh", BLUE) + half(700, 646, "high part", "sad", GOLD, left=False) + bubble(766, 470, ["That was our tone,", "yours and mine!"], (766, 556)) + text(682, 534, "seam", 15, bold=True) + shape("M682 542V640", w=2.5) + drum(896, 646, .8))
     # 5
-    a(panel(4, 680, 952, 352, 5, ["30 test pieces, the strength of the lowest tones. In what the program looked at, nothing", "got weaker. In the whole sum, 23 of 30 got weaker."]))
+    a(panel(4, 680, 952, 352, 5, ["30 test pieces, the strength of the lowest tones. Kick and low part alone: nothing got", "weaker. With the high part back in the sum: 23 of 30 got weaker."]))
     for r, (t, u, p, q, m, v) in enumerate(SHAKE):
         y = 780 + r * 106
         a(text(150, y + 34, t, 16, anchor="end", bold=True) + text(150, y + 56, u, 16, anchor="end", bold=True) + text(866, y + 44, v, 21, bold=True) + text(866, y + 64, "on average", 13))
@@ -1664,13 +1664,13 @@ def story_24():
         pts.append(f"{356 + i * 2.05:.1f} {1196 - 20 * math.log10(g) * 5.6:.1f}")
     x100 = 356 + 120 * math.log(100 / 40) / math.log(250 / 40) * 2.05
     a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "The hole in the bass", 17, bold=True) + shape("M356 1196H602", w=2, color=GREY) + shape("M" + "L".join(pts), w=4.5, color=RED) + shape(f"M{x100:.1f} 1284v10", w=3) + text(round(x100, 1), 1310, "100 hertz", 14, bold=True) + text(560, 1262, "14 dB deep", 14, bold=True) + lines(479, 1342, ["Low part moved by", "4.2 thousandths of a second"], 15, 22))
-    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "What helped", 17, bold=True) + lines(786, 1192, ["Measure the whole at the end.", "If it is weaker: put the old", "bass back.", "", "Or do not cut at all. Move the", "whole bass, only at the kick,", "and only if it helps."], 15, 25))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "What helped", 17, bold=True) + lines(786, 1192, ["Move the whole bass by the", "same step: none of the 30", "got weaker.", "", "And always: measure the whole", "at the end. If it is worse,", "put the old bass back."], 15, 25))
     a(closing(1412, 7, is_open=True))
     return W, 1708, "The Handshake", (
         "Seven panels. 1: the waves of kick and bass run against each other, and together almost nothing is left. 2: the idea: cut the bass in two with scissors and move only the low part. 3: a robot compares the kick and the low part. They fit, and it says: a perfect handshake! "
         "4: the bass is put together again, but at the seam the two halves work against each other. The high part says: that was our tone, yours and mine! "
-        "5: measured on 30 test pieces, the strength of the lowest tones. In what the program looked at: 17 stronger, 13 about the same, none weaker, +0.20 dB on average. In the whole sum: 1 stronger, 6 about the same, 23 weaker, \u22120.45 dB on average. "
-        "6: why: at the seam each half holds one half of the same tone. Unchanged, a half and a half make one; with one half upside down they make nothing. A calculated curve shows a hole of 14 dB near 100 hertz when the low part is moved by 4.2 thousandths of a second. What helped: measure the whole at the end and put the old bass back if it is weaker, or do not cut at all and move the whole bass only at the kick. "
+        "5: measured on 30 test pieces, the strength of the lowest tones. Kick and low part alone: 18 stronger, 12 about the same, none weaker, +0.22 dB on average. In the whole sum: 1 stronger, 6 about the same, 23 weaker, \u22120.45 dB on average. "
+        "6: why: at the seam each half holds one half of the same tone. Unchanged, a half and a half make one; with one half upside down they make nothing. A calculated curve shows a hole of 14 dB near 100 hertz when the low part is moved by 4.2 thousandths of a second. What helped: with the whole bass moved by the same step, none of the 30 got weaker. And always measure the whole at the end, and put the old bass back if it is worse. "
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 

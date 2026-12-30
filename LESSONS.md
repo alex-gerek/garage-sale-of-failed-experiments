@@ -1,6 +1,6 @@
 # Ten lessons from the garage
 
-The failures here come from different projects: separating voices, repairing sound, finding a beat, looking for unusual signals. Still, we kept making the same few mistakes. These are ten that we met more than once, in the order in which you can use them: before the test, during it, and after it.
+The failures here come from different projects: separating voices, repairing sound, finding a beat, looking for unusual signals. Still, similar traps appeared in all of them. Here are ten, in the order in which you can use them: before the test, during it, and after it.
 
 Each lesson has one short example, a question to ask about your own work, and links to more. The numbered links are comic stories. The others are records.
 
@@ -14,13 +14,13 @@ A test of ours rejected three ideas. Then it also rejected a clue made from the 
 
 More: [1. The Gate Nobody Could Pass](comic/stories/01_gate.md), [21. The Meter That Loved Noise](comic/stories/21_meter.md), [12. Fault or C7?](comic/stories/12_note.md), [15. The Noise Costume](comic/stories/15_costume.md)
 
-### 2. Give the idea perfect help first
+### 2. Give the idea the best help first
 
-We wanted to remove a voice with the help of its melody. Before building a better melody finder, we lent the method a melody read from the clean voice. Even then, only one of eight cases stayed inside our limits.
+We wanted to remove a voice with the help of its melody. Before building a better melody finder, we lent the method a melody read from the clean voice. This is not perfect either, but far better than what a full song gives us. We tried four strengths on two sets of songs. Only one of these eight results met all our limits, and no strength passed on both sets. For this simple rule, a better melody finder was not worth building.
 
-If the idea fails with perfect help, this form of it is closed, and you have saved the expensive part. If it passes, you know only what is possible. The real version still has to be tested.
+If an idea fails even with such help, you can close this form of it and save the expensive part. If it passes, you know only what is possible. The real version still has to be tested.
 
-**Ask:** If somebody gave me the missing information for free, would the result be good enough?
+**Ask:** If somebody lent me the best information there is, would the result be good enough?
 
 More: [7. The Perfect Pitch](comic/stories/07_pitch.md), [11. The Two Sieves](comic/stories/11_sieves.md), [6. The Melody Hunter](comic/stories/06_hunter.md), [23. The Borrowed Ear](comic/stories/23_ear.md)
 
@@ -36,7 +36,7 @@ More: [16. The Better Beat](comic/stories/16_beat.md), [22. The Listener's Foot]
 
 ### 4. Measure what you want to have, after the last step
 
-We chose the copy of a network with the lowest error. It separated worse than the last copy. In another program we moved one part of the bass until it fitted the drum. The two parts fitted, and the whole sum became weaker in 23 of 30 pieces.
+We chose the copy of a network with the lowest error. It separated worse than the last copy. In another program we moved one part of the bass until it fitted the kick drum. Low bass and kick fitted, and the whole sum became weaker in 23 of 30 pieces.
 
 **Ask:** Is this number the thing I want, or only something on the way to it?
 
@@ -44,7 +44,7 @@ More: [2. The Compass That Points at Itself](comic/stories/02_compass.md), [24. 
 
 ### 5. Look at the other side of the scales
 
-A simple rule removed almost all of the voice in our easiest test. It also removed a good part of the music. Taking away more of what you do not want can take away more of what you do want. In our separation tests it often did.
+A simple rule removed almost all of the voice in our easiest test. It also removed a good part of the music. Taking away more of what you do not want can take away more of what you do want. In the examples below, one side got better while another got worse.
 
 **Ask:** What got worse while this number got better?
 
@@ -52,9 +52,11 @@ More: [9. The Middle Seat](comic/stories/09_seat.md), [4. The Longer Memory](com
 
 ### 6. Look behind the average
 
-One of our changes improved the average of every test set. But in three songs with real voices more of the voice stayed in the music, up to 2.14 dB more. In another project, nearly all the extra alarms of a new program came from one detector in less than half an hour.
+One of our changes improved the average quality of the music on every test set. But in three songs with real voices more of the voice stayed in the music, up to 2.14 dB more. In another project, nearly all the extra alarms of a new program came from one detector in less than half an hour.
 
-**Ask:** Which single case is hurt most, and would I accept that?
+Set a limit for the worst case before the run, not only a target for the average.
+
+**Ask:** Which single case is hurt most, and how much harm did I allow in advance?
 
 More: [14. Two of Four](comic/stories/14_two.md), [18. The Fair Start](comic/stories/18_start.md), [a stereo correction](snip/stereoout-001/README.md), [a wider network](snip/wide-001/README.md)
 
@@ -70,7 +72,7 @@ More: [20. The Watchman Who Kept Learning](comic/stories/20_watchman.md), [refus
 
 ### 8. A good clue is not yet a good pair of scissors
 
-One clue pointed the right way in 34 of 35 mixes, and was still far too weak to separate anything. Others were right most of the time, but one wrong cut cost more than one right cut gained. And a clear sign that something is there does not say whose it is.
+One clue pointed the right way in 34 of 35 mixes, and was still far too weak to separate anything. Another method chose the tones that stood out most clearly. The clearest ones often belonged to an instrument, and it left much of the voice untouched. A melody finder made useful cuts at the right moments, but its cuts at other moments did more harm than these did good. So test the finished sound, not only the clue.
 
 **Ask:** What does one mistake cost, compared with doing nothing?
 
@@ -88,7 +90,7 @@ More: [17. The Wrong Suspects](comic/stories/17_suspects.md), [23. The Borrowed 
 
 A result of 14 good groups out of 16 looks like a success. We had asked for 5 % less error, and it was about 1 %. Another idea needed 0.70 on two sets, and reached it on one. Without a bar set in advance, we might have built both.
 
-"We cannot tell" is an answer too. It does not mean no. And if you do break your own rule, write down why. We did it once, to refuse a method that our rule would have accepted.
+Count the usable cases before you fix the plan. We once asked for at least five harmed voices to judge a limit, and found one among sixteen. "We cannot tell" is an answer too. It does not mean no. And if you do break your own rule, write down why. We did it once, to refuse a method that our rule would have accepted.
 
 **Ask:** What result would make me give up, and did I write it down before the run?
 

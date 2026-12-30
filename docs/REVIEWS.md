@@ -2,6 +2,21 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 13, 2026-12-30: the lessons, rewritten
+
+**Scope.** Codex compared the new [LESSONS.md](../LESSONS.md) with the linked stories and records.
+
+**Result.** The checked figures and links are right. Five remarks and one of taste, all accepted.
+
+| # | Remark | Answer |
+|---|---|---|
+| 1 | "Perfect help" is too strong: the note from the clean voice can be wrong too. "One of eight cases" sounds like eight songs | **Accepted.** It is now "the best help", with four strengths on two sets. |
+| 2 | "Right most of the time" does not agree with the stories behind it | **Accepted.** The lesson now says what the two methods really did. |
+| 3 | The average that improved was the quality of the music, not everything | **Accepted.** |
+| 4 | "The same few mistakes" and "often" claim a frequency that this archive cannot show | **Accepted.** |
+| 5 | Two pieces of advice from the old page were lost: count the usable cases first, and set the limit for the worst case before the run | **Accepted.** Both are back. |
+| 6 | Taste: "the two parts" can be misread | **Accepted.** |
+
 ## Review 12, 2026-12-30: stories 23 and 24
 
 **Scope.** Codex read both stories, their panels, records and code, and ran the check program of story 24.

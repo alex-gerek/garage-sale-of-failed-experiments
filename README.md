@@ -2,7 +2,11 @@
 
 # Garage Sale of Failed Experiments
 
-We build small programs that work with sound. Most of what we try does not work. So we kept the records: what happened, and why.
+We work on big questions. How do you take a finished song apart again? How do you repair music without harming it? How do you find a signal when nobody can tell you what it looks like? What are the elements of sound, and in what order do they stand?
+
+Four projects grew out of these questions. Three are open, and you can try them today: [PHARMAKON](https://github.com/alex-gerek/PHARMAKON) is a mastering console, [Blind Signal Discovery](https://github.com/alex-gerek/blind-signal-discovery) looks for unknown signals, and the [Periodic Table of Sound](https://github.com/alex-gerek/periodic-table-of-sound) puts sound in order. The fourth, Snip, takes songs apart behind a closed door.
+
+Big questions need many experiments, and not every experiment gives you what you hoped for. We kept the records of those that did not: what happened, and why.
 
 When we opened this garage, it held 119 failed experiments. It has grown since then, and we are sure that it will keep growing.
 

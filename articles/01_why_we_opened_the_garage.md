@@ -6,7 +6,7 @@
 
 Every project shows its best table. The things that did not work stay in the garage, behind the door. Then somebody else has the same idea, pays the same hours and gets the same result.
 
-We have a full garage. We make small programs that work with sound: one takes the voice out of a song, one masters music, one looks for strange signals, one measures sound itself. We write everything down while we do it, including the days when nothing works. Now 131 of these experiments are on the tables. In 79 of them the idea did not work. In 30 something got better and something else got worse. 11 looked good at first and then fell apart. 11 gave no answer at all.
+We have a full garage. We work on four projects: one takes the voice out of a song, one masters music, one looks for unknown signals, one puts the elements of sound in order. The questions are big, so they need many experiments. We write everything down, including the days when nothing works. Now 131 of these experiments are on the tables. In 79 of them the idea did not work. In 30 something got better and something else got worse. 11 looked good at first and then fell apart. 11 gave no answer at all.
 
 ## Two examples
 

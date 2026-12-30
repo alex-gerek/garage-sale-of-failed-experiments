@@ -72,7 +72,7 @@ More: [20. The Watchman Who Kept Learning](comic/stories/20_watchman.md), [refus
 
 ### 8. A good clue is not yet a good pair of scissors
 
-One clue pointed the right way in 34 of 35 mixes, and was still far too weak to separate anything. Another method chose the tones that stood out most clearly. The clearest ones often belonged to an instrument, and it left much of the voice untouched. A melody finder made useful cuts at the right moments, but its cuts at other moments did more harm than these did good. So test the finished sound, not only the clue.
+One clue pointed the right way in 34 of 35 mixes, and was still far too weak to separate anything. Another method chose the tones that stood out most clearly. The clearest ones often belonged to an instrument, and more voice stayed in the music than with a plain rule and the same planned amount. A third method cut along a melody. When we allowed its cuts only at moments that the reference called sung, the result got better. When it chose the moments itself, the result got worse. So test the finished sound, not only the clue.
 
 **Ask:** What does one mistake cost, compared with doing nothing?
 

@@ -17,6 +17,8 @@ Reviews 1 and 2 were made while the records of Snip were still part of this arch
 | 5 | Two pieces of advice from the old page were lost: count the usable cases first, and set the limit for the worst case before the run | **Accepted.** Both are back. |
 | 6 | Taste: "the two parts" can be misread | **Accepted.** |
 
+**Second look, same day.** One remark, accepted. Lesson 8 had divided gain and harm between single cuts, and our numbers show only the change of the whole result. It now says only that.
+
 ## Review 12, 2026-12-30: stories 23 and 24
 
 **Scope.** Codex read both stories, their panels, records and code, and ran the check program of story 24.

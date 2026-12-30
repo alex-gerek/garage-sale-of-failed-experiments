@@ -2,7 +2,7 @@
 
 # Garage Sale of Failed Experiments
 
-We build small programs that work with sound. Most of what we try does not work. So we kept the records. Here are **131 experiments**: what happened, and why. There were 119 when we decided to open this garage. [We are sure there will be more.](#why-we-keep-going)
+We build small programs that work with sound. Most of what we try does not work. So we kept the records. Here are **131 experiments**: what happened, and why. There were 119 when we opened this garage. [We are sure there will be more.](#why-we-keep-going)
 
 Take what you like. The price is five minutes of reading. The hours are already paid.
 
@@ -198,11 +198,11 @@ The experiments come from four projects. Snip is closed. The other three are ope
 
 ## Why we keep going
 
-When we decided to open this garage, 119 failed experiments stood in it. The first two books still carry that number, and it stays there: it was true on that day. Now there are 131, and we are sure that it will not stop here.
+When we opened this garage, it held 119 failed experiments. The first two books still carry that number, and we will leave it there: it was true when we made them. The garage has grown since then, and we are sure that it will keep growing.
 
-A failed experiment does not make anybody happy. But it is an engine. It leaves you with a better question than the one you came with, and the next morning you want to know the answer.
+A failed experiment does not make anybody happy. But it is an engine. It leaves us with a better question than the one we brought in, and the next morning we want to know the answer.
 
-It is your ideas and your experiments that make you a researcher. And the result? Of course we dream that our projects succeed. But failing is a part of the work, and this work does the most important thing of all: it feeds our curiosity.
+Your ideas and your experiments make you a researcher. And the result? Of course we dream that our projects succeed. When they do not, the work has still done the most important thing: it has fed the curiosity that brings us back.
 
 ## Why keep them
 

@@ -1,12 +1,12 @@
 # 21. The Meter That Loved Noise
 
-![Comic in seven panels: a meter is built to find out which tones dance with the voice. It loves the voice, but it also loves the music without a voice, and then pure noise. It had been measuring its own steps.](21_meter.svg)
+![Comic in seven panels: a meter is built to find out which tones dance with the voice. It loves the voice, but it also loves the music without a voice, and then pure noise. Its own steps alone could make the score.](21_meter.svg)
 
 ---
 
 # The full explanation
 
-**In short.** When a voice moves up or down, all its tones move together. We built a meter that asks of a small piece of sound: does it move with the voice? It passed its first tests. Then a short try on a real song gave a warning: the meter was almost as happy with the music alone, without any voice. So we gave it pure noise, and it scored 0.96 out of 1. It did not measure the sound. It measured where we had told it to look. We stopped the experiment before the real run. Whether the idea was good, this experiment cannot say.
+**In short.** When a voice moves up or down, all its tones move together. We built a meter that asks of a small piece of sound: does it move with the voice? It passed its first tests. Then a short try on a real song gave a warning: the meter was almost as happy with the music alone, without any voice. So we gave it pure noise, and it scored 0.96 out of 1. That high score did not show that anything in the sound moved with the voice. The places where we had told it to look could make the score by themselves. We stopped the experiment before the real run. Whether the idea was good, this experiment cannot say.
 
 **What you can reuse:** three cheap tests for any new measurement, and a small program that shows the mistake in a few seconds.
 
@@ -53,25 +53,25 @@ That decided it. The instrument with the melody was not needed as an explanation
 
 The voice moves, so the place where we look moves: now this drawer, now the next one, then back. And each drawer can only contain frequencies near its own place. Whatever sound there is, noise too, the measured frequency is always *about* the frequency of the drawer.
 
-So the readings went up and down with the voice, because **we** went up and down with the voice. The meter followed our own steps.
+So the readings went up and down with the voice, because **we** went up and down with the voice. Our own steps alone could make a high score.
 
-Why did the still tone pass? If one strong tone fills a drawer and the drawers next to it, all of them report this one tone, and the reading stands still. Our test sound was of this kind. It was the friendliest wrong sound we could have chosen.
+Why did the still tone pass? If one strong tone fills a drawer and the drawers next to it, all of them report this one tone, and the reading stands still. This works for the low tones of a sound. They move by only a few hertz, so we stay in the same drawer or next to it. For the high tones the same movement of the voice is many hertz wide. We walk past many drawers, and our steps win again. Our test sound had only strong, low tones. So the meter could react to a sound, and in this friendly case it did.
 
 ## 6. See it yourself
 
 The code of Snip is closed. So we wrote a small, separate program for this page: [21_meter_toy.py](21_meter_toy.py). It has other settings than ours, but it makes the same kind of mistake. It needs Python with numpy and runs for a few seconds.
 
-| The invented voice moves by | The voice itself | A still sound | White noise | Not listening at all |
-|---|---:|---:|---:|---:|
-| 25 cents up and down | 0.99 | 0.12 | 0.86 | 0.98 |
-| **50 cents** | **1.00** | **0.85** | **0.96** | **0.99** |
-| 100 cents | 1.00 | 0.96 | 0.99 | 1.00 |
+| The invented voice moves by | The voice itself | A still sound | Only its 5 lowest tones | White noise | Not listening at all |
+|---|---:|---:|---:|---:|---:|
+| 25 cents up and down | 0.99 | 0.12 | 0.01 | 0.86 | 0.98 |
+| **50 cents** | **1.00** | **0.85** | **0.05** | **0.96** | **0.99** |
+| 100 cents | 1.00 | 0.96 | 0.17 | 0.99 | 1.00 |
 
 (100 cents are one semitone, one key on the piano. White noise was tried five times, and the results agree to two decimals.)
 
-Look at the last column. There the program does not listen. It takes the middle of each drawer as "the measured frequency" and never opens the sound. It gets 0.98 to 1.00. **A meter that gives a high score without a sound does not measure sound.**
+Look at the last column. There the program does not listen. It takes the middle of each drawer as "the measured frequency" and never opens the sound. It gets 0.98 to 1.00. **If a meter gives a high score without a sound, its high score says nothing about the sound.**
 
-The first row shows how one can be fooled. With small movements, the still sound gets a low score, and the meter looks healthy.
+The still sound shows how one can be fooled. With its low tones only, it gets a score near zero in the first two rows, and the meter looks healthy. That is how our first check could pass. With all 20 tones, the same sound gets 0.85 in the middle row.
 
 That noise gets 0.96 here as well is a coincidence of the settings. It does not confirm our number. It only shows how the mistake works.
 
@@ -91,7 +91,7 @@ These are our recommendations.
 2. **Then test it on nothing.** Replace the data by something that cannot contain the answer, and keep everything else. What is left is the score of your own method.
 3. **Then test it on the wrong thing:** here, music without the voice. If right and wrong get the same score, the score is worth nothing, however high it is.
 4. **Be careful when the same knowledge goes in twice.** Our pitch curve decided where to look *and* was the thing we compared with. Then agreement is no surprise.
-5. **Choose test sounds that are hard, not friendly.** A clean, still tone was the one wrong sound the meter could recognise.
+5. **Choose test sounds that are hard, not friendly.** A few strong, low tones that stand still were a wrong sound that the meter could recognise.
 6. **Be suspicious when all is well.** 0.96 is a wonderful number.
 7. **Make a short try before the long run,** and look at more than the one number you hope for.
 

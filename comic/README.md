@@ -30,7 +30,7 @@ Each story is one page: first the comic, then the full explanation.
 | 18 | [The Fair Start](stories/18_start.md) | Equal loudness made the songs less alike |
 | 19 | [The Quiet Rehearsal](stories/19_rehearsal.md) | Mistakes without a voice did not foretell mistakes with one |
 | 20 | [The Watchman Who Kept Learning](stories/20_watchman.md) | Three guards against changing noise, none good enough |
-| 21 | [The Meter That Loved Noise](stories/21_meter.md) | A new measurement followed our own steps and not the sound |
+| 21 | [The Meter That Loved Noise](stories/21_meter.md) | Our own steps alone gave a new measurement its high score |
 | 22 | [The Listener's Foot](stories/22_foot.md) | Better on computer sounds, not better for a person who taps |
 | 23 | The Borrowed Ear | *To be continued* |
 

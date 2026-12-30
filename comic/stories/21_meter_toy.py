@@ -4,7 +4,7 @@
 
 This is not the program of Snip. It was written for the story, with its own settings,
 and shows the same kind of mistake: the meter looks where the voice should be,
-and then finds its own steps instead of the sound.
+and its own steps alone can give a high score.
 """
 import numpy as np
 
@@ -19,13 +19,13 @@ def pitch(t, cents):
     return 200 * 2 ** (cents / 1200 * np.sin(2 * np.pi * 5 * t))
 
 
-def meter(sound, cents, silent=False):
+def meter(sound, cents, silent=False, upto=TONES):
     """Middle score over all tones and moments: 1 = moves exactly with the voice, 0 = no connection."""
     look = np.arange(FRAMES + 1)[:, None] * HOP + np.arange(SIZE)
     phase = np.angle(np.fft.rfft(sound[look] * np.hanning(SIZE), axis=1))
     track = pitch((np.arange(1, FRAMES + 1) * HOP + SIZE / 2) / RATE, cents)
     scores = []
-    for tone in range(1, TONES + 1):
+    for tone in range(1, upto + 1):
         channel = np.rint(tone * track / WIDTH).astype(int)         # look where the voice should be
         n = np.arange(1, FRAMES + 1)
         turn = phase[n, channel] - phase[n - 1, channel] - 2 * np.pi * channel * HOP / SIZE
@@ -50,7 +50,8 @@ if __name__ == "__main__":
     for cents in (25, 50, 100):
         noise = [meter(np.random.default_rng(seed).standard_normal(len(t)), cents) for seed in range(5)]
         few = np.random.default_rng(9).standard_normal(len(t)) * 1e-3
+        still = tones(np.full(len(t), 200.0)) + few
         print(f"voice moves by {cents} cents:  the voice itself {meter(tones(pitch(t, cents)), cents):.2f}"
-              f"   a still sound {meter(tones(np.full(len(t), 200.0)) + few, cents):.2f}"
+              f"   a still sound {meter(still, cents):.2f}, its 5 lowest tones {meter(still, cents, upto=5):.2f}"
               f"   white noise {min(noise):.2f} to {max(noise):.2f}"
               f"   not listening {meter(few, cents, silent=True):.2f}")

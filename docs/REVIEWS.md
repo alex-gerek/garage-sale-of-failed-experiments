@@ -2,6 +2,22 @@
 
 Reviews 1 and 2 were made while the records of Snip were still part of this archive. They have since been taken out, because Snip is closed.
 
+## Review 11, 2026-12-30: stories 21 and 22
+
+**Scope.** Codex read both stories, their panels and records, and ran the toy program of story 21. It gave the same numbers.
+
+**Result.** Five remarks, all accepted.
+
+| # | Remark | Answer |
+|---|---|---|
+| 1 | Story 21: the page does not explain why the still tone passed our first check but gets 0.85 in the toy | **Accepted.** The first check used only low tones. We tested this reason in the toy: with its 5 lowest tones the still sound gets 0.05 instead of 0.85. The table has a new column. |
+| 2 | Story 21: "it did not measure the sound" is too broad, because the meter could react to a sound | **Accepted.** The page now says that our own steps alone could make the high score. |
+| 3 | Story 22: related speeds do not prove that the program heard the music rightly | **Accepted.** Text and panel 6 speak of related levels, and of one listener who chose slower ones. |
+| 4 | Story 22: a later ladder reached 6 of 13 and is not mentioned | **Accepted.** It is named and linked, with the reason why it was not adopted. |
+| 5 | Story 22: "half of all cases" needs its assumption | **Accepted.** |
+
+**What we learn as editors.** When a toy and the original disagree, the reason belongs on the page. Often it can be tested in a minute.
+
 ## Review 10, 2026-12-27: stories 17 to 20 and volume 2 of the book
 
 **Scope.** Codex read the four stories, their panels and records, `tools/book.py`, and the trial files of volume 2.

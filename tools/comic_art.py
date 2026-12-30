@@ -1495,7 +1495,7 @@ def story_21():
         x = 634 + i * 116
         a(box(x - 32, round(960 - v * 130, 1), 64, round(v * 130, 1), (RED, GREY, WHITE)[i], 0) + text(x, round(960 - v * 130 - 7, 1), f"{v:.2f}", 17, bold=True) + text(x, 980, t, 14, bold=True) + text(x, 997, u, 14, bold=True))
     # 6
-    a(panel(4, 1044, 952, 356, 6, ["What had happened? We had told the meter where to look, and we had moved", "with the voice. It measured our own steps."]))
+    a(panel(4, 1044, 952, 356, 6, ["What had happened? We had told the meter where to look, and we had moved", "with the voice. Our own steps alone could make the score."]))
     a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "Look where the voice is", 17, bold=True))
     for i in range(5):
         a(box(60, 1176 + i * 22, 226, 22, PAPER, 0, 1.5))
@@ -1511,7 +1511,7 @@ def story_21():
         "Seven panels. 1: a singer and five lines above each other that rise and fall together: the tones of one sung note. 2: a round meter is built to tell lines that move like the voice from lines that stand still. "
         "3: the first tests are perfect: moving tones get almost 1, still tones almost 0. The meter says: I know my voices! 4: on a real song the voice gets almost 1, but a guitar without any voice gets almost 1 as well. "
         "5: the meter looks at pure noise with a heart and says: such a lovely voice! It scored 0.96 out of 1. A chart from a small toy program that makes the same mistake: the voice itself 1.00, white noise 0.96, and 0.99 without listening at all. "
-        "6: the reason, as a drawing: the place to look moves up and down with the voice, from drawer to drawer. Whatever is in a narrow drawer sounds about like the place of the drawer. So the readings follow our own steps. The meter is sad and says: I followed you. We stopped before the real run, and now noise comes first. "
+        "6: the reason, as a drawing: the place to look moves up and down with the voice, from drawer to drawer. Whatever is in a narrow drawer sounds about like the place of the drawer. So our own steps alone can make a high score. The meter is sad and says: I followed you. We stopped before the real run, and now noise comes first. "
         "7: the sheep carries a bag marked failed out of a workshop that nobody may enter."), o
 
 
@@ -1555,8 +1555,8 @@ def story_22():
             a(box(x, y, 44, 50, WHITE if v else "#9cb27f", 4) + (text(x + 22, y + 33, v, 20, color=RED, bold=True) if v else shape(f"M{x + 11} {y + 26}l8 10l15 -22", w=5)))
     a(box(118, 990, 26, 26, "#9cb27f", 3) + shape("M124 1003l5 6l9 -13", w=3.5) + text(152, 1009, "the same speed", 15, anchor="start") + text(330, 1009, "\u00d72 twice as fast", 15, anchor="start") + text(500, 1009, "\u00d73 three times", 15, anchor="start") + text(650, 1009, "\u00bd half as fast", 15, anchor="start"))
     # 6
-    a(panel(4, 1044, 952, 356, 6, ["The program had not misheard the music. Music has several true speeds at once,", "and the foot picks one of them."]))
-    a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "A waltz", 17, bold=True) + text(48, 1194, "foot: 62", 15, anchor="start", bold=True) + "".join(dot(58 + i * 78, 1214, 9) for i in range(4)) + text(48, 1250, "new versions: 182", 15, anchor="start", bold=True) + "".join(dot(58 + i * 26, 1270, 9 if i % 3 == 0 else 6, INK if i % 3 == 0 else WHITE, 3) for i in range(10)) + lines(173, 1318, ["One tap in each bar,", "or all three beats?", "Both are there."], 15, 23))
+    a(panel(4, 1044, 952, 356, 6, ["These were not just any numbers. Music repeats on several levels at once,", "and this foot often chose a slower one than the new versions."]))
+    a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "A waltz", 17, bold=True) + text(48, 1194, "foot: 62", 15, anchor="start", bold=True) + "".join(dot(58 + i * 78, 1214, 9) for i in range(4)) + text(48, 1250, "new versions: 182", 15, anchor="start", bold=True) + "".join(dot(58 + i * 26, 1270, 9 if i % 3 == 0 else 6, INK if i % 3 == 0 else WHITE, 3) for i in range(10)) + lines(173, 1318, ["One tap in each bar,", "or all three beats? Another", "foot might choose differently."], 15, 23))
     a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "An order is not a speed", 17, bold=True) + "".join(text(354, 1194 + i * 32, t, 16, anchor="start") + text(604, 1194 + i * 32, v, 18, anchor="end", bold=True) for i, (t, v) in enumerate((("ordered", "80"), ("foot", "121"), ("all versions", "122")))) + lines(479, 1302, ["We had ordered this track from", "a music generator. The foot and", "the program agreed. Only the", "order said something else."], 15, 22))
     a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "So we changed the question", 17, bold=True) + shape("M704 1180V1292M866 1180V1292", w=6) + "".join(shape(f"M704 {1196 + i * 28}H866", w=5) + box(752, 1184 + i * 28, 66, 23, WHITE, 3, 0) + text(785, 1202 + i * 28, t, 15, bold=True) for i, t in enumerate(("fast", "beat", "half", "bar"))) + lines(786, 1318, ["The program now shows all the", "steps it can confirm. The old", "version stayed."], 15, 23))
     a(closing(1412, 7, is_open=True))
@@ -1564,7 +1564,7 @@ def story_22():
         "Seven panels. 1: a robot finds the beat of music. Its new version gives 188 right answers on 200 computer sounds, the old one 153. 2: a person taps along to tracks without names, speeds or hints. "
         "3: a trap: on one track the foot follows the drums, quick taps and pauses. Two rounds agree, but it is no beat. 4: this track is left out. For 12 others there is a beat. The new version is sure to win. "
         "5: a chart with real measurements for 12 tracks. The old version has the same speed as the foot on 9 tracks; its misses are twice, twice and half the speed. Both new versions have the same speed on 7 tracks; their misses are three times the speed once and twice the speed four times. That is too little to say who is better. "
-        "6: why: in a waltz the foot tapped 62 times per minute, once in each bar, and the new versions counted all three beats, 182. A track ordered at 80 beats per minute was tapped at 121, and all versions found 122. So the program now shows a ladder with all the speeds it can confirm, and the old version stayed. "
+        "6: the misses were related levels and not just any numbers: in a waltz the foot tapped 62 times per minute, once in each bar, and the new versions counted all three beats, 182. A track ordered at 80 beats per minute was tapped at 121, and all versions found 122. So the program now shows a ladder with all the speeds it can confirm, and the old version stayed. "
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 

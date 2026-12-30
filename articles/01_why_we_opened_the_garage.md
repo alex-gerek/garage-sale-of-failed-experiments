@@ -24,7 +24,7 @@ And most failures are smaller than they feel. One version of an idea failed, on 
 
 Because nobody reads a list of 119 failures. A picture shows the idea in a minute. Whoever wants more finds the method, the numbers and the limits below it, with a list of things to use in their own work.
 
-Twenty-two stories are ready. The next one is about a cue that had to rely on another cue.
+Twenty-four stories are ready. The next one is about two good programs and the middle between them.
 
 One box in the garage is not for sale. Please do not ask the sheep.
 

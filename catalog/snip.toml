@@ -205,6 +205,7 @@ closed = true
 
 [[experiment]]
 id = "gmix-001"
+comic = 23
 title = "Common motion with the pitch taken from the mix"
 theme = "Hand-made cues for the voice"
 verdict = "no"
@@ -218,6 +219,7 @@ closed = true
 
 [[experiment]]
 id = "gmix-002"
+comic = 23
 title = "The same chain with a reference pitch"
 theme = "Hand-made cues for the voice"
 verdict = "no"

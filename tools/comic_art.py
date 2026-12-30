@@ -1568,13 +1568,119 @@ def story_22():
         "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
 
 
+# gmix-001 and gmix-002: change of the remaining error in percent (minus: less error). From the catalogue.
+EAR = [("ear in the mix", .3, GREY), ("ear on the clean voice", -.9, TEAL), ("what we needed", -5, WHITE)]
+
+
+def story_23():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["The new meter does not fall for noise. But it", "has a question: how does the voice move?"]))
+    a(meter(140, 298, "ok", 1.12, new=True) + bubble(250, 118, ["Does this move with", "the voice? Which voice?"], (150, 176)) + stack(290, 262, 150, 3, 7, RED, 26))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["In the laboratory, the clean voice gave the", "answer. A real song comes all in one."]))
+    a(box(500, 92, 200, 214, WHITE, 8) + text(600, 120, "laboratory", 17, bold=True) + singer(592, 280, "ok", 36))
+    a(box(716, 92, 226, 214, WHITE, 8) + text(829, 120, "real song", 17, bold=True) + guitar(764, 288, "ok", .8) + singer(818, 288, "ok", 20) + drum(896, 288, .72))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["So we borrowed an ear. It listened to the", "whole song and told the meter."]))
+    a(ear(196, 646, "ok", 1.15) + bubble(120, 444, ["There! A voice!"], (178, 548)) + guitar(62, 646, "oh", .8) + meter(376, 646, "ok", 1.05, new=True) + shape("M262 590H312M302 580L314 590L302 600", w=4.5))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["The meter believed it. The result did not get", "better on average. Was it the ear?"]))
+    a(meter(596, 646, "sad", 1.25, new=True) + bubble(640, 446, ["But it said so!"], (606, 510)) + ear(764, 646, "sad", 1.15) + text(906, 580, "?", 64, bold=True))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["We compared. When the ear in the mix said \u201cvoice\u201d, the reference found no sung note", "in 54 of 100 moments. Then we lent the meter a better ear. It helped a little."]))
+    a(text(208, 782, "100 times \u201cvoice\u201d", 16, bold=True))
+    for i in range(100):
+        x, y = 100 + i % 10 * 24, 804 + i // 10 * 18.5
+        a(dot(x, y, 6.5, TEAL, 1.5) if i < 46 else shape(f"M{x - 5} {y - 5}l10 10M{x + 5} {y - 5}l-10 10", w=3.2))
+    a(dot(48, 1006, 6.5, TEAL, 1.5) + text(62, 1011, "46 finds a sung note", 14, anchor="start") + shape("M223 1001l10 10M233 1001l-10 10", w=3.2) + text(242, 1011, "54 finds no sung note", 14, anchor="start"))
+    a(box(440, 766, 500, 252, WHITE, 8) + text(690, 794, "remaining error of our splitter", 16, bold=True) + shape("M650 808V994", w=3) + text(640, 1008, "less", 13, anchor="end") + text(660, 1008, "more", 13, anchor="start"))
+    for i, (t, v, c) in enumerate(EAR):
+        y, w = 818 + i * 60, abs(v) * 36
+        a(box(650 - w if v < 0 else 650, y, w, 38, c, 0) + (text(690, y + 17, t, 14, anchor="start", bold=True) + text(690, y + 36, f"{abs(v)} % {'more' if v > 0 else 'less'}", 16, anchor="start", bold=True)))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["The better ear can hear the voice alone. Nobody has that at home. And even with it,", "we stayed far below the bar."]))
+    a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "Often, but too little", 17, bold=True) + "".join(dot(68 + i % 8 * 30, 1192 + i // 8 * 30, 10, TEAL if i < 14 else WHITE, 3) for i in range(16)) + lines(173, 1262, ["With the better ear it helped", "in 14 of 16 groups of songs.", "But only about 1 % of the", "error went away. The bar", "was 5 %."], 15, 23))
+    a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "A chain of guesses", 17, bold=True) + "".join(box(352 + i * 90, 1182, 74, 44, PAPER, 6) + text(389 + i * 90, 1210, "8 of 10", 15, bold=True) for i in range(3)) + shape("M426 1204h14M516 1204h14", w=5) + text(479, 1256, "all three right: 5 of 10", 16, bold=True) + lines(479, 1288, ["Invented numbers. They hold", "if the mistakes have nothing", "to do with each other."], 15, 23))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "Poor or guilty?", 17, bold=True) + lines(786, 1190, ["The first ear was poor. That did", "not yet make it the reason.", "So we changed only the ear.", "The result changed a little,", "not enough. What else holds the", "chain back, we do not know."], 15, 25))
+    a(closing(1412, 7))
+    return W, 1708, "The Borrowed Ear", (
+        "Seven panels. 1: a new meter that does not fall for noise asks: does this move with the voice? Which voice? 2: in the laboratory the voice stands alone; in a real song voice, guitar and drum come together. "
+        "3: so the meter borrows an ear, a small listener with a horn that hears the whole song and says: there, a voice! Next to it stands a guitar. 4: the meter believed it, and the result did not get better on average. Was it the ear? "
+        "5: measured: of 100 moments where the ear in the mix said voice, the reference found no sung note in 54. A chart of the remaining error of our splitter: with the ear in the mix 0.3 % more, with an ear on the clean voice 0.9 % less, needed was 5 % less. "
+        "6: with the better ear it helped in 14 of 16 groups of songs, but only by about 1 %. An example with invented numbers: three guesses in a row, each right 8 times of 10, are all right only 5 times of 10. The first ear was poor, but that did not make it the reason, so we changed only the ear: the result changed a little, not enough, and what else holds the chain back we do not know. "
+        "7: the sheep carries a bag marked failed out of a workshop that nobody may enter."), o
+
+
+def hill_wave(x, y, w, amp, color, turns=2, turn=0.0, sw=5):
+    """A smooth wave."""
+    return shape("M" + "L".join(f"{x + i * w / 60:.1f} {y - amp * math.sin(i / 60 * turns * 2 * math.pi + turn):.1f}" for i in range(61)), w=sw, color=color)
+
+
+def half(x, y, t, mood, fill, left=True):
+    """One half of the bass, torn on one side. (x, y) is the left end of its foot."""
+    zig = "l-9 -14l9 -14l-9 -14l9 -14l-9 -14l9 -14" if left else "l9 -14l-9 -14l9 -14l-9 -14l9 -14l-9 -14"
+    body = f"M{x + 130} {y}{zig}H{x}V{y}Z" if left else f"M{x} {y}{zig}H{x + 130}V{y}Z"
+    return shape(body, fill, 3.5) + face(x + 65, y - 58, mood) + text(x + 65, y - 12, t, 16, bold=True)
+
+
+# legacy-sub-sync, 30 test pieces: stronger, about the same, weaker (0.1 dB), and the mean. comic/stories/24_handshake_check.py; the second row is also in the original report.
+SHAKE = [("what the", "program saw", 17, 13, 0, "+0.20 dB"), ("the whole", "sum", 1, 6, 23, "\u22120.45 dB")]
+
+
+def story_24():
+    W, o = 960, []
+    a = o.append
+    # 1
+    a(panel(4, 4, 470, 316, 1, ["Kick and bass share the lowest tones. If one", "pushes while the other pulls, both lose."]))
+    a(text(30, 126, "kick", 16, anchor="start", bold=True) + hill_wave(110, 122, 330, 24, INK) + text(30, 192, "bass", 16, anchor="start", bold=True) + hill_wave(110, 188, 330, 24, RED, turn=math.pi) + shape("M30 232H440", w=2, color=GREY) + text(30, 274, "together", 16, anchor="start", bold=True) + hill_wave(130, 270, 310, 5, TEAL))
+    # 2
+    a(panel(486, 4, 470, 316, 2, ["Our idea: cut the bass in two. Move only the", "low part, until it fits the kick."]))
+    a(half(520, 290, "low part", "ok", BLUE) + half(764, 290, "high part", "ok", GOLD, left=False) + scissors(708, 196, 0) + shape("M610 142H548M560 132L546 142L560 152", w=4.5) + text(620, 148, "move", 16, anchor="start", bold=True))
+    # 3
+    a(panel(4, 332, 470, 336, 3, ["The program compared the kick and the low", "part. They fitted. It was very content."]))
+    a(drum(84, 646, 1.05) + half(156, 646, "low part", "ok", BLUE) + robot(394, 646, "ok") + bubble(330, 450, ["A perfect handshake!"], (392, 512)) + shape("M128 606h22", w=6))
+    # 4
+    a(panel(486, 332, 470, 336, 4, ["Then it put the bass together again. It had", "forgotten to ask the other half."]))
+    a(half(536, 646, "low part", "oh", BLUE) + half(700, 646, "high part", "sad", GOLD, left=False) + bubble(766, 470, ["That was our tone,", "yours and mine!"], (766, 556)) + text(682, 534, "seam", 15, bold=True) + shape("M682 542V640", w=2.5) + drum(896, 646, .8))
+    # 5
+    a(panel(4, 680, 952, 352, 5, ["30 test pieces, the strength of the lowest tones. In what the program looked at, nothing", "got weaker. In the whole sum, 23 of 30 got weaker."]))
+    for r, (t, u, p, q, m, v) in enumerate(SHAKE):
+        y = 780 + r * 106
+        a(text(150, y + 34, t, 16, anchor="end", bold=True) + text(150, y + 56, u, 16, anchor="end", bold=True) + text(866, y + 44, v, 21, bold=True) + text(866, y + 64, "on average", 13))
+        for i in range(30):
+            x, yy, s = 172 + i % 15 * 41, y + i // 15 * 43, "+" if i < p else "=" if i < p + q else "\u2212"
+            a(box(x, yy, 36, 38, {"+": "#9cb27f", "=": WHITE, "\u2212": INK}[s], 4) + text(x + 18, yy + 27, s, 23, color=WHITE if s == "\u2212" else INK, bold=True))
+    a("".join(box(x, 988, 26, 26, c, 3) + text(x + 13, 1008, s, 18, color=WHITE if c == INK else INK, bold=True) + text(x + 34, 1007, t, 15, anchor="start") for x, c, s, t in ((172, "#9cb27f", "+", "stronger"), (312, WHITE, "=", "about the same"), (494, INK, "\u2212", "weaker"))) + text(620, 1007, "(from 0.1 dB)", 14, anchor="start"))
+    # 6
+    a(panel(4, 1044, 952, 356, 6, ["A filter does not cut like a knife. At the seam, the same tone is in both halves.", "Move one half, and they work against each other."]))
+    a(box(28, 1130, 290, 250, WHITE, 8) + text(173, 1160, "At the seam", 17, bold=True) + text(173, 1200, "\u00bd + \u00bd = 1", 25, bold=True) + text(173, 1226, "put together unchanged", 15) + text(173, 1272, "\u2212\u00bd + \u00bd = 0", 25, bold=True) + text(173, 1298, "one half upside down", 15) + lines(173, 1332, ["The tone is gone.", "It is a tone of the bass."], 15, 23))
+    pts = []
+    for i in range(121):
+        f = 40 * (250 / 40) ** (i / 120)
+        lo = 1 / (1 + (f / 100) ** 4)
+        g = abs(lo * complex(math.cos(2 * math.pi * f * .0042), -math.sin(2 * math.pi * f * .0042)) + 1 - lo)
+        pts.append(f"{356 + i * 2.05:.1f} {1196 - 20 * math.log10(g) * 5.6:.1f}")
+    x100 = 356 + 120 * math.log(100 / 40) / math.log(250 / 40) * 2.05
+    a(box(334, 1130, 290, 250, WHITE, 8) + text(479, 1160, "The hole in the bass", 17, bold=True) + shape("M356 1196H602", w=2, color=GREY) + shape("M" + "L".join(pts), w=4.5, color=RED) + shape(f"M{x100:.1f} 1284v10", w=3) + text(round(x100, 1), 1310, "100 hertz", 14, bold=True) + text(560, 1262, "14 dB deep", 14, bold=True) + lines(479, 1342, ["Low part moved by", "4.2 thousandths of a second"], 15, 22))
+    a(box(640, 1130, 292, 250, WHITE, 8) + text(786, 1160, "What helped", 17, bold=True) + lines(786, 1192, ["Measure the whole at the end.", "If it is weaker: put the old", "bass back.", "", "Or do not cut at all. Move the", "whole bass, only at the kick,", "and only if it helps."], 15, 25))
+    a(closing(1412, 7, is_open=True))
+    return W, 1708, "The Handshake", (
+        "Seven panels. 1: the waves of kick and bass run against each other, and together almost nothing is left. 2: the idea: cut the bass in two with scissors and move only the low part. 3: a robot compares the kick and the low part. They fit, and it says: a perfect handshake! "
+        "4: the bass is put together again, but at the seam the two halves work against each other. The high part says: that was our tone, yours and mine! "
+        "5: measured on 30 test pieces, the strength of the lowest tones. In what the program looked at: 17 stronger, 13 about the same, none weaker, +0.20 dB on average. In the whole sum: 1 stronger, 6 about the same, 23 weaker, \u22120.45 dB on average. "
+        "6: why: at the seam each half holds one half of the same tone. Unchanged, a half and a half make one; with one half upside down they make nothing. A calculated curve shows a hole of 14 dB near 100 hertz when the low part is moved by 4.2 thousandths of a second. What helped: measure the whole at the end and put the old bass back if it is weaker, or do not cut at all and move the whole bass only at the kick. "
+        "7: the sheep carries a bag marked failed out of a workshop whose door is open."), o
+
+
 def next_story():
-    """To be continued: the borrowed ear of story 23."""
+    """To be continued: the two heads of story 25."""
     o = [f'<rect x="4" y="4" width="952" height="292" fill="#2b3338" stroke="{INK}" stroke-width="4"/>',
          shape("M480 4L250 294H710Z", "#f3dfae", 0), shape("M30 268H930", w=3, color=GREY)]
-    o += [meter(400, 266, "ok", 1.05, new=True), ear(560, 266, "oh", 1.05), shape("M456 196q22 -20 46 -2", w=4), text(480, 172, "?", 30, bold=True)]
-    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 23", 20, color=WHITE), lines(828, 70, ["The new meter", "works.", "", "But whom", "does it ask?"], 20, 26, color=WHITE)]
-    return 960, 300, "Next: The Borrowed Ear", "A new, green meter stands under a lamp and asks a small listener with a horn. It has to rely on the answer.", o
+    o += [robot(396, 268, "ok"), robot(564, 268, "ok"), shape("M396 134Q480 60 564 134", w=4), text(480, 220, "?", 44, bold=True)]
+    o += [text(140, 70, "NEXT", 30, color=GOLD, bold=True), text(140, 104, "Story 25", 20, color=WHITE), lines(828, 70, ["Two good heads.", "", "What happens", "if we take", "the middle?"], 20, 26, color=WHITE)]
+    return 960, 300, "Next: Two Heads, One Average", "Two robots stand under a lamp, joined by a wire. Between them is a question mark: what lies in the middle of two good heads?", o
 
 
 def hero():
@@ -1595,14 +1701,14 @@ def cut(story, y, h):
 
 STORIES = {"01_gate": story_01, "02_compass": story_02, "03_iron": story_03, "04_memory": story_04, "05_paintbrush": story_05, "06_hunter": story_06, "07_pitch": story_07, "08_wave": story_08, "09_seat": story_09, "10_witness": story_10, "11_sieves": story_11, "12_note": story_12,
            "13_chorus": story_13, "14_two": story_14, "15_costume": story_15, "16_beat": story_16, "17_suspects": story_17, "18_start": story_18, "19_rehearsal": story_19, "20_watchman": story_20,
-           "21_meter": story_21, "22_foot": story_22,
+           "21_meter": story_21, "22_foot": story_22, "23_ear": story_23, "24_handshake": story_24,
            "../art/hero": hero, "../art/next": next_story, "../art/peek_01": cut(story_01, 328, 708), "../art/peek_02": cut(story_02, 328, 708), "../art/peek_03": cut(story_03, 328, 708), "../art/peek_04": cut(story_04, 328, 708),
            "../art/peek_05": cut(story_05, 328, 708), "../art/peek_06": cut(story_06, 328, 708), "../art/peek_07": cut(story_07, 328, 708), "../art/peek_08": cut(story_08, 328, 708),
            "../art/peek_09": cut(story_09, 328, 708), "../art/peek_10": cut(story_10, 328, 708), "../art/peek_11": cut(story_11, 328, 708), "../art/peek_12": cut(story_12, 328, 708),
            "../art/peek_13": cut(story_13, 328, 708), "../art/peek_14": cut(story_14, 328, 708),
            "../art/peek_15": cut(story_15, 328, 708), "../art/peek_16": cut(story_16, 328, 708),
            "../art/peek_17": cut(story_17, 328, 708), "../art/peek_18": cut(story_18, 328, 708), "../art/peek_19": cut(story_19, 328, 708), "../art/peek_20": cut(story_20, 328, 708),
-           "../art/peek_21": cut(story_21, 328, 708), "../art/peek_22": cut(story_22, 328, 708)}
+           "../art/peek_21": cut(story_21, 328, 708), "../art/peek_22": cut(story_22, 328, 708), "../art/peek_23": cut(story_23, 328, 708), "../art/peek_24": cut(story_24, 328, 708)}
 
 
 def render(story):

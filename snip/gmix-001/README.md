@@ -26,6 +26,10 @@ The share of each link in the failure is not established.
 
 - [Harmonics that move together](../../pharmakon/coherent-fm/README.md): did not work
 
+## In the comic
+
+[Story 23](../../comic/stories/23_ear.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

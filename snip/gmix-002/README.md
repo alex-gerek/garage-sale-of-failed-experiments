@@ -22,6 +22,10 @@ Even a much better pitch gave only about 1 % in this table.
 
 It describes this table, not the limit of the cue.
 
+## In the comic
+
+[Story 23](../../comic/stories/23_ear.md): the comic and the full explanation.
+
 ## Evidence
 
 The original record and the code belong to a closed part of the project and are not published. We compared the numbers on this page with that record. A reader cannot repeat this check.

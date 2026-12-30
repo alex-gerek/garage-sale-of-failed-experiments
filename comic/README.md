@@ -32,7 +32,9 @@ Each story is one page: first the comic, then the full explanation.
 | 20 | [The Watchman Who Kept Learning](stories/20_watchman.md) | Three guards against changing noise, none good enough |
 | 21 | [The Meter That Loved Noise](stories/21_meter.md) | Our own steps alone gave a new measurement its high score |
 | 22 | [The Listener's Foot](stories/22_foot.md) | Better on computer sounds, not better for a person who taps |
-| 23 | The Borrowed Ear | *To be continued* |
+| 23 | [The Borrowed Ear](stories/23_ear.md) | A clue that needs another clue first |
+| 24 | [The Handshake](stories/24_handshake.md) | The part got better, the whole got weaker |
+| 25 | Two Heads, One Average | *To be continued* |
 
 Many more stand in the garage behind it. The rest of this page says how the comic is made.
 

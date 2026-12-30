@@ -145,13 +145,25 @@ Each story shows the idea in pictures first. Below the comic is the full explana
 <p>The computer was sure where the beat is. The foot was asked, too.</p>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/23_ear.md">23. The Borrowed Ear</a></b></p>
+<a href="comic/stories/23_ear.md"><img src="comic/art/peek_23.svg" width="420" alt="Panels from story 23: a meter relies on a borrowed ear, and the ear often hears a voice where the reference finds none"></a>
+<p>The new meter works. But it has to ask somebody else first.</p>
+</td>
+<td width="50%" valign="top">
+<p align="center"><b><a href="comic/stories/24_handshake.md">24. The Handshake</a></b></p>
+<a href="comic/stories/24_handshake.md"><img src="comic/art/peek_24.svg" width="420" alt="Panels from story 24: a program is content with its half of the bass, and the whole gets weaker"></a>
+<p>Kick and bass shook hands. The other half of the bass was not invited.</p>
+</td>
+</tr>
 </table>
 
 ### To be continued
 
-![Next: a new meter under a lamp asks a small listener with a horn.](comic/art/next.svg)
+![Next: two robots under a lamp are joined by a wire, with a question mark between them.](comic/art/next.svg)
 
-The new meter works. But it has to ask somebody else first.
+Two good heads. What could be wrong with the middle?
 
 *Why we do this at all: [a short note](articles/01_why_we_opened_the_garage.md).*
 

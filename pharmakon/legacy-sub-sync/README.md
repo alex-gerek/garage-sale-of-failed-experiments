@@ -22,6 +22,10 @@ Moving only the low band can cut a deep notch near 100 Hz, where it meets the un
 
 A guarded correction per kick showed no degradation in 54 scenarios.
 
+## In the comic
+
+[Story 24](../../comic/stories/24_handshake.md): the comic and the full explanation.
+
 ## Evidence
 
 - [Full original record](record.md)

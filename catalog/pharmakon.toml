@@ -30,6 +30,7 @@ evidence = []
 
 [[experiment]]
 id = "legacy-sub-sync"
+comic = 24
 title = "One phase shift for kick and bass"
 theme = "Mastering chain"
 verdict = "no"

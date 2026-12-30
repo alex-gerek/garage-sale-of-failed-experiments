@@ -2,7 +2,7 @@
 
 # Garage Sale of Failed Experiments
 
-We build small programs that work with sound. Most of what we try does not work. So we kept the records. Here are **131 experiments**: what happened, and why.
+We build small programs that work with sound. Most of what we try does not work. So we kept the records. Here are **131 experiments**: what happened, and why. There were 119 when we decided to open this garage. [We are sure there will be more.](#why-we-keep-going)
 
 Take what you like. The price is five minutes of reading. The hours are already paid.
 
@@ -195,6 +195,14 @@ The experiments come from four projects. Snip is closed. The other three are ope
 - **Want the short version?** [Ten lessons](LESSONS.md).
 - **Looking for ideas worth another try?** [Index by verdict](VERDICTS.md), starting with "No answer" and "Helped, but not safely".
 - **Lost in the terms?** [Glossary](docs/GLOSSARY.md).
+
+## Why we keep going
+
+When we decided to open this garage, 119 failed experiments stood in it. The first two books still carry that number, and it stays there: it was true on that day. Now there are 131, and we are sure that it will not stop here.
+
+A failed experiment does not make anybody happy. But it is an engine. It leaves you with a better question than the one you came with, and the next morning you want to know the answer.
+
+It is your ideas and your experiments that make you a researcher. And the result? Of course we dream that our projects succeed. But failing is a part of the work, and this work does the most important thing of all: it feeds our curiosity.
 
 ## Why keep them
 
